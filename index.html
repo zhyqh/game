@@ -87,6 +87,13 @@ input{font-family:inherit;font-size:16px;padding:8px 10px;border-radius:8px;min-
 .menu .slogan{font-size:clamp(13px,2.4vw,15px);color:#8a7354;letter-spacing:3px;margin-bottom:6px}
 .menu .hang{width:120px;height:2px;margin:16px auto 26px;background:linear-gradient(90deg,transparent,#c9a25a,transparent)}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;text-align:left}
+.side-pick{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 18px;flex-wrap:wrap}
+.lobby-row.side-pick{justify-content:flex-start;margin:12px 0}
+.side-pick .side-label{font-size:13px;color:#8a7354;letter-spacing:2px}
+.side-btn{min-width:62px;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #d9c49a;
+  background:#fffaf0;color:#6b5334;font-size:15px;letter-spacing:3px}
+.side-btn.on{border-color:#b8862f;background:linear-gradient(180deg,#f6e2b4,#e9c887);color:#4a3315;font-weight:600;
+  box-shadow:inset 0 0 0 1px rgba(184,134,47,.5)}
 .mode-card{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:18px 18px;
   min-height:120px;border-radius:14px;border:1px solid #d9c49a;background:#fffaf0;
   box-shadow:0 4px 16px rgba(90,61,30,.1);color:#4a3b28;letter-spacing:1px}
@@ -146,6 +153,7 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
   .controls button{flex:1 1 calc(50% - 3px)}
   .lobby-row{gap:8px}
   .lobby-row button{flex:1 1 100%}
+  .lobby-row .side-btn{flex:0 0 auto;min-width:56px}
   .lobby-row input{flex:1 1 100%}
   .seat-list{font-size:13.5px}
   .side-card .flag{width:30px;height:30px;flex:0 0 30px;font-size:17px}
@@ -206,10 +214,16 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
     <div class="brand">三国象棋</div>
     <div class="slogan">魏 · 蜀 · 吴 三分天下</div>
     <div class="hang"></div>
+    <div class="side-pick" id="sidePick">
+      <span class="side-label">你执</span>
+      <button class="side-btn" data-side="0">魏</button>
+      <button class="side-btn" data-side="1">蜀</button>
+      <button class="side-btn" data-side="2">吴</button>
+    </div>
     <div class="modes">
       <button class="mode-card" data-mode="ai">
         <b>人机对战</b>
-        <span>你执蜀汉，魏吴两路高级电脑左右夹击</span>
+        <span id="aiCardTip">你执蜀汉，魏吴两路高级电脑左右夹击</span>
       </button>
       <button class="mode-card" data-mode="local">
         <b>本地对战</b>
@@ -231,12 +245,18 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
 
     <div id="lobbyHome">
       <div class="lobby-row"><button id="createRoomBtn">创建房间</button></div>
+      <div class="lobby-row side-pick">
+        <span class="side-label">你执</span>
+        <button class="side-btn" data-side="0">魏</button>
+        <button class="side-btn" data-side="1">蜀</button>
+        <button class="side-btn" data-side="2">吴</button>
+      </div>
       <div class="lobby-row"><button id="chanBtn" class="ghost">通道：中继（稳，推荐）</button></div>
       <div class="lobby-row">
         <input id="roomInput" maxlength="6" placeholder="房间码" aria-label="房间码" autocomplete="off">
         <button id="joinRoomBtn" class="ghost">加入</button>
       </div>
-      <p class="hint">房主执魏，先到的执蜀、再到的执吴；三个座位坐满后，再进来的人自动进观战席（房主可关）。坐着的对手都要点「准备」，房主才能开局。</p>
+      <p class="hint">房主坐上面选的阵营（默认蜀），另外两国由先到的人依次执子；三个座位坐满后，再进来的人自动进观战席（房主可关）。坐着的对手都要点「准备」，房主才能开局。</p>
       <p class="hint">远程对局：默认走「中继」通道（经公共服务器转发，跨网络最稳，回合制对延迟不敏感）。房主建好房间后点「复制邀请」，把链接连同房间码发给对手；同一局域网想更快可切到「直连」。</p>
       <p class="hint bad" id="lobbyErr"></p>
       <div class="close-row"><button id="lobbyClose" class="ghost">返回</button></div>
@@ -300,7 +320,7 @@ const SIDES=[
   {name:"吴",color:"#2e8b57",dark:"#1d5c38",light:"#ddf0e4",
    chars:{R:"車",H:"馬",E:"象",A:"士",K:"將",C:"砲",P:"卒"}}
 ];
-const HUMAN=1;
+let HUMAN=1;let myPick=1; // 人机/房主选的阵营
 const VAL={K:10000,R:900,C:480,H:430,E:200,A:200,P:110};
 const HORSE=[[2,1,1,0],[2,-1,1,0],[-2,1,-1,0],[-2,-1,-1,0],[1,2,0,1],[1,-2,0,-1],[-1,2,0,1],[-1,-2,0,-1]];
 const FRONT_V=4, HOME_V=0, GAP=7.0; // 局部 v: 0 底线 → 4 河界；y=GAP-v（GAP 需 >6.6，三盘才不会在河湾处叠子）
@@ -741,7 +761,7 @@ const TURN=[
 ];
 const ICE={iceServers:STUN.concat(TURN),iceCandidatePoolSize:4};
 const ICE_RELAY={iceServers:TURN,iceTransportPolicy:"relay",iceCandidatePoolSize:4};
-const net={role:null,peer:null,code:"",mySide:0,humanSeats:[],guests:[],spectators:[],ready:[],allowSpectate:true,joined:false,conn:null,started:false};
+const net={role:null,peer:null,code:"",mySide:0,hostSide:0,humanSeats:[],guests:[],spectators:[],ready:[],allowSpectate:true,joined:false,conn:null,started:false};
 
 /* SECTION: bus-relay（公共 MQTT 中继通道：不做打洞，任何网络都能进房） */
 const BUS_URLS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"];
@@ -936,7 +956,7 @@ function broadcastState(){
 }
 function seatsMsg(){
   return{t:"seats",humanSeats:net.humanSeats,ready:net.ready,spectators:net.spectators.length,
-    allowSpectate:net.allowSpectate,started:net.started};
+    allowSpectate:net.allowSpectate,started:net.started,hostSide:net.hostSide};
 }
 function broadcastSeats(){
   for(const g of net.guests){try{g.conn.send({...seatsMsg(),mySide:g.side});}catch(e){}}
@@ -954,7 +974,7 @@ function renderLobby(){
     if(!net.joined&&net.role==="guest"){
       rl.textContent="已连上房主，正在同步房间…";
     }else if(net.role==="host"){
-      const others=net.humanSeats.filter(s=>s!==0);
+      const others=net.humanSeats.filter(s=>s!==net.mySide);
       const rdy=others.filter(s=>net.ready.includes(s)).length;
       rl.textContent=others.length
         ? "已就绪 "+rdy+" / "+others.length+" 位对手"
@@ -980,7 +1000,7 @@ function renderLobby(){
       const human=net.humanSeats.includes(s);
       if(!human){
         who.textContent="电脑接管";
-      }else if(s===0){
+      }else if(s===net.hostSide){
         who.className="who st-ready";
         who.textContent=(net.role==="host"?"你（房主）":"房主");
       }else{
@@ -1007,7 +1027,7 @@ function renderLobby(){
   if(sb){
     sb.hidden=net.role!=="host";
     if(net.role==="host"){
-      const others=net.humanSeats.filter(s=>s!==0);
+      const others=net.humanSeats.filter(s=>s!==net.mySide);
       const pending=others.filter(s=>!net.ready.includes(s));
       sb.disabled=others.length>0&&pending.length>0;
       sb.textContent=pending.length?("等待 "+pending.length+" 人准备"):"开始对局";
@@ -1042,11 +1062,11 @@ function hostCreate(){
   const err=document.getElementById("lobbyErr");
   err.textContent="正在创建房间…";
   const peer=mkPeer(PEER_PREFIX+code,{config:ICE,debug:1});
-  net.peer=peer;net.role="host";net.code=code;net.humanSeats=[0];net.guests=[];
-  net.spectators=[];net.ready=[];net.allowSpectate=true;net.started=false;net.joined=true;net.mySide=0;
+  net.peer=peer;net.role="host";net.code=code;net.humanSeats=[myPick];net.guests=[];
+  net.spectators=[];net.ready=[];net.allowSpectate=true;net.started=false;net.joined=true;net.mySide=myPick;net.hostSide=myPick;
   peer.on("open",()=>{
     err.textContent="";
-    net.mySide=0;
+    net.mySide=myPick;net.hostSide=myPick;
     enterRoomView();
     lobbyMsg("房间已就绪，把房间码发给对手。");
     renderLobby();
@@ -1054,7 +1074,7 @@ function hostCreate(){
   peer.on("connection",conn=>{
     conn.on("open",()=>{
       let side=-1,spect=false;
-      for(const s of [1,2])if(!net.humanSeats.includes(s)){side=s;break;}
+      for(const s of [0,1,2])if(!net.humanSeats.includes(s)){side=s;break;}
       if(side<0){
         if(!net.allowSpectate){try{conn.send({t:"full"});}catch(e){}setTimeout(()=>conn.close(),400);return;}
         spect=true;
@@ -1211,7 +1231,7 @@ function joinRoom(code,relayOnly){
         net.joined=true;
         net.mySide=d.spect?-1:d.side;
         net.ready=[];
-        if(!net.humanSeats.includes(0))net.humanSeats=[0];
+        if(!net.humanSeats.length)net.humanSeats=[net.hostSide||0];
         if(!d.spect&&!net.humanSeats.includes(d.side))net.humanSeats.push(d.side);
         renderLobby();
         lobbyMsg(d.spect?"座位已满，你在观战席观战。":"已连上房主，点「准备」等房主开局。",d.spect?"":"ok");
@@ -1220,6 +1240,7 @@ function joinRoom(code,relayOnly){
         net.ready=(d.ready||[]).slice();
         net.spectators=new Array(d.spectators||0).fill(null);
         net.allowSpectate=d.allowSpectate!==false;
+        if(typeof d.hostSide==="number")net.hostSide=d.hostSide;
         net.mySide=d.mySide;
         renderLobby();
       }else if(d.t==="start"){
@@ -1598,6 +1619,7 @@ function chooseMode(m){
     return;
   }
   if(m==="ai"||m==="local")closeNet();
+  if(m==="ai")HUMAN=myPick;
   mode=m==="ai"?"ai":"local";
   resetGame();
   setTimeout(fitCanvas,30);
@@ -1605,6 +1627,22 @@ function chooseMode(m){
 document.querySelectorAll(".mode-card").forEach(b=>{
   b.addEventListener("click",()=>chooseMode(b.dataset.mode));
 });
+const sideButtons=[...document.querySelectorAll(".side-btn")];
+function paintSides(){
+  for(const b of sideButtons)b.classList.toggle("on",Number(b.dataset.side)===myPick);
+  const tip=document.getElementById("aiCardTip");
+  if(tip){
+    const others=[0,1,2].filter(s=>s!==myPick).map(s=>SIDES[s].name).join("、");
+    tip.textContent="你执"+SIDES[myPick].name+"（"+others+"两国由高级电脑操控）";
+  }
+}
+for(const b of sideButtons){
+  b.addEventListener("click",ev=>{
+    ev.stopPropagation();
+    myPick=Number(b.dataset.side);HUMAN=myPick;paintSides();
+  });
+}
+paintSides();
 document.getElementById("createRoomBtn").addEventListener("click",hostCreate);
 document.getElementById("chanBtn").addEventListener("click",()=>{
   chan=chan==="bus"?"p2p":"bus";
@@ -1618,7 +1656,7 @@ document.getElementById("joinRoomBtn").addEventListener("click",()=>{
 });
 document.getElementById("startRoomBtn").addEventListener("click",()=>{
   if(net.role!=="host")return;
-  const others=net.humanSeats.filter(s=>s!==0);
+  const others=net.humanSeats.filter(s=>s!==net.mySide);
   const pending=others.filter(s=>!net.ready.includes(s));
   if(pending.length){lobbyMsg("还有 "+pending.length+" 位对手没点准备，先等等。","bad");return;}
   closeLobby();
