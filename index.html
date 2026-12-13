@@ -166,6 +166,12 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
   .log{max-height:88px}
   .wrap{padding-top:6px}
 }
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mode-card,.side-btn{position:relative;z-index:1}
+#errToast{display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;
+  background:#8f2424;color:#fff;font-size:12.5px;line-height:1.5;padding:8px 10px;border-radius:8px;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);word-break:break-all}
+.build{font-size:11px;opacity:.55;letter-spacing:1px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -234,7 +240,7 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前</div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v6 · 12-13</div></div>
   </div>
 </div>
 
@@ -307,10 +313,35 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
   </div>
 </div>
 
+<div id="errToast"></div>
 <noscript><p style="text-align:center;padding:20px">本游戏需要启用 JavaScript。</p></noscript>
 
 <script>
 "use strict";
+/* 出错不静默：任何脚本错误都弹提示，方便定位 */
+function showErr(msg){
+  try{
+    const t=document.getElementById("errToast");
+    if(!t)return;
+    t.textContent=String(msg);
+    t.style.display="block";
+  }catch(_){}
+}
+window.addEventListener("error",e=>showErr("脚本错误："+(e.message||"未知")+"（第"+(e.lineno||0)+"行）"));
+window.addEventListener("unhandledrejection",e=>showErr("脚本异常："+((e.reason&&e.reason.message)||e.reason||"未知")));
+/* 触屏兼容：click 与 pointerup 双绑，500ms 去重（部分手机内置浏览器会吞掉 click） */
+function bindTap(el,fn){
+  if(!el)return;
+  let last=0;
+  const go=ev=>{
+    const t=Date.now();
+    if(t-last<500)return;
+    last=t;
+    try{fn(ev);}catch(err){showErr("点击出错："+err.message);}
+  };
+  el.addEventListener("pointerup",go);
+  el.addEventListener("click",go);
+}
 /* SECTION: constants */
 const SIDES=[
   {name:"魏",color:"#2f6bb3",dark:"#1d4a80",light:"#dce8f7",
@@ -1621,11 +1652,12 @@ function chooseMode(m){
   if(m==="ai"||m==="local")closeNet();
   if(m==="ai")HUMAN=myPick;
   mode=m==="ai"?"ai":"local";
-  resetGame();
-  setTimeout(fitCanvas,30);
+  /* 先让菜单消失并重绘，再开新局，避免慢机型上「点了像没反应」 */
+  const go=()=>{try{resetGame();}catch(err){showErr("开局出错："+err.message);}fitCanvas();};
+  setTimeout(go,30);
 }
 document.querySelectorAll(".mode-card").forEach(b=>{
-  b.addEventListener("click",()=>chooseMode(b.dataset.mode));
+  bindTap(b,()=>chooseMode(b.dataset.mode));
 });
 const sideButtons=[...document.querySelectorAll(".side-btn")];
 function paintSides(){
@@ -1637,8 +1669,8 @@ function paintSides(){
   }
 }
 for(const b of sideButtons){
-  b.addEventListener("click",ev=>{
-    ev.stopPropagation();
+  bindTap(b,ev=>{
+    if(ev&&ev.stopPropagation)ev.stopPropagation();
     myPick=Number(b.dataset.side);HUMAN=myPick;paintSides();
   });
 }
