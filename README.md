@@ -65,6 +65,4 @@
 
 ## 在线试玩
 
-豆包托管页：https://4mqr3jbjgmum9.doubao.link/app/app_17kwuafnrjx
-
-GitHub Pages：在仓库 Settings → Pages 选 `main` / `(root)` 保存后，访问 https://zhyqh.github.io/qhchess/
+托管页：https://zhyqh.github.io/qhchess/
