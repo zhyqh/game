@@ -37,4 +37,4 @@
 
 豆包托管页：https://4mqr3jbjgmum9.doubao.link/app/app_17kwuafnrjx
 
-GitHub Pages：在仓库 Settings → Pages 选 `main` / `(root)` 保存后，访问 https://zhyqh.github.io/qianhe-sanguo-chess/
+GitHub Pages：在仓库 Settings → Pages 选 `main` / `(root)` 保存后，访问 https://zhyqh.github.io/qhchess/
