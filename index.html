@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>三国象棋 · 魏蜀吴三方对弈</title>
 <script src="https://fastly.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <style>
 /* SECTION: base */
 *{box-sizing:border-box;margin:0;padding:0}
@@ -230,12 +231,13 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
 
     <div id="lobbyHome">
       <div class="lobby-row"><button id="createRoomBtn">创建房间</button></div>
+      <div class="lobby-row"><button id="chanBtn" class="ghost">通道：中继（稳，推荐）</button></div>
       <div class="lobby-row">
         <input id="roomInput" maxlength="6" placeholder="房间码" aria-label="房间码" autocomplete="off">
         <button id="joinRoomBtn" class="ghost">加入</button>
       </div>
       <p class="hint">房主执魏，先到的执蜀、再到的执吴；三个座位坐满后，再进来的人自动进观战席（房主可关）。坐着的对手都要点「准备」，房主才能开局。</p>
-      <p class="hint">远程对局：房主建好房间后点「复制邀请」，把链接连同房间码发给对手；打不通时双方都切到手机热点再试一次。</p>
+      <p class="hint">远程对局：默认走「中继」通道（经公共服务器转发，跨网络最稳，回合制对延迟不敏感）。房主建好房间后点「复制邀请」，把链接连同房间码发给对手；同一局域网想更快可切到「直连」。</p>
       <p class="hint bad" id="lobbyErr"></p>
       <div class="close-row"><button id="lobbyClose" class="ghost">返回</button></div>
     </div>
@@ -741,6 +743,162 @@ const ICE={iceServers:STUN.concat(TURN),iceCandidatePoolSize:4};
 const ICE_RELAY={iceServers:TURN,iceTransportPolicy:"relay",iceCandidatePoolSize:4};
 const net={role:null,peer:null,code:"",mySide:0,humanSeats:[],guests:[],spectators:[],ready:[],allowSpectate:true,joined:false,conn:null,started:false};
 
+/* SECTION: bus-relay（公共 MQTT 中继通道：不做打洞，任何网络都能进房） */
+const BUS_URLS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"];
+let chan="bus";                       // 'bus' 中继（默认）/ 'p2p' 直连
+const busState={client:null,topic:"",myId:"",conns:{},queue:[]};
+function busFlush(){
+  const q=busState.queue;
+  busState.queue=[];
+  for(const o of q)busPublish(o);
+}
+function busClientId(){
+  let id="";
+  try{id=sessionStorage.getItem("sg_cid")||"";}catch(e){}
+  if(!id){id="q"+Math.random().toString(36).slice(2,10);try{sessionStorage.setItem("sg_cid",id);}catch(e){}}
+  return id;
+}
+function busPublish(obj){
+  const c=busState.client;
+  if(!c||!c.connected)return false;
+  try{c.publish(busState.topic,JSON.stringify(obj),{qos:0});return true;}catch(e){return false;}
+}
+function BusConn(target){
+  this.target=target;this.open=false;this.handlers={};this.lastSeen=Date.now();
+  const self=this;
+  setTimeout(function(){ if(self.open)return; self.open=true; self.emit("open"); },40);
+}
+BusConn.prototype.on=function(ev,fn){(this.handlers[ev]||(this.handlers[ev]=[])).push(fn);return this;};
+BusConn.prototype.emit=function(ev,a){
+  const l=this.handlers[ev]||[];
+  for(const f of l){try{f(a);}catch(e){}}
+};
+BusConn.prototype.send=function(obj){
+  const o=Object.assign({},obj,{from:busState.myId,to:this.target});
+  if(busPublish(o))return true;
+  if(busState.queue.length<40)busState.queue.push(o);
+  return false;
+};
+BusConn.prototype.close=function(){
+  const was=this.open;
+  this.open=false;
+  if(busState.conns[this.target])delete busState.conns[this.target];
+  if(was)this.emit("close");
+};
+function BusPeer(id){
+  this.handlers={};this.open=false;this.destroyed=false;
+  this.role=id?"host":"guest";
+  this.code=id?String(id).split(PEER_PREFIX).join(""):"";
+  this.guestConn=null;
+  busState.myId=busClientId();
+  busState.topic="sanguo3/room/"+this.code;
+  busState.conns={};
+  this.boot();
+}
+BusPeer.prototype.on=function(ev,fn){(this.handlers[ev]||(this.handlers[ev]=[])).push(fn);return this;};
+BusPeer.prototype.emit=function(ev,a){
+  const l=this.handlers[ev]||[];
+  for(const f of l){try{f(a);}catch(e){}}
+};
+BusPeer.prototype.reconnect=function(){};
+BusPeer.prototype.destroy=function(){
+  this.destroyed=true;
+  for(const k in busState.conns){try{busState.conns[k].close();}catch(e){}}
+  busState.conns={};
+  try{if(busState.client)busState.client.end(true);}catch(e){}
+  busState.client=null;
+  if(this.guestConn)this.guestConn.open=false;
+};
+BusPeer.prototype.connect=function(peerId){
+  if(peerId&&!this.code){
+    this.code=String(peerId).split(PEER_PREFIX).join("");
+    busState.topic="sanguo3/room/"+this.code;
+    if(busState.client&&busState.client.connected){
+      try{busState.client.subscribe(busState.topic,{qos:0});}catch(e){}
+    }
+  }
+  const c=new BusConn("host");
+  this.guestConn=c;
+  const self=this;
+  setTimeout(function(){ c.send({t:"join",role:"guest"}); },20);
+  return c;
+};
+BusPeer.prototype.boot=function(){
+  const self=this;
+  if(typeof mqtt==="undefined"){this.emit("error",{type:"network",message:"中继库未加载"});return;}
+  const attempt=function(n){
+    if(self.destroyed)return;
+    const url=BUS_URLS[n%BUS_URLS.length];
+    let c=null,settled=false;
+    const fail=function(){
+      if(settled)return;
+      settled=true;
+      try{if(c)c.end(true);}catch(e){}
+      if(n<3)attempt(n+1);
+      else self.emit("error",{type:"network",message:"中继服务器连不上，请检查网络"});
+    };
+    try{
+      c=mqtt.connect(url,{clientId:busState.myId,clean:true,connectTimeout:7000,reconnectPeriod:0,keepalive:30});
+    }catch(e){fail();return;}
+    const timer=setTimeout(fail,8000);
+    c.on("connect",function(){
+      if(settled||self.destroyed)return;
+      settled=true;clearTimeout(timer);
+      busState.client=c;
+      if(self.role==="host")self.open=true;
+      c.subscribe(busState.topic,{qos:0},function(){busFlush();});
+      c.on("message",function(t,payload){
+        let d=null;
+        try{d=JSON.parse(payload.toString());}catch(e){return;}
+        if(!d||d.from===busState.myId)return;
+        if(self.role==="host"){
+          if(d.to!=="host")return;
+          if(d.t==="join"){
+            const cid=d.from;
+            if(busState.conns[cid])busState.conns[cid].close();
+            const conn=new BusConn(cid);
+            conn.lastSeen=Date.now();
+            busState.conns[cid]=conn;
+            self.emit("connection",conn);
+            return;
+          }
+          const cc=busState.conns[d.from];
+          if(cc){cc.lastSeen=Date.now();cc.emit("data",d);}
+          return;
+        }
+        if(d.to&&d.to!==busState.myId&&d.to!=="*")return;
+        if(d.to==="*"&&self.role!=="guest")return;
+        if(self.guestConn)self.guestConn.emit("data",d);
+      });
+      if(self.role==="host"){
+        clearInterval(self.keepTimer);
+        self.keepTimer=setInterval(function(){
+          const now=Date.now();
+          for(const k in busState.conns){
+            if(now-busState.conns[k].lastSeen>45000){try{busState.conns[k].close();}catch(e){}}
+          }
+        },15000);
+      }else{
+        clearInterval(self.pingTimer);
+        self.pingTimer=setInterval(function(){
+          if(busState.client&&busState.client.connected)busPublish({t:"ping",from:busState.myId,to:"host"});
+        },20000);
+      }
+      self.emit("open");
+    });
+    c.on("error",function(){fail();});
+    c.on("close",function(){
+      if(!settled)return;
+      if(busState.client===c&&!self.destroyed){
+        busState.client=null;
+        if(self.role==="guest"&&self.guestConn&&self.guestConn.open)self.guestConn.emit("close");
+      }
+    });
+  };
+  attempt(0);
+};
+function mkPeer(id,opts){ return chan==="bus"?new BusPeer(id,opts):new Peer(id,opts); }
+
 function randCode(){
   const abc="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let s="";for(let i=0;i<6;i++)s+=abc[Math.floor(Math.random()*abc.length)];
@@ -876,14 +1034,14 @@ function enterRoomView(){
   renderLobby();
 }
 function peerOk(){
-  return typeof Peer!=="undefined";
+  return chan==="bus" ? typeof mqtt!=="undefined" : typeof Peer!=="undefined";
 }
 function hostCreate(){
-  if(!peerOk()){document.getElementById("lobbyErr").textContent="信令库未加载，请检查网络后刷新重试。";return;}
+  if(!peerOk()){document.getElementById("lobbyErr").textContent="联机库未加载，请检查网络后刷新重试。";return;}
   const code=randCode();
   const err=document.getElementById("lobbyErr");
   err.textContent="正在创建房间…";
-  const peer=new Peer(PEER_PREFIX+code,{config:ICE,debug:1});
+  const peer=mkPeer(PEER_PREFIX+code,{config:ICE,debug:1});
   net.peer=peer;net.role="host";net.code=code;net.humanSeats=[0];net.guests=[];
   net.spectators=[];net.ready=[];net.allowSpectate=true;net.started=false;net.joined=true;net.mySide=0;
   peer.on("open",()=>{
@@ -964,7 +1122,7 @@ function hostCreate(){
   peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
   setTimeout(()=>{
     if(net.role!=="host"||net.peer!==peer)return;
-    if(!peer.open){err.textContent="信令服务器连不上，房间还没建成。检查网络后重新创建，或换手机热点试试。";}
+    if(!peer.open){err.textContent=(chan==="bus"?"中继":"信令")+"服务器连不上，房间还没建成。检查网络后重新创建，或点「通道」换个通道试试。";}
   },10000);
 }
 function describePath(conn,relayOnly,asHost){
@@ -1030,8 +1188,8 @@ function tryRejoin(){
 }
 function joinRoom(code,relayOnly){
   const err=document.getElementById("lobbyErr");
-  err.textContent=relayOnly?"直连没打通，正改用中继服务器连接…":"正在连接房间 "+code+" …";
-  const peer=new Peer(null,{config:relayOnly?ICE_RELAY:ICE,debug:0});
+  err.textContent=chan==="bus"?"正在连接房间 "+code+" …":(relayOnly?"直连没打通，正改用中继服务器连接…":"正在连接房间 "+code+" …");
+  const peer=mkPeer(null,{config:relayOnly?ICE_RELAY:ICE,debug:0});
   net.peer=peer;net.role="guest";net.code=code;net.joined=false;
   let timer=null;
   peer.on("open",()=>{
@@ -1040,9 +1198,9 @@ function joinRoom(code,relayOnly){
     timer=setTimeout(()=>{
       if(conn.open)return;
       try{conn.close();}catch(e){}
-      if(!relayOnly){try{peer.destroy();}catch(e){}joinRoom(code,true);}
+      if(!relayOnly&&chan!=="bus"){try{peer.destroy();}catch(e){}joinRoom(code,true);}
       else{
-        err.textContent="连接超时：双方网络隔离太严。试试两边都切到手机热点，或换一个浏览器（Chrome / Edge）再连。";
+        err.textContent=chan==="bus"?"没连上房主：核对房间码，或点「通道」换成直连再试。":"连接超时：换「中继」通道再试，或两边都切到手机热点。";
         lobbyMsg(err.textContent,"bad");
       }
     },8000);
@@ -1087,7 +1245,7 @@ function joinRoom(code,relayOnly){
     conn.on("error",()=>{
       clearTimeout(timer);
       if(net.started){showNetLost();tryRejoin();return;}
-      if(!relayOnly){try{peer.destroy();}catch(e){}joinRoom(code,true);return;}
+      if(!relayOnly&&chan!=="bus"){try{peer.destroy();}catch(e){}joinRoom(code,true);return;}
       err.textContent="连接出错，请重试。";lobbyMsg(err.textContent,"bad");
     });
   });
@@ -1448,6 +1606,11 @@ document.querySelectorAll(".mode-card").forEach(b=>{
   b.addEventListener("click",()=>chooseMode(b.dataset.mode));
 });
 document.getElementById("createRoomBtn").addEventListener("click",hostCreate);
+document.getElementById("chanBtn").addEventListener("click",()=>{
+  chan=chan==="bus"?"p2p":"bus";
+  document.getElementById("chanBtn").textContent=chan==="bus"?"通道：中继（稳，推荐）":"通道：直连（同网络更快）";
+  document.getElementById("lobbyErr").textContent="";
+});
 document.getElementById("joinRoomBtn").addEventListener("click",()=>{
   const c=document.getElementById("roomInput").value.trim().toUpperCase();
   if(c.length<4){document.getElementById("lobbyErr").textContent="请输入房间码。";return;}
