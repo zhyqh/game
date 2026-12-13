@@ -292,7 +292,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <ul>
       <li>棋盘由<b>三块中国象棋半盘</b>按 120° 拼合，棋子落在<b>线的交叉点</b>上；三方按 <b>魏 → 蜀 → 吴</b> 轮流走子。</li>
       <li>每方九路五线、九宫、楚河汉界一应俱全；河岸有<b>五道栈桥</b>汇于中央<b>「中原」</b>，两翼河湾另有对接线，过河路线众多，不必挤一处强渡。</li>
-      <li><b>河线首尾相接</b>：河湾四角把三国接成环，<b>河道接河道、边线接边线</b>——沿己方河线一路走下去，会顺着对面的河道继续绕到第三国，边线同样如此；砲因此能绕环远射。</li>
+      <li><b>河线首尾相接</b>：河湾四角把三国接成环，<b>河道接河道、边线接边线</b>——車馬相仕兵可沿环跨国；但<b>砲必须过河</b>：炮在自己境内不许从河湾角溜到别国河线，要打对面只能先进中原（过河），站上中原再向任意一路开炮。</li>
       <li>走法依<b>中国象棋</b>：<b>車</b>沿直线任意格、不可越子；<b>砲/炮</b>直线移动、吃子须隔一子作炮架。</li>
       <li><b>中原</b>是三方栈桥的交汇处，不是直线上的一格：<b>車不能进</b>；<b>砲/炮可以开进中原，也能打中原上的子</b>，站上中原后可向任意一路开炮；但<b>任何子都不能「穿过」中原去打对面</b>——要打对面，走河湾的对接线。</li>
       <li><b>馬</b>走「日」字，蹩马腿不可行；<b>相/象</b>走「田」字，塞象眼不可行，且<b>不能过河</b>。</li>
@@ -442,6 +442,7 @@ function hasKing(s){return pieces.some(p=>p.alive&&p.side===s&&p.type==="K");}
 
 /* SECTION: move-generation（中国象棋走法） */
 let pendingAxis=null;   // 过河湾角时，记住「从哪种线过来的」，过界后接着同一种线走
+let curP=null,curCrossed=true;   // 当前走子：砲未过河时不能在河湾角跨国，必须走中原
 function axisOf(node,dir){
   const o=pos(node.side,0,0),a=pos(node.side,1,0),b=pos(node.side,0,1);
   const ux=[a[0]-o[0],a[1]-o[1]],vx=[b[0]-o[0],b[1]-o[1]];
@@ -486,7 +487,11 @@ function continuations(prev,cur){
     if(Math.abs(cross)<0.01&&dot>0)return[k];
   }
   for(const k of nbrs){
-    if(et(cur.k,k)==="link"){pendingAxis=axisOf(cur,inDir);return[k];}
+    if(et(cur.k,k)==="link"){
+      const nn=nodes.get(k);
+      if(curP&&curP.type==="C"&&!curCrossed&&nn&&nn.side>=0&&nn.side!==cur.side)continue; // 砲未过河：河湾角不许跨国
+      pendingAxis=axisOf(cur,inDir);return[k];
+    }
   }
   return [];
 }
@@ -495,6 +500,7 @@ function continuations(prev,cur){
 function rayWalk(p,n0,isCannon){
   const res=[];let prev=nodes.get(p.k),cur=nodes.get(n0),mount=false;
   const seen=new Set();pendingAxis=null;
+  curP=p;const pn=nodes.get(p.k);curCrossed=!pn||!!pn.center||pn.side!==p.side;
   while(cur&&!seen.has(cur.k)){
     if(cur.center){
       if(isCannon){
