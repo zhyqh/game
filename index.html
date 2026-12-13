@@ -291,11 +291,13 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <h3>三国象棋 · 规则</h3>
     <ul>
       <li>棋盘由<b>三块中国象棋半盘</b>按 120° 拼合，棋子落在<b>线的交叉点</b>上；三方按 <b>魏 → 蜀 → 吴</b> 轮流走子。</li>
-      <li>每方九路五线、九宫、楚河汉界一应俱全；河岸有<b>五道栈桥</b>汇于中央<b>「鼎」</b>，两翼河湾另有对接桥，过河路线众多，不必挤一处强渡。</li>
+      <li>每方九路五线、九宫、楚河汉界一应俱全；河岸有<b>五道栈桥</b>汇于中央<b>「中原」</b>，两翼河湾另有对接线，过河路线众多，不必挤一处强渡。</li>
+      <li><b>河线首尾相接</b>：河湾四角把三国接成环，<b>河道接河道、边线接边线</b>——沿己方河线一路走下去，会顺着对面的河道继续绕到第三国，边线同样如此；砲因此能绕环远射。</li>
       <li>走法依<b>中国象棋</b>：<b>車</b>沿直线任意格、不可越子；<b>砲/炮</b>直线移动、吃子须隔一子作炮架。</li>
+      <li><b>中原</b>是三方栈桥的交汇处，不是直线上的一格：<b>車不能进</b>；<b>砲/炮可以开进中原，也能打中原上的子</b>，站上中原后可向任意一路开炮；但<b>任何子都不能「穿过」中原去打对面</b>——要打对面，走河湾的对接线。</li>
       <li><b>馬</b>走「日」字，蹩马腿不可行；<b>相/象</b>走「田」字，塞象眼不可行，且<b>不能过河</b>。</li>
       <li><b>仕/士</b>沿九宫斜线走一步；<b>帥/將</b>沿九宫直线走一步，均不出九宫。</li>
-      <li><b>兵/卒</b>只能向前、永不后退；<b>过河前不可横走</b>，踏上他国河岸或鼎心之后才可横移。兵不升变，到鼎心可入任意一国。</li>
+      <li><b>兵/卒</b>只能向前、永不后退；<b>过河前不可横走</b>，踏上他国河岸或中原之后才可横移。兵不升变，到中原可入任意一国。</li>
       <li><b>吃将出局</b>：帥/將被吃，该方立即覆灭、余子尽撤；轮到某方而无合法走法（困毙）同样出局。</li>
       <li>最后存活的一方获胜。被将军会有警示；本变体不设「送将禁手」，请自行护驾。</li>
       <li><b>人机</b>：你执蜀汉，魏、吴为高级电脑（三层遍历 + 局面评估）。<b>本地</b>：同屏三人轮流。<b>联机</b>：房主执魏，房间码开局，空位电脑接管；联机不可悔棋。</li>
@@ -439,6 +441,13 @@ function kingOf(s){return pieces.find(p=>p.alive&&p.side===s&&p.type==="K");}
 function hasKing(s){return pieces.some(p=>p.alive&&p.side===s&&p.type==="K");}
 
 /* SECTION: move-generation（中国象棋走法） */
+let pendingAxis=null;   // 过河湾角时，记住「从哪种线过来的」，过界后接着同一种线走
+function axisOf(node,dir){
+  const o=pos(node.side,0,0),a=pos(node.side,1,0),b=pos(node.side,0,1);
+  const ux=[a[0]-o[0],a[1]-o[1]],vx=[b[0]-o[0],b[1]-o[1]];
+  const du=Math.abs(dir[0]*ux[0]+dir[1]*ux[1]),dv=Math.abs(dir[0]*vx[0]+dir[1]*vx[1]);
+  return du>=dv?"u":"v";
+}
 function continuations(prev,cur){
   const inDir=[cur.x-prev.x,cur.y-prev.y];
   const nbrs=(adj.get(cur.k)||[]).filter(k=>k!==prev.k&&et(cur.k,k)!=="diag");
@@ -449,6 +458,16 @@ function continuations(prev,cur){
   }
   const inType=et(prev.k,cur.k);
   if(inType==="link"){
+    // 河湾角上过界：哪种线过来，就接着哪种线走（河道接河道、边线接边线）
+    const axis=pendingAxis;
+    pendingAxis=null;
+    if(axis){
+      for(const k of nbrs){
+        if(et(cur.k,k)!=="grid")continue;
+        const n=nodes.get(k);
+        if(axis==="u"?(n.v===cur.v&&n.u!==cur.u):(n.u===cur.u&&n.v!==cur.v))return[k];
+      }
+    }
     let best=null,bd=-1e9;
     for(const k of nbrs){
       if(et(cur.k,k)!=="grid")continue;
@@ -466,15 +485,25 @@ function continuations(prev,cur){
     const dot=dx*inDir[0]+dy*inDir[1];
     if(Math.abs(cross)<0.01&&dot>0)return[k];
   }
-  for(const k of nbrs){if(et(cur.k,k)==="link")return[k];}
+  for(const k of nbrs){
+    if(et(cur.k,k)==="link"){pendingAxis=axisOf(cur,inDir);return[k];}
+  }
   return [];
 }
-// 車/砲沿直线走：鼎心是三方路口而非直线，故车炮不入鼎，保持「車直行」不变
+// 車/砲沿直线走：中原是三方路口而非直线，故車不入中原、也不穿中原；
+// 砲例外：可以开进中原、可以打中原上的子，站上中原后向任意一路开炮。
 function rayWalk(p,n0,isCannon){
   const res=[];let prev=nodes.get(p.k),cur=nodes.get(n0),mount=false;
-  const seen=new Set();
+  const seen=new Set();pendingAxis=null;
   while(cur&&!seen.has(cur.k)){
-    if(cur.center)break;
+    if(cur.center){
+      if(isCannon){
+        const occ=board.get("C");
+        if(occ){if(mount&&occ.side!==p.side)res.push("C");}  // 隔一子打中原上的子
+        else if(!mount)res.push("C");                        // 空中原，砲可以开进去
+      }
+      break;
+    }
     seen.add(cur.k);
     const occ=board.get(cur.k);
     if(!isCannon){
@@ -508,7 +537,14 @@ function genMoves(p){
     if(occ&&occ.side===p.side)return;
     res.push(tk);
   };
-  if(node.center){ // 鼎心：兵可入任意一国；其它子只能就近出鼎
+  if(node.center){ // 中原：兵可入任意一国；砲可向任意一路开炮；其它子只能就近出中原
+    if(p.type==="C"){
+      const set=new Set();
+      for(const n0 of adj.get("C")||[]){
+        for(const k of rayWalk(p,n0,true))set.add(k);
+      }
+      return [...set];
+    }
     for(const k of adj.get("C")||[])tryPush(k);
     return res;
   }
@@ -1444,14 +1480,17 @@ function render(){
       if(k<n&&et(k,n)==="link")line(k,n,"#a98c5f",1.2);
     }
   }
-  // 中央鼎
+  // 中央中原
   {
     const X=view.ox,Y=view.oy;
     ctx.beginPath();ctx.arc(X,Y,S*0.5,0,7);
     ctx.fillStyle="#e9d3a0";ctx.fill();
     ctx.strokeStyle="#8a6a33";ctx.lineWidth=1.6;ctx.stroke();
-    ctx.fillStyle="#6b4d1e";ctx.font="700 "+Math.round(S*0.55)+"px KaiTi,serif";
-    ctx.fillText("鼎",X,Y+S*0.03);
+    if(!board.get("C")){
+      ctx.fillStyle="#6b4d1e";ctx.font="700 "+Math.round(S*0.38)+"px KaiTi,serif";
+      ctx.fillText("中",X,Y-S*0.19);
+      ctx.fillText("原",X,Y+S*0.21);
+    }
   }
   // 国号
   for(let s=0;s<3;s++){
