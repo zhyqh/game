@@ -119,6 +119,13 @@ input{font-family:inherit;font-size:16px;padding:8px 10px;border-radius:8px;min-
 .mode-card b{font-size:20px;letter-spacing:4px;color:#5a3d1e}
 .mode-card span{font-size:13px;line-height:1.6;color:#8a7354;letter-spacing:1px}
 .mode-card:hover{border-color:#c9a25a;box-shadow:0 6px 22px rgba(90,61,30,.18);filter:none}
+/* 人机难度四档 */
+.lv-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.lv{display:inline-flex;align-items:center;justify-content:center;min-width:54px;min-height:32px;padding:4px 12px;
+  border-radius:999px;border:1px solid #d9c49a;background:#fffdf6;color:#7a6244;font-size:13px;
+  letter-spacing:1px;position:relative;z-index:2;cursor:pointer}
+.lv.on{border-color:#b8862f;background:linear-gradient(180deg,#f6e2b4,#e9c887);color:#4a3315;font-weight:700}
+.lv[data-lv="hell"].on{border-color:#a33a2c;background:linear-gradient(180deg,#f3bdb2,#dd8a78);color:#4a150f}
 .menu .tip{margin-top:22px;font-size:12.5px;color:#9b8563;letter-spacing:1px;line-height:1.8}
 /* SECTION: lobby */
 .lobby-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
@@ -284,7 +291,13 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div class="modes">
       <button class="mode-card" data-mode="ai">
         <b>人机对战</b>
-        <span id="aiCardTip">你执蜀汉，魏吴两路高级电脑左右夹击</span>
+        <span id="aiCardTip">你执蜀汉，魏吴两路电脑（难度：普通）</span>
+        <span class="lv-row" id="lvRow">
+          <span class="lv" data-lv="easy">简单</span>
+          <span class="lv" data-lv="normal">普通</span>
+          <span class="lv" data-lv="hard">困难</span>
+          <span class="lv" data-lv="hell">地狱</span>
+        </span>
       </button>
       <button class="mode-card" data-mode="local">
         <b>本地对战</b>
@@ -296,7 +309,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       </button>
     </div>
     <div class="log-entry"><button class="ghost" id="logBtn">更新日志 · 往期版本</button></div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v6.5 · 12-13</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v6.6 · 12-13</div></div>
   </div>
 </div>
 
@@ -356,7 +369,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <li><b>兵/卒</b>只能向前、永不后退；<b>过河前不可横走</b>，踏上他国河岸或中原之后才可横移。兵不升变，到中原可入任意一国。</li>
       <li><b>吃将出局</b>：帥/將被吃，该方立即覆灭、余子尽撤；轮到某方而无合法走法（困毙）同样出局。</li>
       <li>最后存活的一方获胜。被将军会有警示；本变体不设「送将禁手」，请自行护驾。</li>
-      <li><b>人机</b>：你执蜀汉，魏、吴为高级电脑（三层遍历 + 局面评估）。<b>本地</b>：同屏三人轮流。<b>联机</b>：房主执魏，房间码开局，空位电脑接管；联机不可悔棋。</li>
+      <li><b>人机</b>：你执所选阵营，另外两国为电脑，难度四档（简单 / 普通 / 困难 / 地狱，困难与地狱会长时间算棋）。<b>本地</b>：同屏三人轮流。<b>联机</b>：房主执所选阵营，房间码开局，空位电脑接管；联机不可悔棋。</li>
     </ul>
     <div class="close-row"><button id="rulesClose">明白</button></div>
   </div>
@@ -850,7 +863,40 @@ function evaluate(me){
   others.sort((a,b)=>b-a);
   return raw[me]-others[0]-others[1]*0.35;
 }
-let searchDeadline=0,searchAborted=false;
+let searchDeadline=0,searchAborted=false,aiNodes=0,qDepth=0;
+/* 吃子延伸：只在“吃子”着法上再往下搜几层，专治「看漏一手被吃」 */
+function qsearch(side,alpha,beta,me,plies){
+  aiNodes++;
+  if(searchAborted)return evaluate(me);
+  if(performance.now()>searchDeadline){searchAborted=true;return evaluate(me);}
+  let best=evaluate(me);
+  if(plies<=0)return best;
+  const moves=allMoves(side).filter(m=>board.get(m.k));
+  if(!moves.length)return best;
+  orderMoves(moves);
+  if(side===me){
+    if(best>alpha)alpha=best;
+    for(const m of moves){
+      const u=applyMove(m.p,m.k);
+      const sc=qsearch(nextLiveSide(side),alpha,beta,me,plies-1);
+      undoMove(u);
+      if(sc>best)best=sc;
+      if(best>alpha)alpha=best;
+      if(alpha>=beta)break;
+    }
+  }else{
+    if(best<beta)beta=best;
+    for(const m of moves){
+      const u=applyMove(m.p,m.k);
+      const sc=qsearch(nextLiveSide(side),alpha,beta,me,plies-1);
+      undoMove(u);
+      if(sc<best)best=sc;
+      if(best<beta)beta=best;
+      if(alpha>=beta)break;
+    }
+  }
+  return best;
+}
 function nextLiveSide(s){
   for(let i=1;i<=3;i++){const t=(s+i)%3;if(hasKing(t))return t;}
   return s;
@@ -864,9 +910,10 @@ function orderMoves(moves){
   return moves;
 }
 function neg(side,depth,alpha,beta,me){
+  aiNodes++;
   if(searchAborted)return evaluate(me);
   if(performance.now()>searchDeadline){searchAborted=true;return evaluate(me);}
-  if(depth<=0)return evaluate(me);
+  if(depth<=0)return qDepth>0?qsearch(side,alpha,beta,me,qDepth):evaluate(me);
   const moves=allMoves(side);
   if(!moves.length)return evaluate(me);
   if(depth>=2)orderMoves(moves);
@@ -887,17 +934,60 @@ function neg(side,depth,alpha,beta,me){
   }
   return best;
 }
+/* 四档人机难度：预算(ms) / 迭代深度 / 总时长上限 / 吃子延伸层数 / 随手率（简单档偶尔走闲棋，让新手有得下） */
+const AI_LEVELS={
+  easy:{name:"简单",budgets:[80],depths:[1],total:150,q:0,noise:0.45},
+  normal:{name:"普通",budgets:[260,700],depths:[2,3],total:900,q:0,noise:0},
+  hard:{name:"困难",budgets:[250,1000,3000],depths:[2,3,4],total:3200,q:0,noise:0},
+  hell:{name:"地狱",budgets:[300,1100,3600,5000],depths:[2,3,4],total:4200,q:0,verify:true,noise:0}
+};
+let aiLevel="normal";
+try{const v=localStorage.getItem("qh_ai_level");if(v&&AI_LEVELS[v])aiLevel=v;}catch(e){}
+function aiLevelName(){return (AI_LEVELS[aiLevel]||AI_LEVELS.normal).name;}
+/* 地狱档收尾：在候选里挑「走完对手吃不到大子」的那一手，专防送吃 */
+function rootVerify(s,pool){
+  let best=null,bestV=-1e9;
+  for(const m of pool){
+    const u=applyMove(m.p,m.k);
+    let worst=0;
+    for(let o=0;o<3;o++){
+      if(o===s||!hasKing(o))continue;
+      for(const om of allMoves(o)){
+        const v=board.get(om.k);
+        if(!v||v.side!==s)continue;
+        const gain=PIECE_VAL[v.type]||0;
+        if(gain>worst)worst=gain;
+      }
+    }
+    undoMove(u);
+    if(-worst>bestV){bestV=-worst;best=m;}
+  }
+  return best;
+}
 function aiChoose(s){
-  let moves=allMoves(s);
+  const cfg=AI_LEVELS[aiLevel]||AI_LEVELS.normal;
+  qDepth=cfg.q||0;  let moves=allMoves(s);
   if(!moves.length)return null;
   orderMoves(moves);
+  if(cfg.noise&&Math.random()<cfg.noise)return moves[Math.floor(Math.random()*moves.length)];
   let pool=[moves[0]];
-  const budgets=[200,520,700];
-  for(let i=0;i<budgets.length;i++){
-    const depth=[2,3,4][i];
+  const stat={level:aiLevel,depth:0,nodes:0,ms:0,rounds:0};
+  const tAll=performance.now();
+  aiNodes=0;
+  for(let i=0;i<cfg.depths.length;i++){
+    const depth=cfg.depths[i], budget=cfg.budgets[i];
+    if(i>0&&performance.now()-tAll>cfg.total)break;
     const t0=performance.now();
     searchAborted=false;
-    searchDeadline=t0+budgets[i];
+    searchDeadline=t0+budget;
+    /* 上一轮的候选排到最前，先算它们，深层搜索更不容易被截断带偏 */
+    if(i>0&&pool.length){
+      const keep=new Set(pool.map(m=>m.p+"|"+m.k));
+      moves.sort((a,b)=>{
+        const ha=keep.has(a.p+"|"+a.k)?0:1, hb=keep.has(b.p+"|"+b.k)?0:1;
+        return ha-hb;
+      });
+    }
     let bestScore=-INF,local=[];
     for(const m of moves){
       const u=applyMove(m.p,m.k);
@@ -909,7 +999,13 @@ function aiChoose(s){
     }
     if(searchAborted||!local.length)break;
     pool=local;
-    if(performance.now()-t0>budgets[i]*0.5)break; // 预算吃紧，不再加深
+    stat.depth=depth;stat.nodes=aiNodes;stat.ms=Math.round(performance.now()-tAll);stat.rounds=i+1;
+    if(performance.now()-t0>budget*0.6)break;
+  }
+  window.__qhAI=stat;
+  if(cfg.verify&&pool.length>1){
+    const v=rootVerify(s,pool);
+    if(v)return v;
   }
   return pool[Math.floor(Math.random()*pool.length)];
 }
@@ -1680,10 +1776,11 @@ function render(){
 
 /* SECTION: hud */
 function sideRole(s){
-  if(mode==="ai")return s===HUMAN?"你":"高级电脑";
+  if(mode==="ai")return s===HUMAN?"你":("电脑·"+aiLevelName());
   if(mode==="online"){
-    if(net.mySide<0)return net.humanSeats.includes(s)?"玩家":"高级电脑";
-    return s===net.mySide?"你":(net.humanSeats.includes(s)?"对手":"高级电脑");
+    if(net.mySide<0)return net.humanSeats.includes(s)?(net.names[s]||"玩家"):("电脑·"+aiLevelName());
+    if(s===net.mySide)return "你";
+    return net.humanSeats.includes(s)?(net.names[s]||"对手"):("电脑·"+aiLevelName());
   }
   return "玩家"+(s+1);
 }
@@ -1703,7 +1800,7 @@ function updateHUD(){
     if(mode==="local")extra="（同屏轮走）";
     else if(mode==="online"&&net.mySide<0)extra="（观战中）";
     else if(mine)extra="（你的回合）";
-    else extra=(mode==="online"?"（等待对手）":"（电脑运筹中…）");
+    else extra=(mode==="online"?"（等待对手）":"（电脑运筹中·"+aiLevelName()+"）");
     banner.textContent=SIDES[turn].name+"国行动"+extra;
     banner.style.color=SIDES[turn].dark;
   }
@@ -1817,13 +1914,26 @@ document.querySelectorAll(".mode-card").forEach(b=>{
   bindTap(b,()=>chooseMode(b.dataset.mode));
 });
 const sideButtons=[...document.querySelectorAll(".side-btn")];
+const lvBtnList=[...document.querySelectorAll("#lvRow .lv")];
+function paintLv(){
+  for(const b of lvBtnList)b.classList.toggle("on",b.dataset.lv===aiLevel);
+}
 function paintSides(){
   for(const b of sideButtons)b.classList.toggle("on",Number(b.dataset.side)===myPick);
+  paintLv();
   const tip=document.getElementById("aiCardTip");
   if(tip){
     const others=[0,1,2].filter(s=>s!==myPick).map(s=>SIDES[s].name).join("、");
-    tip.textContent="你执"+SIDES[myPick].name+"（"+others+"两国由高级电脑操控）";
+    tip.textContent="你执"+SIDES[myPick].name+"（"+others+"两国由电脑操控 · 难度："+aiLevelName()+"）";
   }
+}
+for(const b of lvBtnList){
+  bindTap(b,ev=>{
+    if(ev&&ev.stopPropagation)ev.stopPropagation();
+    aiLevel=b.dataset.lv||"normal";
+    try{localStorage.setItem("qh_ai_level",aiLevel);}catch(e){}
+    paintSides();
+  });
 }
 for(const b of sideButtons){
   bindTap(b,ev=>{
@@ -1948,10 +2058,14 @@ function saveName(){
 }
 /* SECTION: 更新日志 */
 const CHANGELOG=[
-  {v:"v6.5",date:"12-13 · 当前版本",cur:true,items:[
-    "联机时不再冒出「脚本错误：Script error.」红条：CDN 联机库的跨域报错改为静默记进控制台，不影响对局",
-    "联机库拉不到时自动换镜像（jsdelivr → unpkg → staticfile），联机按钮不再点不动",
-    "红条改 8 秒自动消失，不再一直压在棋盘上"
+  {v:"v6.6",date:"12-13 · 当前版本",cur:true,items:[
+    "人机分四档：简单 / 普通 / 困难 / 地狱；困难、地狱会把算力拉满（地狱单步最多约 3 秒迭代加深）",
+    "军情栏不再写「对手」「高级电脑」，联机显示对方名号，人机显示「电脑·难度」",
+    "难度记在本机，下次进来还是上次选的那档"
+  ]},
+  {v:"v6.5",date:"12-13",items:[
+    "联机不再弹「脚本错误：Script error.」红条，第三方库跨域报错只进控制台",
+    "联机库拉不到自动换镜像，红条 8 秒自动消失"
   ]},
   {v:"v6.4",date:"12-13",old:2,items:[
     "进站先起名号：联机对局必须有名字，名字会显示在座位上，随时可改",
