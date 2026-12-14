@@ -272,14 +272,16 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
   background:rgba(255,250,238,.96);box-shadow:0 2px 10px rgba(70,48,20,.08)}
 .zzg-top h2{font-size:20px;letter-spacing:5px;color:#5a3d1e;white-space:nowrap}
 .zzg-round{margin-left:auto;font-size:12px;color:#7a6244;letter-spacing:1px;white-space:nowrap}
-.zzg-top button{min-height:36px;padding:5px 11px;font-size:12px;letter-spacing:1px}
+.zzg-top button{min-height:36px;padding:5px 11px;font-size:12px;letter-spacing:1px;white-space:nowrap}
 .zzg-main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:10px;padding:10px}
-.zzg-boardbox{position:relative;min-width:0;min-height:0;border:1px solid #bca578;border-radius:12px;overflow:hidden;
-  background:#d9cfb6;box-shadow:inset 0 0 30px rgba(72,52,25,.12)}
-.zzg-boardbox.zoomed{overflow-x:auto;overflow-y:hidden}
+.zzg-col{display:flex;flex-direction:column;min-width:0;min-height:0;gap:6px;overflow:auto}
+.zzg-tipbar{flex:0 0 auto;font-size:12px;line-height:1.5;color:#6b5334;letter-spacing:.5px;
+  background:rgba(255,250,238,.9);border:1px solid #d3bd92;border-radius:8px;padding:5px 9px}
+.zzg-boardbox{position:relative;flex:0 0 auto;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid #bca578;border-radius:12px;overflow:hidden;
+  background:#e7e0ca;box-shadow:inset 0 0 30px rgba(72,52,25,.12)}
+.zzg-boardbox.zoomed{overflow:auto;align-items:flex-start;justify-content:flex-start}
 #zzgBoard{display:block;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
-.zzg-boardtip{position:absolute;left:10px;top:9px;pointer-events:none;padding:5px 9px;border-radius:8px;
-  background:rgba(255,250,238,.88);border:1px solid rgba(201,162,90,.7);font-size:12px;color:#6b5334;letter-spacing:.5px}
 .zzg-side{min-height:0;display:flex;flex-direction:column;gap:9px;overflow-y:auto;padding-right:2px}
 .zzg-panel{background:rgba(255,250,238,.9);border:1px solid #cdb489;border-radius:11px;padding:10px 11px}
 .zzg-panel h3{font-size:13px;letter-spacing:3px;color:#6b4a1c;margin-bottom:7px}
@@ -323,7 +325,9 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
   .zzg-round{order:5;width:100%;text-align:center;margin:0;font-size:11px}
   .zzg-top button{min-height:34px;padding:4px 8px;font-size:11px}
   .zzg-main{display:flex;flex-direction:column;overflow-y:auto;padding:6px}
-  .zzg-boardbox{flex:0 0 auto;width:100%;height:min(64vh,520px);min-height:360px}
+  .zzg-col{gap:5px;overflow:visible;flex:0 0 auto;justify-content:flex-start}
+  .zzg-tipbar{font-size:11px;padding:4px 8px}
+  .zzg-boardbox{flex:0 0 auto;width:100%;height:auto;aspect-ratio:auto;min-height:0}
   .zzg-side{overflow:visible;flex:0 0 auto;display:grid;grid-template-columns:1fr;gap:7px}
   .zzg-panel{padding:8px 9px}
   .zzg-log{max-height:130px}
@@ -487,7 +491,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       </button>
       <button class="hub-game" id="zzBtn">
         <span class="hub-cover">昭昭</span>
-        <span class="hub-info"><b>昭昭天明</b><span>可玩 · 明末三方六角兵棋，破关、流民、大捷与定都</span></span>
+        <span class="hub-info"><b>昭昭天明</b><span>可玩 · 明末三方地图兵棋，破关、流民、大捷与定都</span></span>
         <span class="hub-go">进去推演 →</span>
       </button>
     </div>
@@ -518,7 +522,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.0 · 12-14</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.1 · 12-14</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -802,7 +806,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <p>把上面这套 4–8 小时的桌面规则压成网页 / 手机能玩的一局 8–12 分钟：</p>
         <h4>一、盘面</h4>
         <ul>
-          <li>42 格六角盘：覆盖北中国主要城池、关隘、山地与海岸，三方各有起始核心。</li>
+          <li>42 块地盘：按真实经纬度铺在北中国，从蒙古草原、辽东到长江，含黄河、长江与长城一线；相邻关系按地块接壤计算。</li>
           <li>每格最多放 3 个兵种标记 + 1 名将领，超了就得分格。</li>
         </ul>
         <h4>二、三种资源</h4>
@@ -886,9 +890,11 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <button class="ghost" id="zzgRestart">重开</button>
   </div>
   <div class="zzg-main">
-    <div class="zzg-boardbox">
-      <canvas id="zzgBoard" aria-label="昭昭天明六角格地图"></canvas>
-      <div class="zzg-boardtip" id="zzgBoardTip">点自己的部队，再点相邻格移动或进攻</div>
+    <div class="zzg-col">
+      <div class="zzg-tipbar" id="zzgBoardTip">点自己的部队，再点相邻格移动或进攻</div>
+      <div class="zzg-boardbox">
+        <canvas id="zzgBoard" aria-label="昭昭天明地图"></canvas>
+      </div>
     </div>
     <aside class="zzg-side">
       <div class="zzg-panel"><h3>三方态势</h3><div class="zzg-factions" id="zzgStats"></div></div>
@@ -913,7 +919,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <div class="zzg-modal" id="zzgSetup">
   <div class="zzg-dialog">
     <h3>昭昭天明</h3>
-    <p class="sub">明 · 清 · 义军三方非对称兵棋<br>这是一版按原作机制简化的网页推演，保留六角地图与阵营差异</p>
+    <p class="sub">明 · 清 · 义军三方非对称兵棋<br>这是一版按原作机制简化的网页推演，保留北中国地图与阵营差异</p>
     <div class="zzg-label">玩法</div>
     <div class="zzg-choices" id="zzgModes">
       <button class="zzg-choice on" data-mode="ai">人机推演<small>你选一方，其余电脑</small></button>
@@ -2771,7 +2777,8 @@ function saveName(){
 }
 /* SECTION: 更新日志 */
 const CHANGELOG=[
-  {v:"v8.0",date:"12-14 · 当前版本",cur:true,items:["「昭昭天明」变成真正可玩的游戏：42 格六角地图、明 / 清 / 义军三方、人机 / 同屏 / 观战","实现移动、骰点战斗、招兵、棱堡、天灾、民心、贪腐、诏狱捞人、破关劫掠、定都与三方独立计分","原作设定与简化规则收进对局右上角的「规则设定」"]},
+  {v:"v8.1",date:"12-14 · 当前版本",cur:true,items:["昭昭天明的地图改成按真实经纬度铺的地盘图：蒙古草原、辽东、京畿、山东半岛、黄河与长江、长城一线都在该在的位置，邻接按接壤算","关隘能守住了：辽东一侧只能从山海关进关，锦州 / 宁远不再翻墙","手机端重排：地图按比例铺满、不再被面板切掉，提示条移到地图上方不挡盘面，放大后可横向纵向拖看"]},
+  {v:"v8.0",date:"12-14",items:["「昭昭天明」变成真正可玩的游戏：地图、明 / 清 / 义军三方、人机 / 同屏 / 观战","实现移动、骰点战斗、招兵、棱堡、天灾、民心、贪腐、诏狱捞人、破关劫掠、定都与三方独立计分","原作设定与简化规则收进对局右上角的「规则设定」"]},
   {v:"v7.8",date:"12-14",items:["首页加了「昭昭天明」设定集：明末三方兵棋的阵营、回合、兵种地形、简化网页规则都收在里面","设定集带数据页，一键复制阵营 / 兵种 / 地形 / 将领 / 剧本 / 天灾表的 JSON"]},
   {v:"v7.7",date:"12-14",items:["「更新日志」搬到首页最下面，象棋菜单不再放它","去掉往期版本试玩：不再内嵌老版本，文件因此从 800KB 缩到 115KB"]},
   {v:"v7.6",date:"12-14",items:["去掉首页「下一款 · 还在琢磨」占位条，列表只留真游戏"]},
@@ -3034,9 +3041,15 @@ const RAW=[
  [["汉中","mountain",0,"陕西"],["郧阳","mountain",2,"河南"],["南阳","plain",2,"河南"],["汝宁","plain",0,"河南"],["归德","plain",0,"河南"],["徐州","city",0,"南直隶"],["淮安","coast",0,"南直隶"]],
  [["阶州","mountain",0,"甘肃"],["襄阳","city",0,"湖广"],["武昌","city",0,"湖广"],["九江","river",0,"湖广"],["扬州","city",0,"南直隶"],["应天府","city",0,"南直隶"],["长江","river",0,"南直隶"]]
 ];
+/* 真实经纬度：按地理摆格（v8.1） */
+const GEO={"蒙古草原":[114,44.5],"辽阳":[123.6,40.6],"沈阳":[124.4,42.3],"锦州":[122.0,41.6],"朝鲜":[126.0,39.4],"义州":[124.9,40.5],"渤海":[120.2,38.6],"河套":[108.5,41.2],"宣府":[114.0,41.6],"大同":[112.6,40.2],"蓟州":[118.4,41.0],"宁远":[121.0,41.3],"山海关":[119.2,39.9],"旅顺":[121.9,37.9],"榆林":[109.7,38.3],"延安":[109.5,36.6],"太原":[112.5,37.9],"顺天府":[115.9,39.7],"天津":[118.0,38.3],"登州":[121.4,37.4],"黄海":[123.4,35.6],"甘肃":[103.8,36.1],"西安":[108.9,34.3],"商洛":[110.2,34.0],"洛阳":[112.4,34.6],"开封":[114.3,34.8],"济南":[117,36.7],"青州":[119.2,36.3],"汉中":[107,33.1],"郧阳":[111.0,32.4],"南阳":[112.6,32.7],"汝宁":[114.6,32.4],"归德":[115.8,34.2],"徐州":[117.6,34.1],"淮安":[119.4,33.1],"阶州":[104.9,33.4],"襄阳":[112.1,31.4],"武昌":[114.6,30.2],"九江":[116.4,29.4],"扬州":[119.6,32.2],"应天府":[118.6,31.2],"长江":[117.6,29.6]};
+const LON0=103,LON1=127,LAT0=29,LAT1=45,MAPK=1.22;
+const BOX={x0:0,y0:0,x1:MAPK,y1:1};
+const RIVERS=[["黄河",["河套","延安","洛阳","开封","归德","徐州","淮安"]],["长江",["武昌","九江","应天府","扬州"]]];
 const DISASTER=["京畿","山东","山西","陕西","河南","辽东"];
+const SHORTN={"顺天府":"顺天","应天府":"应天","蒙古草原":"蒙古","河套":"河套"};
 const FIVE=["大同","太原","西安","开封","济南"];
-let S=null, runId=0, aiTimer=0, geom={size:30,ox:0,oy:0,w:0,h:0}, hover=-1, zoomed=false;
+let S=null, runId=0, aiTimer=0, geom={w:0,h:0,pad:8,fit:null}, hover=-1, zoomed=false;
 let setup={mode:"ai",side:0,scene:"reform"};
 const canvas=$("zzgBoard"), ctx=canvas.getContext("2d");
 function rand(n){return Math.floor(Math.random()*n);}
@@ -3053,7 +3066,11 @@ function addLog(text){
 }
 function makeCells(scene){
   const out=[];
-  RAW.forEach((row,r)=>row.forEach((v,c)=>out.push({id:out.length,r,c,name:v[0],t:v[1],owner:v[2],home:v[2],province:v[3],morale:v[1]==="sea"?0:(v[1]==="city"?7:6),fort:v[1]==="pass",army:null,raided:false})));
+  RAW.forEach((row,r)=>row.forEach((v,c)=>{
+    const g=GEO[v[0]]||[LON0+12,LAT0+8];
+    const gx=(g[0]-LON0)/(LON1-LON0), gy=(LAT1-g[1])/(LAT1-LAT0);
+    out.push({id:out.length,r,c,name:v[0],t:v[1],owner:v[2],home:v[2],province:v[3],morale:v[1]==="sea"?0:(v[1]==="city"?7:6),fort:v[1]==="pass",army:null,raided:false,gx,gy,sx:gx*MAPK,sy:gy,poly:null});
+  }));
   function put(name,side,type,n,leader){const c=out.find(x=>x.name===name);if(c)c.army={side,type,n,leader};}
   put("沈阳",1,"cav",4,"皇太极");put("辽阳",1,"inf",3,"阿济格");put("锦州",1,"cav",3,"多尔衮");put("蒙古草原",1,"cav",2,null);
   put("宁远",0,"inf",3,"孙承宗");put("山海关",0,"cav",3,"吴三桂");put("顺天府",0,"inf",3,"卢象升");put("大同",0,"inf",2,null);put("太原",0,"inf",2,null);
@@ -3068,6 +3085,62 @@ function makeCells(scene){
   return out;
 }
 function cellFrom(arr,name){return arr.find(c=>c.name===name);}
+function voronoi(sites,box){
+  return sites.map((s,i)=>{
+    let poly=[[box.x0,box.y0],[box.x1,box.y0],[box.x1,box.y1],[box.x0,box.y1]];
+    for(let j=0;j<sites.length&&poly.length>2;j++){
+      if(j===i)continue;
+      const o=sites[j],out=[];
+      const f=p=>(p[0]-(s.x+o.x)/2)*(o.x-s.x)+(p[1]-(s.y+o.y)/2)*(o.y-s.y);
+      for(let a=0;a<poly.length;a++){
+        const A=poly[a],B=poly[(a+1)%poly.length],fa=f(A),fb=f(B);
+        if(fa<=0)out.push(A);
+        if((fa<0&&fb>0)||(fa>0&&fb<0)){const t=fa/(fa-fb);out.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t]);}
+      }
+      poly=out;
+    }
+    return poly;
+  });
+}
+function buildGeo(){
+  const polys=voronoi(S.cells.map(c=>({x:c.sx,y:c.sy})),BOX);
+  S.cells.forEach((c,i)=>{c.poly=polys[i]||[];});
+  const nb=S.cells.map(()=>[]);
+  for(let i=0;i<S.cells.length;i++)for(let j=i+1;j<S.cells.length;j++){
+    let shared=0;
+    const A=S.cells[i].poly,B=S.cells[j].poly;
+    for(let a=0;a<A.length;a++){
+      for(let b=0;b<B.length;b++){
+        if(Math.abs(A[a][0]-B[b][0])<2e-3&&Math.abs(A[a][1]-B[b][1])<2e-3){shared++;break;}
+      }
+    }
+    if(shared>=2){nb[i].push(j);nb[j].push(i);}
+  }
+  const land=i=>S.cells[i].t!=="sea";
+  const dist=(i,j)=>Math.hypot(S.cells[i].sx-S.cells[j].sx,S.cells[i].sy-S.cells[j].sy);
+  const from=start=>{const seen=new Set([start]),q=[start];while(q.length){const v=q.pop();for(const n of nb[v])if(land(n)&&!seen.has(n)){seen.add(n);q.push(n);}}return seen;};
+  S.cells.forEach((c,i)=>{
+    if(!land(i))return;
+    const cand=S.cells.map((x,j)=>j).filter(j=>j!==i&&land(j)).sort((a,b)=>dist(i,a)-dist(i,b));
+    let k=0;
+    while(nb[i].length<2&&k<cand.length){const j=cand[k++];if(!nb[i].includes(j)){nb[i].push(j);nb[j].push(i);}}
+  });
+  const seed=S.cells.findIndex(c=>c.t!=="sea");
+  let seen=from(seed);
+  S.cells.forEach((c,i)=>{
+    if(!land(i)||seen.has(i))return;
+    let best=-1,bd=1e9;
+    seen.forEach(j=>{const d=dist(i,j);if(d<bd){bd=d;best=j;}});
+    if(best>=0&&!nb[i].includes(best)){nb[i].push(best);nb[best].push(i);seen=from(seed);}
+  });
+  /* 关隘要守得住：辽东一侧只能从山海关进关，不能从锦州/宁远直接越墙 */
+  const idx=n=>S.cells.findIndex(c=>c.name===n);
+  [["锦州","蓟州"],["宁远","蓟州"],["锦州","宣府"]].forEach(([a,b])=>{
+    const i=idx(a),j=idx(b);if(i<0||j<0)return;
+    nb[i]=nb[i].filter(x=>x!==j);nb[j]=nb[j].filter(x=>x!==i);
+  });
+  S.nb=nb;
+}
 function newGame(){
   clearTimeout(aiTimer);
   const scene=setup.scene;
@@ -3077,6 +3150,7 @@ function newGame(){
       {gold:5,food:8,raids:0,entered:false},
       {gold:3,food:6,emperor:false,capital:-1,collapsed:0}
     ],selected:-1,logs:[],over:false,winner:-1};
+  buildGeo();
   runId++; S.run=runId;
   $("zzgResult").classList.remove("show");$("zzgSetup").classList.remove("show");$("zzGame").classList.add("show");
   addLog("剧本开始："+(scene==="reform"?"励精图治":scene==="sunset"?"日落西山":"全剧本")+"，明军先行动。");
@@ -3101,9 +3175,8 @@ function syncSetup(){
   $("zzgSides").style.display=setup.mode==="ai"?"grid":"none";
 }
 function neighbors(idx){
-  const c=S.cells[idx], even=c.r%2===0;
-  const ds=even?[[1,0],[-1,0],[0,-1],[-1,-1],[0,1],[-1,1]]:[[1,0],[-1,0],[1,-1],[0,-1],[1,1],[0,1]];
-  return ds.map(d=>S.cells.find(x=>x.r===c.r+d[0]&&x.c===c.c+d[1])).filter(x=>x&&x.t!=="sea").map(x=>x.id);
+  if(!S||!S.nb)return [];
+  return (S.nb[idx]||[]).filter(n=>S.cells[n]&&S.cells[n].t!=="sea");
 }
 function unitRange(c){return c.army?UNITS[c.army.type].move:1;}
 function reachable(idx){
@@ -3343,49 +3416,144 @@ function renderAll(){if(!S)return;renderStats();renderSel();renderActions();rend
 function resize(){
   if(!$("zzGame").classList.contains("show"))return;
   const box=canvas.parentElement.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1);
-  const w=zoomed?Math.max(box.width,720):box.width,h=box.height;
+  const aspect=(BOX.x1-BOX.x0)/(BOX.y1-BOX.y0);
+  let w=zoomed?Math.max(320,box.width)*1.55:Math.max(1,box.width);
+  w=Math.round(w);
+  let h=Math.round(w/aspect);
   canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));
-  canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
-  const size=Math.max(10,Math.min((w-16)/(Math.sqrt(3)*7.5),(h-16)/8));
-  geom={size,ox:(w-Math.sqrt(3)*7.5*size)/2,oy:(h-8*size)/2,w,h};draw();
+  canvas.style.width=w+"px";canvas.style.height=h+"px";
+  canvas.style.touchAction=zoomed?"pan-x pan-y":"manipulation";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  geom={w,h,pad:zoomed?14:8,fit:null};draw();
 }
-function center(c){return{x:geom.ox+Math.sqrt(3)*geom.size*(c.c+0.5*(c.r%2)+0.5),y:geom.oy+geom.size*(1.5*c.r+1)};}
-function polygon(c){
-  const p=center(c), arr=[];for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);arr.push([p.x+geom.size*Math.cos(a),p.y+geom.size*Math.sin(a)]);}return arr;
+function fitMap(){
+  const {w,h,pad}=geom,bx=BOX.x1-BOX.x0,by=BOX.y1-BOX.y0;
+  const s=Math.max(.0001,Math.min((w-2*pad)/bx,(h-2*pad)/by));
+  return {s,ox:(w-bx*s)/2-BOX.x0*s,oy:(h-by*s)/2-BOX.y0*s};
 }
-function pathPoly(arr){ctx.beginPath();arr.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();}
+function at(c,f){return[f.ox+c.sx*f.s,f.oy+c.sy*f.s];}
+function shapeOf(c,f){return c.poly.map(p=>[f.ox+p[0]*f.s,f.oy+p[1]*f.s]);}
+function tracePoly(pts){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();}
+function traceLine(pts){
+  ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length;i++){
+    const a=pts[i-1],b=pts[i];
+    if(i===pts.length-1){ctx.lineTo(b[0],b[1]);break;}
+    const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+    ctx.quadraticCurveTo(a[0],a[1],mx,my);
+  }
+}
+function boxOf(pts){
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  pts.forEach(p=>{x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1]);});
+  return {x0,y0,x1,y1,w:Math.max(0,x1-x0),h:Math.max(0,y1-y0)};
+}
+function fitFont(text,max,bw,lo,hi){
+  const f=Math.max(lo,Math.min(hi,bw/Math.max(2,text.length*1.08)));
+  return f;
+}
+function drawRivers(f){
+  ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
+  for(const [name,names] of RIVERS){
+    const pts=names.map(n=>cellAt(n)).filter(Boolean).map(c=>at(c,f));
+    if(pts.length<2)continue;
+    traceLine(pts);
+    ctx.strokeStyle=name==="黄河"?"rgba(96,138,158,.9)":"rgba(96,138,158,.8)";
+    ctx.lineWidth=name==="黄河"?3.4:2.8;ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawWall(f){
+  const pts=["大同","宣府","蓟州","山海关"].map(n=>cellAt(n)).filter(Boolean).map(c=>at(c,f));
+  if(pts.length<2)return;
+  ctx.save();ctx.setLineDash([6,4]);ctx.lineCap="round";
+  ctx.strokeStyle="rgba(122,92,54,.7)";ctx.lineWidth=2.4;traceLine(pts);ctx.stroke();ctx.restore();
+}
 function draw(){
   if(!S||!geom.w)return;
-  ctx.clearRect(0,0,geom.w,geom.h);ctx.fillStyle="#d9cfb6";ctx.fillRect(0,0,geom.w,geom.h);
+  const f=fitMap();geom.fit=f;
+  ctx.clearRect(0,0,geom.w,geom.h);
+  ctx.fillStyle="#e7e0ca";ctx.fillRect(0,0,geom.w,geom.h);
   const legal=S.selected>=0?reachable(S.selected):[];
-  for(const c of S.cells){
-    const poly=polygon(c), p=center(c);pathPoly(poly);
-    ctx.fillStyle=c.t==="sea"?"#a9c6cc":c.owner>=0?SIDES[c.owner].light:"#ded4bd";ctx.fill();
-    ctx.lineWidth=c.id===S.selected?3:1.2;ctx.strokeStyle=c.id===S.selected?"#d0911f":c.owner>=0?SIDES[c.owner].color:"#9e9076";ctx.stroke();
-    if(legal.includes(c.id)&&c.id!==S.selected){pathPoly(poly);ctx.fillStyle=c.army&&c.army.side!==S.side?"rgba(179,55,47,.22)":"rgba(46,125,79,.22)";ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=c.army&&c.army.side!==S.side?"#b3372f":"#2e7d4f";ctx.stroke();}
-    if(c.t==="sea"){ctx.fillStyle="#5d8790";ctx.font=`${Math.max(9,geom.size*.3)}px serif`;ctx.textAlign="center";ctx.fillText(c.name,p.x,p.y+3);continue;}
-    ctx.fillStyle="#4b3b28";ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.font=`${Math.max(8,Math.min(12,geom.size*.25))}px sans-serif`;
-    ctx.fillText(c.name,p.x,p.y-geom.size*.34);
-    ctx.font=`${Math.max(7,geom.size*.19)}px sans-serif`;ctx.fillStyle="#78684e";
-    ctx.fillText(`${TERRAIN[c.t].name} · 民${c.morale}${c.fort&&c.t!=="pass"?" · 堡":""}`,p.x,p.y-geom.size*.07);
-    if(S.res[2].capital===c.id){ctx.fillStyle="#8a5a1e";ctx.font=`bold ${Math.max(9,geom.size*.24)}px serif`;ctx.fillText("都城",p.x,p.y+geom.size*.2);}
-    if(c.army){
-      const a=c.army,w=geom.size*1.38,h=geom.size*.52,x=p.x-w/2,y=p.y+geom.size*.25;
-      ctx.fillStyle=SIDES[a.side].color;ctx.beginPath();ctx.roundRect(x,y,w,h,4);ctx.fill();
-      ctx.fillStyle="#fffaf0";ctx.font=`bold ${Math.max(8,Math.min(11,geom.size*.22))}px sans-serif`;
-      const text=(a.leader?a.leader+" ":"")+UNITS[a.type].icon+a.n;ctx.fillText(text,p.x,y+h/2+1);
+  const order=[...S.cells].sort((a,b)=>(a.t==="sea"?0:1)-(b.t==="sea"?0:1));
+  for(const c of order){
+    const pts=shapeOf(c,f);if(pts.length<3)continue;
+    tracePoly(pts);
+    ctx.fillStyle=c.t==="sea"?"#a6c3ca":c.owner>=0?SIDES[c.owner].light:"#ded4bd";ctx.fill();
+    ctx.lineJoin="round";
+    ctx.lineWidth=c.id===S.selected?2.6:1;
+    ctx.strokeStyle=c.id===S.selected?"#d0911f":c.owner>=0?SIDES[c.owner].color:"#a99b80";
+    ctx.stroke();
+    if(legal.includes(c.id)&&c.id!==S.selected){
+      tracePoly(pts);
+      const foe=c.army&&c.army.side!==S.side;
+      ctx.fillStyle=foe?"rgba(179,55,47,.24)":"rgba(46,125,79,.2)";ctx.fill();
+      ctx.lineWidth=1.8;ctx.strokeStyle=foe?"#b3372f":"#2e7d4f";ctx.stroke();
     }
+  }
+  drawRivers(f);drawWall(f);
+  for(const c of S.cells){
+    const pts=shapeOf(c,f);if(pts.length<3)continue;
+    const b=boxOf(pts);
+    let cx=0,cyy=0;pts.forEach(q=>{cx+=q[0];cyy+=q[1];});
+    const p=[cx/pts.length,cyy/pts.length];
+    ctx.save();tracePoly(pts);ctx.clip();
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    if(c.t==="sea"){
+      if(b.w>30){ctx.fillStyle="rgba(70,110,122,.7)";ctx.font=`${Math.max(8,Math.min(11,b.w*.22))}px serif`;ctx.fillText(c.name,p[0],p[1]);}
+      ctx.restore();continue;
+    }
+    const nameF=Math.max(8,Math.min(17,b.w*.2,b.h*.4));
+    const shown=(b.w<66&&SHORTN[c.name])?SHORTN[c.name]:c.name;
+    const sub=`${TERRAIN[c.t].name}·民${c.morale}${c.fort&&c.t!=="pass"?"·堡":""}`;
+    const hasArmy=!!c.army;
+    const pillFs=Math.max(7,Math.min(12,nameF*.88));
+    const pillH=pillFs+5;
+    const nameY=p[1]-2;
+    ctx.fillStyle="#3f301c";ctx.font=`bold ${nameF}px "Noto Serif SC",serif`;
+    ctx.fillText(shown,p[0],nameY,b.w-4);
+    if(!hasArmy&&b.w>96){
+      ctx.fillStyle="#7d6a4d";ctx.font=`${Math.max(7,Math.min(9,nameF*.48))}px sans-serif`;
+      ctx.fillText(sub,p[0],nameY+nameF*.72,b.w-4);
+    }
+    if(S.res[2].capital===c.id){
+      ctx.fillStyle="#8a5a1e";ctx.font=`bold ${Math.max(8,nameF*.7)}px serif`;
+      ctx.fillText("都城",p[0],nameY-nameF*.95);
+    }
+    if(c.army){
+      const a=c.army;
+      const full=(a.leader?a.leader:"")+UNITS[a.type].icon+a.n;
+      const short=UNITS[a.type].icon+a.n;
+      let label=b.w>=110?full:short;
+      let fs=pillFs;
+      ctx.font=`bold ${fs}px sans-serif`;
+      let tw=ctx.measureText(label).width;
+      const maxW=Math.min(b.w-6,120);
+      if(tw>maxW){label=short;ctx.font=`bold ${fs}px sans-serif`;tw=ctx.measureText(label).width;}
+      if(tw>maxW){fs=Math.max(6.5,fs*maxW/tw);ctx.font=`bold ${fs}px sans-serif`;tw=ctx.measureText(label).width;}
+      const bw=Math.min(maxW,tw+9),bh=fs+4;
+      let bx=p[0]-bw/2,by=p[1]+nameF*.55;
+      bx=Math.max(3,Math.min(geom.w-bw-3,Math.max(b.x0+2,Math.min(b.x1-bw-2,bx))));
+      by=Math.min(geom.h-bh-2,by);
+      ctx.fillStyle=SIDES[a.side].color;
+      ctx.beginPath();ctx.roundRect(bx,by,bw,bh,3.5);ctx.fill();
+      ctx.fillStyle="#fffaf0";ctx.textBaseline="middle";
+      ctx.fillText(label,p[0],by+bh/2+.5,bw-3);
+      ctx.textBaseline="middle";
+    }
+    ctx.restore();
   }
 }
 function hit(x,y){
+  const f=geom.fit;if(!S||!f)return -1;
   for(let i=S.cells.length-1;i>=0;i--){
-    const poly=polygon(S.cells[i]);let inside=false;
+    const poly=shapeOf(S.cells[i],f);if(poly.length<3)continue;
+    let inside=false;
     for(let a=0,b=poly.length-1;a<poly.length;b=a++){
       const xi=poly[a][0],yi=poly[a][1],xj=poly[b][0],yj=poly[b][1];
       if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;
     }
-    if(inside)return i;
+    if(inside)return S.cells[i].id;
   }return -1;
 }
 function clickCell(idx){
