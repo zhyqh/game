@@ -307,6 +307,10 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
   .zz-game.zzg-full .zzg-actions button{min-height:32px;font-size:11px}
 }
 .zz-game{overflow:hidden}
+.zzg-turntip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:12;display:none;
+  background:rgba(58,40,16,.86);color:#fff4da;font-size:12.5px;letter-spacing:1px;line-height:1.6;
+  padding:9px 15px;border-radius:22px;pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.zzg-turntip.show{display:block}
 /* 右侧抽屉：默认收起，只露一个「‹ 详情」把手，点开才拉出详情 */
 .zzg-side{position:absolute;top:0;bottom:0;width:var(--dw);max-width:94vw;z-index:7;
   display:flex;flex-direction:column;gap:9px;overflow-y:auto;
@@ -570,7 +574,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.7 · 12-14</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.8 · 12-14</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -930,6 +934,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 <!-- SECTION: 昭昭天明 · 可玩版 -->
 <div class="zz-game" id="zzGame">
+  <div class="zzg-turntip" id="zzgTurnTip">↻ 手机横过来看，就是完整的一张横版地图</div>
   <div class="zzg-top">
     <button class="ghost" id="zzgBack">← 游戏合集</button>
     <h2>昭昭天明</h2>
@@ -2833,7 +2838,8 @@ function saveName(){
 }
 /* SECTION: 更新日志 */
 const CHANGELOG=[
-  {v:"v8.7",date:"12-14 · 当前版本",cur:true,items:["修手机竖屏：点「全屏」后版图铺满整块屏幕，不再缩在顶部一小条、底下留一大片空白","手机竖屏常规对局也不留白：地图按可用宽高铺开，下方直接接抽屉把手","抽屉拉出时自动收起左上角的浮按钮，不再和「收起」按钮叠在一起"]},
+  {v:"v8.8",date:"12-14 · 当前版本",cur:true,items:["手机竖屏点全屏：整块画面横过来（逆时针转 90°），按横版铺满整屏，把手机横过来就是完整的一张横版地图；不再把版图纵向压成一条窄带","版图四周留 6% 边，东西两端的格子（甘肃镇、临洮府、沈阳、辽阳）不再被画布边缘裁掉半格","旋转后仍能点准格子：改用元素本地坐标取点，歪着点也不会点错城","竖屏全屏时浮出一句「手机横过来看」，3 秒自动消失"]},
+  {v:"v8.7",date:"12-14",cur:false,items:["修手机竖屏：点「全屏」后版图铺满整块屏幕，不再缩在顶部一小条、底下留一大片空白","手机竖屏常规对局也不留白：地图按可用宽高铺开，下方直接接抽屉把手","抽屉拉出时自动收起左上角的浮按钮，不再和「收起」按钮叠在一起"]},
   {v:"v8.6",date:"12-14",cur:false,items:["棋子换成桌游 token：势力色厚边框 + 米白卡面 + 兵种插画（步兵持枪带盾、骑兵骑马挺枪、炮兵推炮车），底边色条写兵种和兵力；缩到看不清插画时自动切成高对比剪影，放大后显示彩色插画","右侧详情改成抽屉：默认收在框外，点「‹ 详情」才拉出，点「收起 ›」推回，不再挤占地图宽度","点全屏后顶栏、提示条全部收起，版图按屏幕宽高各自拉伸，横屏一次看全 80 格、地图铺满整屏","修掉抽屉收起时仍露在框外一截的问题"]},
   {v:"v8.5",date:"12-14",cur:false,items:["版图按实物版图重画：80 块地盘全改成六角蜂窝格，格子大小统一，各省按实物分开染色（北直隶米白、山西、山东、河南、陕西、南直隶、湖广、辽东、四川各有底色），蒙古一带压成褐调","城池关隘挂红色竖排木牌，像实物版图上的红签；非城池格改用淡墨小字，挤不下就不标，留白更像原版","兵种改成小兵牌：米白 token 上画兵种剪影（持枪步兵 / 骑马骑兵 / 炮车炮兵），数量写在兵牌底条上，不再是「步2」这种纯文字","右侧改成抽屉：默认收起只留一条「‹ 详情」，点一下从右边拉出三方态势、本格行动与战报，点「收起 ›」推回去","点全屏后顶栏和提示条全收起来，地图独占整屏；横屏时版图按屏幕摊满，格线随比例补缝"]},
   {v:"v8.4",date:"12-14",cur:false,items:["地图往南补进四川与重庆：成都府、保宁府、顺庆府、重庆府、夔州府、叙州府六格，外加湖广的荆州府，全图 80 格","经纬取景南界压到北纬 28.3°、西界到东经 102°，四川盆地整套进版图；长江从叙州府—重庆府—夔州府—荆州府一路接到武昌","成都府开局驻明军，天灾省份加进四川"]},
@@ -3498,6 +3504,14 @@ function renderLog(){
   $("zzgLog").innerHTML=S.logs.map(x=>`<li><b>第${x.round}回合</b> ${x.text}</li>`).join("");
 }
 function renderAll(){if(!S)return;renderStats();renderSel();renderActions();renderLog();draw();canvas.dataset.debug=JSON.stringify({side:S.side,ap:S.ap,run:S.run,force:!!S.aiForce,human:canHuman(),over:S.over});}
+let turnTick=null;
+function turnTip(on){
+  const t=$("zzgTurnTip");if(!t)return;
+  clearTimeout(turnTick);
+  if(!on){t.classList.remove("show");return;}
+  t.classList.add("show");
+  turnTick=setTimeout(()=>t.classList.remove("show"),3400);
+}
 function resize(){
   const game=$("zzGame");
   if(!game.classList.contains("show"))return;
@@ -3506,6 +3520,14 @@ function resize(){
   const aspect=(BOX.x1-BOX.x0)/(BOX.y1-BOX.y0);
   /* 地图按「装得下」算：宽度和高度的可用空间都要满足，整张版图才不会被裁掉 */
   const col=canvas.closest(".zzg-col")||canvas.parentElement;
+  const mainEl=game.querySelector(".zzg-main");
+  const clearTurn=()=>{
+    game.classList.remove("zzg-turn");
+    [col,mainEl].forEach(el=>{ if(!el)return;
+      ["position","left","top","width","height","transform","transform-origin","gap","padding"].forEach(p=>el.style.removeProperty(p));
+    });
+  };
+  if(!full)clearTurn();
   const tip=col.querySelector(".zzg-tipbar");
   let availH=0;
   const st=getComputedStyle(col);
@@ -3517,11 +3539,26 @@ function resize(){
   let w=Math.round(zoomed?Math.max(320,box.width)*1.55:Math.max(1,box.width));
   let h=Math.round(w/aspect);
   if(!zoomed&&full){
-    /* 全屏：量整个游戏框来铺（手机竖屏时 col 高度不可靠，会只占顶部一条） */
+    /* 全屏：手机竖屏时把地图区整块转 90°，按横版铺满（不转就只能纵向压扁，东西两端还会被裁） */
     const gr=game.getBoundingClientRect();
-    const gh=Math.max(240,Math.round(gr.height||window.innerHeight));
-    const bw=Math.max(120,Math.round(Math.max(box.width,gr.width)-2));
-    w=bw;h=gh;
+    const vw=Math.max(240,Math.round(gr.width||window.innerWidth));
+    const vh=Math.max(240,Math.round(gr.height||window.innerHeight));
+    const turn=vh>vw+40;
+    const wasTurn=game.classList.contains("zzg-turn");
+    game.classList.toggle("zzg-turn",turn);
+    if(turn&&!wasTurn)turnTip(true); else if(!turn)turnTip(false);
+    if(turn){
+      /* 整块横过来（地图 + 抽屉 + 浮按钮一起转）：把手机向右横过来就是正的一张横版图 */
+      const el=mainEl||col;
+      el.style.position="absolute";el.style.left="0px";el.style.top=vh+"px";
+      el.style.width=vh+"px";el.style.height=vw+"px";
+      el.style.transform="rotate(-90deg)";el.style.transformOrigin="0 0";
+      el.style.gap="0";el.style.padding="0";
+      w=vh;h=vw;
+    }else{
+      clearTurn();
+      w=vw;h=vh;
+    }
   }else if(!zoomed&&availH){
     const bw=Math.max(1,box.width);
     if(matchMedia("(max-width:680px)").matches){
@@ -3565,9 +3602,11 @@ async function toggleFull(){
 }
 function fitMap(){
   const {w,h,pad}=geom,bx=BOX.x1-BOX.x0,by=BOX.y1-BOX.y0;
-  const aw=Math.max(1,w-2*pad),ah=Math.max(1,h-2*pad);
+  /* 留 6% 边：边缘六角格有半径，贴边会被画布裁掉半格 */
+  const k=0.94;
+  const aw=Math.max(1,(w-2*pad)*k),ah=Math.max(1,(h-2*pad)*k);
   const sx=aw/bx,sy=ah/by;
-  return {s:Math.min(sx,sy),sx,sy,ox:pad-BOX.x0*sx,oy:pad-BOX.y0*sy};
+  return {s:Math.min(sx,sy),sx,sy,ox:(w-aw)/2-BOX.x0*sx,oy:(h-ah)/2-BOX.y0*sy};
 }
 function at(c,f){return[f.ox+c.sx*f.sx,f.oy+c.sy*f.sy];}
 function shapeOf(c,f){return c.poly.map(p=>[f.ox+p[0]*f.sx,f.oy+p[1]*f.sy]);}
@@ -4179,9 +4218,10 @@ function scheduleAI(){
   const id=S.run;canvas.dataset.timer="scheduled";aiTimer=setTimeout(()=>{canvas.dataset.fired=String((+canvas.dataset.fired||0)+1);canvas.dataset.fireinfo=id+"/"+(S&&S.run)+"/"+(S&&S.over);if(S&&S.run===id&&!S.over){canvas.dataset.timer="acting";aiAct();}},420);
 }
 canvas.addEventListener("pointerdown",e=>{
-  const r=canvas.getBoundingClientRect();clickCell(hit(e.clientX-r.left,e.clientY-r.top));
+  /* offsetX/Y 是元素本地坐标，地图被 CSS 旋转 90° 时也能点准 */
+  clickCell(hit(e.offsetX,e.offsetY));
 });
-canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();hover=hit(e.clientX-r.left,e.clientY-r.top);});
+canvas.addEventListener("pointermove",e=>{hover=hit(e.offsetX,e.offsetY);});
 $("zzgModes").addEventListener("click",e=>{const b=e.target.closest(".zzg-choice");if(b){setup.mode=b.dataset.mode;syncSetup();}});
 $("zzgSides").addEventListener("click",e=>{const b=e.target.closest(".zzg-choice");if(b){setup.side=+b.dataset.side;syncSetup();}});
 $("zzgScenes").addEventListener("click",e=>{const b=e.target.closest(".zzg-choice");if(b){setup.scene=b.dataset.scene;syncSetup();}});
