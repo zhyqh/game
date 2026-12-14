@@ -602,6 +602,7 @@ window.addEventListener("unhandledrejection",e=>{
    不看时间窗口，慢机型 click 迟到一秒也不会误伤真实点击。 */
 function bindTap(el,fn){
   if(!el)return;
+  const hasPtr=!!window.PointerEvent;   /* 极老的浏览器没有指针事件，只能靠 click，这时不做「按下过」判断 */
   const go=ev=>{
     const t=Date.now();
     if(t-(el.__tapAt||0)<450)return;
@@ -619,7 +620,7 @@ function bindTap(el,fn){
     const done=el.__doneAt||0, armed=!!el.__pdAt;
     el.__doneAt=0;el.__pdAt=0;
     if(done&&t-done<2000)return;              /* 这一次手势 pointerup 已经处理过了 */
-    if(!armed&&ev.detail>0)return;            /* 没按下过＝切换界面时补发的 click，丢掉 */
+    if(!armed&&ev.detail>0&&hasPtr)return;    /* 没按下过＝切换界面时补发的 click，丢掉 */
     go(ev);
   });
 }
