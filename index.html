@@ -277,7 +277,7 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
 .zzg-col{display:flex;flex-direction:column;min-width:0;min-height:0;gap:6px;overflow:auto}
 .zzg-tipbar{flex:0 0 auto;font-size:12px;line-height:1.5;color:#6b5334;letter-spacing:.5px;
   background:rgba(255,250,238,.9);border:1px solid #d3bd92;border-radius:8px;padding:5px 9px}
-.zzg-boardbox{position:relative;flex:0 0 auto;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;
+.zzg-boardbox{position:relative;flex:0 0 auto;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;margin:auto 0;
   border:1px solid #bca578;border-radius:12px;overflow:hidden;
   background:#e7e0ca;box-shadow:inset 0 0 30px rgba(72,52,25,.12)}
 .zzg-boardbox.zoomed{overflow:auto;align-items:flex-start;justify-content:flex-start}
@@ -297,6 +297,8 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
   .zzg-top{padding:3px 7px;gap:5px}
   .zzg-top button{min-height:28px;padding:3px 8px;font-size:11px}
   .zzg-round{font-size:11px;letter-spacing:0}
+  .zz-game.zzg-full .zzg-main{grid-template-columns:minmax(0,1fr) 212px}
+  .zz-game.zzg-full .zzg-side{padding:5px;gap:6px}
   .zz-game.zzg-full .zzg-sel{min-height:0;font-size:11px;line-height:1.5}
   .zz-game.zzg-full .zzg-log{max-height:96px}
   .zz-game.zzg-full .zzg-actions button{min-height:32px;font-size:11px}
@@ -541,7 +543,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.2 · 12-14</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.3 · 12-14</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -709,7 +711,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
           <b>类型</b><span>版图兵棋推演 · 三方非对称对抗</span>
           <b>人数</b><span>2–4 人（标准 3 人，明 / 清 / 义军）</span>
           <b>时长</b><span>240–480 分钟，单局约 4–11 回合</span>
-          <b>地图</b><span>北起蒙古、南抵长江、东到朝鲜、西至甘肃（北中国 8 省）<br>网页版按真实经纬度铺成 42 块接壤地盘，含黄河、长江与长城一线</span>
+          <b>地图</b><span>北起蒙古、南抵长江、东到朝鲜、西至甘肃（北中国 8 省）<br>网页版按真实经纬度铺成 73 块接壤地盘：辽东的开原 / 抚顺 / 广宁 / 盖州 / 金州，京畿的通州 / 保定府 / 河间府 / 真定府 / 顺德府 / 永平府，居庸关 / 紫荆关 / 一片石 / 雁门关 / 固原镇等关隘，以及平阳府 / 潞安府 / 彰德府 / 卫辉府 / 东昌府 / 兖州府 / 宁夏镇 / 巩昌府 / 临洮府 / 凤阳府 / 察哈尔 / 喀喇沁 / 土默特 / 鄂尔多斯</span>
           <b>基调</b><span>明末王朝崩溃史：资源管理 + 军事微操 + 政治博弈</span>
         </div>
         <h4>三方各一句话</h4>
@@ -825,7 +827,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <p>把上面这套 4–8 小时的桌面规则压成网页 / 手机能玩的一局 8–12 分钟：</p>
         <h4>一、盘面</h4>
         <ul>
-          <li>42 块地盘：按真实经纬度铺在北中国，从蒙古草原、辽东到长江，含黄河、长江与长城一线；相邻关系按地块接壤计算。</li>
+          <li>73 块地盘：按真实经纬度铺在北中国，从蒙古草原、辽东到长江，含黄河、长江与长城一线；相邻关系按地块接壤计算。实物版图上的州府、军镇与关隘都在这张图上。</li>
           <li>每格最多放 3 个兵种标记 + 1 名将领，超了就得分格。</li>
         </ul>
         <h4>二、三种资源</h4>
@@ -2796,7 +2798,8 @@ function saveName(){
 }
 /* SECTION: 更新日志 */
 const CHANGELOG=[
-  {v:"v8.2",date:"12-14 · 当前版本",cur:true,items:["地图刻画细了一遍：纸底加暗角、平原拉丝、草原打点、山地画山脊、海岸铺沙、海面画浪，城池与关隘各有一枚小图符，黄河长江加河名，长城改成带垛口的实线","推演界面加了「全屏」：手机横过来点一下，地图顶满整屏、行动按钮留在旁边；桌面同样可用，ESC 退出","规则设定里的「复制 JSON」按钮去掉了，页面只留设定文字"]},
+  {v:"v8.3",date:"12-14 · 当前版本",cur:true,items:["版图补齐到 73 格：辽东的开原 / 抚顺 / 广宁 / 盖州 / 金州、京畿的通州 / 保定府 / 河间府 / 真定府 / 顺德府 / 永平府、关隘居庸关 / 紫荆关 / 一片石 / 雁门关 / 固原镇、山西平阳府 / 潞安府、河南彰德府 / 卫辉府、山东东昌府 / 兖州府、陕西宁夏镇、甘肃巩昌府 / 临洮府、南直隶凤阳府、蒙古察哈尔 / 喀喇沁 / 土默特 / 鄂尔多斯，实物地图上的地点都有了","地图按「装得下」算：宽度、高度都算一遍，手机横屏点全屏能一次看完整张版图，不再只露上半截","地名按版图叫法显示：大同镇、宣府镇、蓟镇、榆林镇、甘肃镇、天津卫、太原府、河南府等；长城线补上宁夏镇与居庸关"]},
+  {v:"v8.2",date:"12-14",cur:false,items:["地图刻画细了一遍：纸底加暗角、平原拉丝、草原打点、山地画山脊、海岸铺沙、海面画浪，城池与关隘各有一枚小图符，黄河长江加河名，长城改成带垛口的实线","推演界面加了「全屏」：手机横过来点一下，地图顶满整屏、行动按钮留在旁边；桌面同样可用，ESC 退出","规则设定里的「复制 JSON」按钮去掉了，页面只留设定文字"]},
   {v:"v8.1",date:"12-14",cur:false,items:["昭昭天明的地图改成按真实经纬度铺的地盘图：蒙古草原、辽东、京畿、山东半岛、黄河与长江、长城一线都在该在的位置，邻接按接壤算","关隘能守住了：辽东一侧只能从山海关进关，锦州 / 宁远不再翻墙","手机端重排：地图按比例铺满、不再被面板切掉，提示条移到地图上方不挡盘面，放大后可横向纵向拖看"]},
   {v:"v8.0",date:"12-14",items:["「昭昭天明」变成真正可玩的游戏：地图、明 / 清 / 义军三方、人机 / 同屏 / 观战","实现移动、骰点战斗、招兵、棱堡、天灾、民心、贪腐、诏狱捞人、破关劫掠、定都与三方独立计分","原作设定与简化规则收进对局右上角的「规则设定」"]},
   {v:"v7.8",date:"12-14",items:["首页加了「昭昭天明」设定集：明末三方兵棋的阵营、回合、兵种地形、简化网页规则都收在里面","设定集带数据页，一键复制阵营 / 兵种 / 地形 / 将领 / 剧本 / 天灾表的 JSON"]},
@@ -3036,20 +3039,27 @@ const UNITS={inf:{name:"步兵",icon:"步",power:1,move:1,cost:2},cav:{name:"骑
 const TERRAIN={plain:{name:"平原",def:0},city:{name:"城池",def:2},pass:{name:"关隘",def:3},mountain:{name:"山地",def:2},river:{name:"河流",def:1},steppe:{name:"草原",def:0},coast:{name:"海岸",def:0},sea:{name:"海面",def:0}};
 const LEADERS={"皇太极":3,"多尔衮":2,"阿济格":2,"孙传庭":3,"卢象升":3,"洪承畴":2,"吴三桂":3,"孙承宗":3,"朱大典":2,"李自成":3,"张献忠":3,"李过":2,"袁时中":2,"高迎祥":2,"罗汝才":2};
 const RAW=[
- [["蒙古草原","steppe",1,null],["辽阳","city",1,"辽东"],["沈阳","city",1,"辽东"],["锦州","plain",1,"辽东"],["朝鲜","plain",-1,null],["义州","coast",-1,null],["渤海","sea",-2,null]],
- [["河套","steppe",1,null],["宣府","pass",0,"宣大"],["大同","city",0,"宣大"],["蓟州","plain",0,"京畿"],["宁远","pass",0,"辽东"],["山海关","pass",0,"京畿"],["旅顺","coast",0,"辽东"]],
- [["榆林","city",0,"陕西"],["延安","plain",0,"陕西"],["太原","city",0,"山西"],["顺天府","city",0,"京畿"],["天津","coast",0,"京畿"],["登州","coast",0,"山东"],["黄海","sea",-2,null]],
- [["甘肃","mountain",0,"甘肃"],["西安","city",0,"陕西"],["商洛","mountain",2,"陕西"],["洛阳","city",0,"河南"],["开封","city",0,"河南"],["济南","city",0,"山东"],["青州","coast",0,"山东"]],
- [["汉中","mountain",0,"陕西"],["郧阳","mountain",2,"河南"],["南阳","plain",2,"河南"],["汝宁","plain",0,"河南"],["归德","plain",0,"河南"],["徐州","city",0,"南直隶"],["淮安","coast",0,"南直隶"]],
- [["阶州","mountain",0,"甘肃"],["襄阳","city",0,"湖广"],["武昌","city",0,"湖广"],["九江","river",0,"湖广"],["扬州","city",0,"南直隶"],["应天府","city",0,"南直隶"],["长江","river",0,"南直隶"]]
+ [["察哈尔","steppe",1,null],["喀喇沁","steppe",1,null],["土默特","steppe",-1,null],["鄂尔多斯","steppe",-1,null],["蒙古草原","steppe",1,null],["开原","city",1,"辽东"],["沈阳","city",1,"辽东"],["辽阳","city",1,"辽东"]],
+ [["抚顺","city",1,"辽东"],["大凌堡","pass",1,"辽东"],["锦州","plain",1,"辽东"],["宁远","pass",0,"辽东"],["山海关","pass",0,"京畿"],["一片石","pass",0,"京畿"],["永平府","plain",0,"京畿"],["蓟州","plain",0,"京畿"]],
+ [["广宁","city",1,"辽东"],["盖州","coast",1,"辽东"],["金州","coast",1,"辽东"],["旅顺","coast",0,"辽东"],["义州","coast",-1,null],["朝鲜","plain",-1,null],["渤海","sea",-2,null],["黄海","sea",-2,null]],
+ [["顺天府","city",0,"京畿"],["通州","plain",0,"京畿"],["居庸关","pass",0,"京畿"],["宣府","pass",0,"宣大"],["大同","city",0,"宣大"],["河间府","plain",0,"京畿"],["天津","coast",0,"京畿"],["保定府","city",0,"京畿"]],
+ [["紫荆关","pass",0,"京畿"],["真定府","city",0,"京畿"],["顺德府","plain",0,"京畿"],["雁门关","pass",0,"山西"],["太原","city",0,"山西"],["平阳府","city",0,"山西"],["潞安府","plain",0,"山西"],["彰德府","plain",0,"河南"]],
+ [["卫辉府","plain",0,"河南"],["东昌府","plain",0,"山东"],["济南","city",0,"山东"],["兖州府","plain",0,"山东"],["青州","coast",0,"山东"],["登州","coast",0,"山东"],["河套","steppe",1,null],["榆林","city",0,"陕西"]],
+ [["延安","plain",0,"陕西"],["宁夏镇","city",0,"陕西"],["固原镇","pass",0,"陕西"],["甘肃","mountain",0,"甘肃"],["巩昌府","mountain",0,"甘肃"],["临洮府","mountain",0,"甘肃"],["阶州","mountain",0,"甘肃"],["西安","city",0,"陕西"]],
+ [["商洛","mountain",2,"陕西"],["汉中","mountain",0,"陕西"],["洛阳","city",0,"河南"],["开封","city",0,"河南"],["归德","plain",0,"河南"],["徐州","city",0,"南直隶"],["淮安","coast",0,"南直隶"],["凤阳府","plain",0,"南直隶"]],
+ [["郧阳","mountain",2,"河南"],["南阳","plain",2,"河南"],["汝宁","plain",0,"河南"],["襄阳","city",0,"湖广"],["扬州","city",0,"南直隶"],["应天府","city",0,"南直隶"],["武昌","city",0,"湖广"],["九江","river",0,"湖广"]],
+ [["长江","river",0,"南直隶"]]
 ];
-/* 真实经纬度：按地理摆格（v8.1） */
-const GEO={"蒙古草原":[114,44.5],"辽阳":[123.6,40.6],"沈阳":[124.4,42.3],"锦州":[122.0,41.6],"朝鲜":[126.0,39.4],"义州":[124.9,40.5],"渤海":[120.2,38.6],"河套":[108.5,41.2],"宣府":[114.0,41.6],"大同":[112.6,40.2],"蓟州":[118.4,41.0],"宁远":[121.0,41.3],"山海关":[119.2,39.9],"旅顺":[121.9,37.9],"榆林":[109.7,38.3],"延安":[109.5,36.6],"太原":[112.5,37.9],"顺天府":[115.9,39.7],"天津":[118.0,38.3],"登州":[121.4,37.4],"黄海":[123.4,35.6],"甘肃":[103.8,36.1],"西安":[108.9,34.3],"商洛":[110.2,34.0],"洛阳":[112.4,34.6],"开封":[114.3,34.8],"济南":[117,36.7],"青州":[119.2,36.3],"汉中":[107,33.1],"郧阳":[111.0,32.4],"南阳":[112.6,32.7],"汝宁":[114.6,32.4],"归德":[115.8,34.2],"徐州":[117.6,34.1],"淮安":[119.4,33.1],"阶州":[104.9,33.4],"襄阳":[112.1,31.4],"武昌":[114.6,30.2],"九江":[116.4,29.4],"扬州":[119.6,32.2],"应天府":[118.6,31.2],"长江":[117.6,29.6]};
-const LON0=103,LON1=127,LAT0=29,LAT1=45,MAPK=1.22;
+/* 真实经纬度：按地理摆格；v8.3 补齐原作版图上的州府、军镇与关隘（共 73 格） */
+const GEO={"察哈尔":[113.5,43.3],"喀喇沁":[118.3,42.4],"土默特":[111.5,40.8],"鄂尔多斯":[109.0,39.3],"蒙古草原":[114,44.5],"开原":[124.0,42.6],"沈阳":[124.2,42.2],"辽阳":[123.6,40.6],"抚顺":[123.9,41.9],"大凌堡":[120.9,41.55],"锦州":[122.0,41.6],"宁远":[121.4,41.4],"山海关":[119.6,40.0],"一片石":[119.0,40.15],"永平府":[118.55,39.95],"蓟州":[118.4,41.0],"广宁":[121.6,41.85],"盖州":[122.35,40.35],"金州":[121.75,39.35],"旅顺":[121.2,38.85],"义州":[124.9,40.5],"朝鲜":[126.0,39.4],"渤海":[120.2,38.6],"黄海":[123.4,35.6],"顺天府":[115.9,39.7],"通州":[116.7,39.85],"居庸关":[116.05,40.35],"宣府":[114.0,41.6],"大同":[112.6,40.2],"河间府":[116.15,38.45],"天津":[118.0,38.3],"保定府":[115.5,38.85],"紫荆关":[114.85,39.4],"真定府":[114.55,38.15],"顺德府":[114.45,37.15],"雁门关":[112.85,39.15],"太原":[112.5,37.9],"平阳府":[111.5,36.05],"潞安府":[113.05,36.15],"彰德府":[114.4,36.1],"卫辉府":[114.1,35.3],"东昌府":[115.9,36.5],"济南":[117,36.7],"兖州府":[116.8,35.6],"青州":[119.2,36.3],"登州":[121.4,37.4],"河套":[108.5,41.2],"榆林":[109.7,38.3],"延安":[109.5,36.6],"宁夏镇":[106.3,38.5],"固原镇":[106.3,36.0],"甘肃":[103.8,36.1],"巩昌府":[104.6,35.0],"临洮府":[103.9,35.4],"阶州":[104.9,33.4],"西安":[108.9,34.3],"商洛":[110.2,34.0],"汉中":[107,33.1],"洛阳":[112.4,34.6],"开封":[114.3,34.8],"归德":[115.8,34.2],"徐州":[117.6,34.1],"淮安":[119.4,33.1],"凤阳府":[117.6,32.9],"郧阳":[111.0,32.4],"南阳":[112.6,32.7],"汝宁":[114.6,32.4],"襄阳":[112.1,31.4],"扬州":[119.6,32.2],"应天府":[118.6,31.2],"武昌":[114.6,30.2],"九江":[116.4,29.4],"长江":[117.6,29.6]};
+const LON0=103,LON1=127,LAT0=29,LAT1=45,MAPK=1.40;
 const BOX={x0:0,y0:0,x1:MAPK,y1:1};
-const RIVERS=[["黄河",["河套","延安","洛阳","开封","归德","徐州","淮安"]],["长江",["武昌","九江","应天府","扬州"]]];
+const RIVERS=[["黄河",["甘肃","宁夏镇","河套","延安","洛阳","开封","归德","徐州","淮安"]],["长江",["武昌","九江","应天府","扬州"]]];
 const DISASTER=["京畿","山东","山西","陕西","河南","辽东"];
-const SHORTN={"顺天府":"顺天","应天府":"应天","蒙古草原":"蒙古","河套":"河套"};
+const SHORTN={"顺天府":"顺天","应天府":"应天","蒙古草原":"蒙古","鄂尔多斯":"鄂尔多","临洮府":"临洮","巩昌府":"巩昌","平阳府":"平阳","潞安府":"潞安","彰德府":"彰德","卫辉府":"卫辉","东昌府":"东昌","兖州府":"兖州","凤阳府":"凤阳","河间府":"河间","保定府":"保定","真定府":"真定","顺德府":"顺德","永平府":"永平","宁夏镇":"宁夏","固原镇":"固原","雁门关":"雁门","居庸关":"居庸"};
+/* 版图上的叫法：军镇用「镇」、府用「府」，与实物地图一致 */
+const LBL={"天津":"天津卫","宣府":"宣府镇","大同":"大同镇","蓟州":"蓟镇","甘肃":"甘肃镇","榆林":"榆林镇","蒙古草原":"蒙古","太原":"太原府","西安":"西安府","开封":"开封府","济南":"济南府","青州":"青州府","淮安":"淮安府","扬州":"扬州府","襄阳":"襄阳府","武昌":"武昌府","洛阳":"河南府","延安":"延安府","郧阳":"郧阳府","南阳":"南阳府","汝宁":"汝宁府","归德":"归德府","汉中":"汉中府","商洛":"商州"};
+const LBLS={"天津":"天津","宣府":"宣府","大同":"大同","蓟州":"蓟镇","甘肃":"甘肃","榆林":"榆林","蒙古草原":"蒙古","太原":"太原","西安":"西安","开封":"开封","济南":"济南","青州":"青州","淮安":"淮安","扬州":"扬州","襄阳":"襄阳","武昌":"武昌","洛阳":"河南","延安":"延安","郧阳":"郧阳","南阳":"南阳","汝宁":"汝宁","归德":"归德","汉中":"汉中","商洛":"商州"};
 const FIVE=["大同","太原","西安","开封","济南"];
 let S=null, runId=0, aiTimer=0, geom={w:0,h:0,pad:8,fit:null}, hover=-1, zoomed=false;
 let setup={mode:"ai",side:0,scene:"reform"};
@@ -3104,7 +3114,25 @@ function voronoi(sites,box){
     return poly;
   });
 }
+/* 版图 73 格，京畿、晋南一带州府挨得极近；先把格心互相推开到最小间距，
+   不然 voronoi 会切出一堆细条看不懂 */
+function spreadSites(cells,minD){
+  const pts=cells.map(c=>({x:c.sx,y:c.sy}));
+  for(let it=0;it<42;it++){
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[j].x-pts[i].x,dy=pts[j].y-pts[i].y,d=Math.hypot(dx,dy);
+        if(d>=minD||d<1e-5)continue;
+        const push=(minD-d)*.52,ux=dx/d*push,uy=dy/d*push;
+        pts[i].x-=ux;pts[i].y-=uy;pts[j].x+=ux;pts[j].y+=uy;
+      }
+    }
+    pts.forEach(p=>{p.x=Math.max(.008,Math.min(BOX.x1-.008,p.x));p.y=Math.max(.008,Math.min(BOX.y1-.008,p.y));});
+  }
+  cells.forEach((c,i)=>{c.sx=pts[i].x;c.sy=pts[i].y;});
+}
 function buildGeo(){
+  spreadSites(S.cells,.082*MAPK/1.22);
   const polys=voronoi(S.cells.map(c=>({x:c.sx,y:c.sy})),BOX);
   S.cells.forEach((c,i)=>{c.poly=polys[i]||[];});
   const nb=S.cells.map(()=>[]);
@@ -3417,14 +3445,30 @@ function renderLog(){
 }
 function renderAll(){if(!S)return;renderStats();renderSel();renderActions();renderLog();draw();canvas.dataset.debug=JSON.stringify({side:S.side,ap:S.ap,run:S.run,force:!!S.aiForce,human:canHuman(),over:S.over});}
 function resize(){
-  if(!$("zzGame").classList.contains("show"))return;
-  const full=$("zzGame").classList.contains("zzg-full");
+  const game=$("zzGame");
+  if(!game.classList.contains("show"))return;
+  const full=game.classList.contains("zzg-full");
   const box=canvas.parentElement.getBoundingClientRect(), dpr=Math.min(full?2.5:2,window.devicePixelRatio||1);
   const aspect=(BOX.x1-BOX.x0)/(BOX.y1-BOX.y0);
-  let w=zoomed?Math.max(320,box.width)*1.55:Math.max(1,box.width);
-  w=Math.round(w);
+  /* 地图按「装得下」算：宽度和高度的可用空间都要满足，整张版图才不会被裁掉 */
+  const col=canvas.closest(".zzg-col")||canvas.parentElement;
+  const tip=col.querySelector(".zzg-tipbar");
+  let availH=0;
+  const st=getComputedStyle(col);
+  if(st.overflow!=="visible"){
+    const tipH=tip?tip.getBoundingClientRect().height:0;
+    const gap=parseFloat(st.rowGap||st.gap||0)||0;
+    availH=Math.max(120,col.clientHeight-tipH-gap-2);
+  }
+  let w=Math.round(zoomed?Math.max(320,box.width)*1.55:Math.max(1,box.width));
   let h=Math.round(w/aspect);
-  if(!zoomed&&full&&box.height>40&&h>box.height){h=Math.round(box.height);w=Math.round(h*aspect);}
+  if(!zoomed&&availH){
+    /* 容器比例和版图比例接近时就把整张图摊满（横屏会横向放宽一点），差太多才按原比例居中 */
+    const want=Math.max(aspect/1.18,Math.min(aspect*1.5,Math.max(1,box.width)/availH));
+    w=Math.round(Math.max(1,box.width));
+    h=Math.round(w/want);
+    if(h>availH){h=Math.round(availH);w=Math.round(h*want);}
+  }
   canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));
   canvas.style.width=w+"px";canvas.style.height=h+"px";
   canvas.style.touchAction=zoomed?"pan-x pan-y":"manipulation";
@@ -3455,11 +3499,12 @@ async function toggleFull(){
 }
 function fitMap(){
   const {w,h,pad}=geom,bx=BOX.x1-BOX.x0,by=BOX.y1-BOX.y0;
-  const s=Math.max(.0001,Math.min((w-2*pad)/bx,(h-2*pad)/by));
-  return {s,ox:(w-bx*s)/2-BOX.x0*s,oy:(h-by*s)/2-BOX.y0*s};
+  const aw=Math.max(1,w-2*pad),ah=Math.max(1,h-2*pad);
+  const sx=aw/bx,sy=ah/by;
+  return {s:Math.min(sx,sy),sx,sy,ox:pad-BOX.x0*sx,oy:pad-BOX.y0*sy};
 }
-function at(c,f){return[f.ox+c.sx*f.s,f.oy+c.sy*f.s];}
-function shapeOf(c,f){return c.poly.map(p=>[f.ox+p[0]*f.s,f.oy+p[1]*f.s]);}
+function at(c,f){return[f.ox+c.sx*f.sx,f.oy+c.sy*f.sy];}
+function shapeOf(c,f){return c.poly.map(p=>[f.ox+p[0]*f.sx,f.oy+p[1]*f.sy]);}
 let DC=null;
 function tracePoly(pts,g){const c=g||DC||ctx;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();}
 function traceLine(pts,g){
@@ -3602,7 +3647,7 @@ function drawRivers(f,g){
 }
 function drawWall(f,g){
   const gr=g||DC;
-  const pts=["大同","宣府","蓟州","山海关"].map(n=>cellAt(n)).filter(Boolean).map(c=>at(c,f));
+  const pts=["宁夏镇","大同","宣府","居庸关","蓟州","山海关"].map(n=>cellAt(n)).filter(Boolean).map(c=>at(c,f));
   if(pts.length<2)return;
   const w=Math.max(1.3,geom.w*.0032);
   gr.save();gr.lineJoin="round";gr.lineCap="round";
@@ -3686,9 +3731,9 @@ function draw(){
   for(const c of S.cells){
     const pts=shapeOf(c,f);if(pts.length<3)continue;
     const b=boxOf(pts);
-    let cx=0,cyy=0;pts.forEach(q=>{cx+=q[0];cyy+=q[1];});
-    const p=[cx/pts.length,cyy/pts.length];
-    ctx.save();tracePoly(pts);ctx.clip();
+    /* 用外框中心而不是顶点平均，地名才不会被斜边裁掉半个字 */
+    const p=[b.x0+b.w*.5,b.y0+b.h*.5];
+    ctx.save();
     ctx.textAlign="center";ctx.textBaseline="middle";
     if(c.t==="sea"){
       if(b.w>30){
@@ -3698,28 +3743,36 @@ function draw(){
       ctx.restore();continue;
     }
     const nameF=Math.max(8,Math.min(18,b.w*.2,b.h*.4));
-    const shown=(b.w<66&&SHORTN[c.name])?SHORTN[c.name]:c.name;
+    const shown=b.w>=66?(LBL[c.name]||c.name):(SHORTN[c.name]||LBLS[c.name]||c.name);
     const sub=`${TERRAIN[c.t].name}·民${c.morale}${c.fort&&c.t!=="pass"?"·堡":""}`;
     const hasArmy=!!c.army;
     const pillFs=Math.max(7,Math.min(12,nameF*.88));
-    const tight=b.h<nameF*3.1;
-    const nameY=tight?b.y0+nameF*.72+1:Math.min(p[1]-3,b.y1-nameF*1.1);
+    /* 有兵牌的格子分成上下两条带：地名在上、兵牌贴下沿，谁也不压谁 */
+    const pillH=hasArmy?pillFs+5:0;
+    const bandH=Math.max(9,hasArmy?b.h-pillH-4:b.h);
+    const bandY=b.y0+bandH*.5;
     if(S.res[2].capital===c.id){
-      const sr=Math.max(3,nameF*.32);
+      const sr=Math.max(3,nameF*.34),sx=b.x1-sr-2.5,sy=b.y0+sr+2.5;
       ctx.beginPath();
-      for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?sr*.45:sr;ctx[i?"lineTo":"moveTo"](p[0]+Math.cos(a)*rr,nameY-nameF*.95+Math.sin(a)*rr);}
+      for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?sr*.45:sr;ctx[i?"lineTo":"moveTo"](sx+Math.cos(a)*rr,sy+Math.sin(a)*rr);}
       ctx.closePath();ctx.fillStyle="#b8862f";ctx.fill();
     }
-    if(nameF>=10){
-      ctx.lineWidth=3.4;ctx.strokeStyle="rgba(252,246,230,.92)";
-      ctx.font=`bold ${nameF}px "Noto Serif SC",serif`;
-      ctx.strokeText(shown,p[0],nameY,b.w-4);
+    const showName=(fz,yy,str)=>{
+      if(fz>=10){ctx.lineWidth=3.2;ctx.strokeStyle="rgba(252,246,230,.92)";ctx.font=`bold ${fz}px "Noto Serif SC",serif`;ctx.strokeText(str,p[0],yy,b.w-4);}
+      ctx.fillStyle="#2b1c0b";ctx.font=`bold ${fz}px "Noto Serif SC",serif`;ctx.fillText(str,p[0],yy,b.w-4);
+    };
+    const chars=[...shown];
+    if(b.w<52&&chars.length>1){
+      /* 窄格里的城名竖着写，像实物版图上的木牌，才不会被挤成一团 */
+      const fz=Math.max(7,Math.min(13,b.w*.8,bandH/(chars.length+.25)));
+      const step=fz*1.02,total=chars.length*step;
+      chars.forEach((ch,k)=>showName(fz,(bandY-total/2+fz*.55)+k*step,ch));
+    }else{
+      showName(Math.min(nameF,bandH*.92),bandY,shown);
     }
-    ctx.fillStyle="#2b1c0b";ctx.font=`bold ${nameF}px "Noto Serif SC",serif`;
-    ctx.fillText(shown,p[0],nameY,b.w-4);
     if(!hasArmy&&b.w>92){
       ctx.fillStyle="#634d2e";ctx.font=`${Math.max(7,Math.min(9.5,nameF*.5))}px sans-serif`;
-      ctx.fillText(sub,p[0],nameY+nameF*.74,b.w-4);
+      ctx.fillText(sub,p[0],bandY+Math.min(nameF,bandH*.92)*.74,b.w-4);
     }
     if(c.army){
       const a=c.army;
@@ -3733,7 +3786,7 @@ function draw(){
       if(tw>maxW){label=short;ctx.font=`bold ${fs}px sans-serif`;tw=ctx.measureText(label).width;}
       if(tw>maxW){fs=Math.max(6.5,fs*maxW/tw);ctx.font=`bold ${fs}px sans-serif`;tw=ctx.measureText(label).width;}
       const bw=Math.min(maxW,tw+10),bh=fs+5;
-      let bx=p[0]-bw/2,by=tight?Math.min(b.y1-bh-1,nameY+nameF*.72):Math.min(b.y1-bh-1,p[1]+nameF*.6);
+      let bx=p[0]-bw/2,by=b.y1-bh-1;
       bx=Math.max(3,Math.min(geom.w-bw-3,Math.max(b.x0+2,Math.min(b.x1-bw-2,bx))));
       by=Math.max(2,Math.min(geom.h-bh-2,by));
       ctx.fillStyle="rgba(40,28,10,.18)";
@@ -3779,8 +3832,8 @@ function clickCell(idx){
 function nearestTarget(from,side){
   const targets=S.cells.filter(c=>c.t!=="sea"&&c.owner!==side&&(c.army||c.t==="city"||c.t==="pass"));
   if(!targets.length)return null;
-  let best=targets[0],bd=999;
-  for(const t of targets){const d=Math.abs(t.r-from.r)+Math.abs(t.c-from.c);if(d<bd){bd=d;best=t;}}
+  let best=null,bd=1e9;
+  for(const t of targets){const d=Math.hypot(t.sx-from.sx,t.sy-from.sy);if(d<bd){bd=d;best=t;}}
   return best;
 }
 function aiAct(){
