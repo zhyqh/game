@@ -574,7 +574,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.9 · 12-14</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v9.0 · 12-14</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -2838,7 +2838,8 @@ function saveName(){
 }
 /* SECTION: 更新日志 */
 const CHANGELOG=[
-  {v:"v8.9",date:"12-14 · 当前版本",cur:true,items:["版图改成横版：80 个地点按真实经纬度重新落格，铺成 12 列 × 7 行的蜂窝盘，西—东对应左—右、北—南对应上—下，整张跟实物版图一个方向，不再是把地点硬塞进 8 列 10 行的竖条","地形照实物上色加深：山地压深褐、画成一排排带雪线的三角山脊（甘肃、巩昌、山西、延安、郧阳一带一眼能看出是山区），渤海黄海换成饱和蓝并描白浪，平原米白、草原淡黄褐","势力色只轻轻罩一层（透明度从 0.3 降到 0.18），地形不再被染成一片红；省名改朱红竖排，像版图上印下来的朱字","地图按实际格子的包围盒铺满画布，四周不再白留一圈；竖屏点全屏时整块转 90° 铺满，手机横过来就是完整一张横版图"]},
+  {v:"v9.0",date:"12-14 · 当前版本",cur:true,items:["地图换成《文明》那种连续地形：陆地统一草绿底，山脉画成左亮右暗带雪顶的立体山峰、几格连成一条山带，草原铺草簇、海岸铺沙、海面白浪，格线压到极淡只用来读数，不再是一格一块色板","地图可缩放拖动：双指捏合或滚轮放大到 4 倍、单指（鼠标）拖动平移、双击复位；放大后地名、棋子、山峰全部矢量重绘，越放越清楚，不是整张位图糊掉","棋子卡缩小一圈、去掉卡面上的半透明兵种大字：卡片小时用高对比剪影，放大后才切彩色插画","省名水印、省界红点、长城红点全部减淡，让地形当主角","全屏渲染精度提到 3 倍像素密度，高分屏上线条更锐"]},
+  {v:"v8.9",date:"12-14",cur:false,items:["版图改成横版：80 个地点按真实经纬度重新落格，铺成 12 列 × 7 行的蜂窝盘，西—东对应左—右、北—南对应上—下，整张跟实物版图一个方向，不再是把地点硬塞进 8 列 10 行的竖条","地形照实物上色加深：山地压深褐、画成一排排带雪线的三角山脊，渤海黄海换成饱和蓝并描白浪，平原米白、草原淡黄褐","势力色只轻轻罩一层，省名改朱红竖排","地图按实际格子的包围盒铺满画布，四周不再白留一圈；竖屏点全屏时整块转 90° 铺满，手机横过来就是完整一张横版图"]},
   {v:"v8.8",date:"12-14",cur:false,items:["手机竖屏点全屏：整块画面横过来（逆时针转 90°），按横版铺满整屏，把手机横过来就是完整的一张横版地图；不再把版图纵向压成一条窄带","版图四周留 6% 边，东西两端的格子（甘肃镇、临洮府、沈阳、辽阳）不再被画布边缘裁掉半格","旋转后仍能点准格子：改用元素本地坐标取点，歪着点也不会点错城","竖屏全屏时浮出一句「手机横过来看」，3 秒自动消失"]},
   {v:"v8.7",date:"12-14",cur:false,items:["修手机竖屏：点「全屏」后版图铺满整块屏幕，不再缩在顶部一小条、底下留一大片空白","手机竖屏常规对局也不留白：地图按可用宽高铺开，下方直接接抽屉把手","抽屉拉出时自动收起左上角的浮按钮，不再和「收起」按钮叠在一起"]},
   {v:"v8.6",date:"12-14",cur:false,items:["棋子换成桌游 token：势力色厚边框 + 米白卡面 + 兵种插画（步兵持枪带盾、骑兵骑马挺枪、炮兵推炮车），底边色条写兵种和兵力；缩到看不清插画时自动切成高对比剪影，放大后显示彩色插画","右侧详情改成抽屉：默认收在框外，点「‹ 详情」才拉出，点「收起 ›」推回，不再挤占地图宽度","点全屏后顶栏、提示条全部收起，版图按屏幕宽高各自拉伸，横屏一次看全 80 格、地图铺满整屏","修掉抽屉收起时仍露在框外一截的问题"]},
@@ -3550,7 +3551,7 @@ function resize(){
   const game=$("zzGame");
   if(!game.classList.contains("show"))return;
   const full=game.classList.contains("zzg-full");
-  const box=canvas.parentElement.getBoundingClientRect(), dpr=Math.min(full?2.5:2,window.devicePixelRatio||1);
+  const box=canvas.parentElement.getBoundingClientRect(), dpr=Math.min(full?3:2,window.devicePixelRatio||1);
   const aspect=(BOX.x1-BOX.x0)/(BOX.y1-BOX.y0);
   /* 地图按「装得下」算：宽度和高度的可用空间都要满足，整张版图才不会被裁掉 */
   const col=canvas.closest(".zzg-col")||canvas.parentElement;
@@ -3570,9 +3571,9 @@ function resize(){
     const gap=parseFloat(st.rowGap||st.gap||0)||0;
     availH=Math.max(120,col.clientHeight-tipH-gap-2);
   }
-  let w=Math.round(zoomed?Math.max(320,box.width)*1.55:Math.max(1,box.width));
+  let w=Math.round(Math.max(1,box.width));
   let h=Math.round(w/aspect);
-  if(!zoomed&&full){
+  if(full){
     /* 全屏：手机竖屏时把整块转 90°，横过来就是完整一张横版版图，不再纵向压扁 */
     const gr=game.getBoundingClientRect();
     const vw=Math.max(240,Math.round(gr.width||window.innerWidth));
@@ -3593,7 +3594,7 @@ function resize(){
       clearTurn();
       w=vw;h=vh;
     }
-  }else if(!zoomed&&availH){
+  }else if(availH){
     const bw=Math.max(1,box.width);
     if(matchMedia("(max-width:680px)").matches){
       /* 手机竖屏：宽度和可用高度都用满，别在底下留一大片空白 */
@@ -3608,9 +3609,9 @@ function resize(){
   }
   canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));
   canvas.style.width=w+"px";canvas.style.height=h+"px";
-  canvas.style.touchAction=zoomed?"pan-x pan-y":"manipulation";
+  canvas.style.touchAction="none";
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  geom={w,h,pad:zoomed?16:(full?18:Math.max(9,Math.min(16,Math.round(w*.024)))),fit:null,tex:null};draw();
+  geom={w,h,pad:full?18:Math.max(9,Math.min(16,Math.round(w*.024))),fit:null,tex:null};draw();
 }
 /* 全屏 / 横屏：能进真全屏就进（顺手锁横屏），进不去也切成只看地图的布局 */
 let fullEngaged=false;
@@ -3655,9 +3656,20 @@ function fitMap(){
   /* 等比为主：六角格尽量保持正六边形；某一方向差得多时最多再撑 2.2 倍，
      让版图尽量贴满屏幕，又不至于把格子压成薄片 */
   const sx0=aw/bx,sy0=ah/by,s=Math.min(sx0,sy0);
-  const sx=Math.min(sx0,s*2.2),sy=Math.min(sy0,s*2.2);
-  return {s,sx,sy,ox:(w-bx*sx)/2-x0*sx,oy:(h-by*sy)/2-y0*sy};
+  const z=VIEW.z||1;
+  const sx=Math.min(sx0,s*2.2)*z,sy=Math.min(sy0,s*2.2)*z;
+  return {s,sx,sy,ox:(w-bx*sx)/2-x0*sx+(VIEW.dx||0),oy:(h-by*sy)/2-y0*sy+(VIEW.dy||0)};
 }
+/* 缩放 / 平移：地图自己带着走，不再改画布尺寸，所以放大后依旧矢量清晰 */
+const VIEW={z:1,dx:0,dy:0};
+function viewClamp(){
+  VIEW.z=Math.max(1,Math.min(4,VIEW.z));
+  const limX=geom.w*(VIEW.z-1)*.55, limY=geom.h*(VIEW.z-1)*.55;
+  VIEW.dx=Math.max(-limX,Math.min(limX,VIEW.dx));
+  VIEW.dy=Math.max(-limY,Math.min(limY,VIEW.dy));
+}
+function viewSet(z,dx,dy){VIEW.z=z;if(dx!==undefined)VIEW.dx=dx;if(dy!==undefined)VIEW.dy=dy;viewClamp();draw();}
+function viewReset(){VIEW.z=1;VIEW.dx=0;VIEW.dy=0;}
 function at(c,f){return[f.ox+c.sx*f.sx,f.oy+c.sy*f.sy];}
 function shapeOf(c,f){return c.poly.map(p=>[f.ox+p[0]*f.sx,f.oy+p[1]*f.sy]);}
 let DC=null;
@@ -3683,14 +3695,14 @@ function fitFont(text,max,bw,lo,hi){
 }
 /* ---------- 地图绘制（v8.5）：六角格版图 + 省份大字水印 + 红木牌地名 + 兵种剪影 ---------- */
 const TCOL={
-  plain:{base:"#ece5cd",ink:"rgba(150,138,102,.26)"},
-  steppe:{base:"#d3c9a2",ink:"rgba(126,112,74,.5)"},
-  city:{base:"#f0e8cf",ink:"rgba(148,136,100,.2)"},
-  pass:{base:"#c9ba95",ink:"rgba(96,80,50,.55)"},
-  mountain:{base:"#9a8d72",ink:"rgba(72,60,40,.7)"},
-  river:{base:"#d9e0cc",ink:"rgba(86,138,156,.55)"},
-  coast:{base:"#e0d3ad",ink:"rgba(168,150,108,.5)"},
-  sea:{base:"#2b7ba1",ink:"rgba(255,255,255,.4)"}
+  plain:{base:"#bdcc8e"},
+  steppe:{base:"#c9c185"},
+  city:{base:"#c1ca86"},
+  pass:{base:"#b5ae91"},
+  mountain:{base:"#a9a18d"},
+  river:{base:"#b7c88b"},
+  coast:{base:"#ded2a8"},
+  sea:{base:"#2f7fa6"}
 };
 /* 省份大字水印：按实物版图的省名归组 */
 const PROVW={"京畿":"北直隶","宣大":"山西","山西":"山西","山东":"山东","河南":"河南","陕西":"陕西","甘肃":"陕西","南直隶":"南直隶","湖广":"湖广","辽东":"辽东","四川":"四川"};
@@ -3705,10 +3717,37 @@ function mixHex(a,b,t){
   return "#"+((1<<24)+(r<<16)+(g<<8)+bl).toString(16).slice(1);
 }
 function tintOf(c,base){
-  const tc=PROVT[PROVW[c.province]||"蒙古"];
-  /* 省色只轻轻透出来，地形（山地 / 草原 / 水）才是主色；山地关隘完全不掺省色 */
-  const k=(c.t==="mountain"||c.t==="pass"||c.t==="river")?0:.32;
-  return tc&&k?mixHex(base,tc,k):base;
+  /* 文明式连续地貌：地貌本身决定颜色，省与省之间不再切成一块块色板 */
+  return base;
+}
+/* 一串立体山峰：按格子大小排成两三列，左亮右暗 + 雪顶，像《文明》地图上的山脉带 */
+function drawPeaks(g,b,rr,count,sizeK){
+  /* 固定「品」字布局：三个主峰 +（格子够大时）一个副峰，缩放到哪一级都排得整齐 */
+  const big=b.w>=110;
+  const pos=big?[[.26,.40],[.62,.34],[.44,.66],[.76,.66]]:[[.28,.40],[.62,.36],[.46,.68]];
+  const baseW=Math.min(b.w*.40,b.h*.62)*sizeK;
+  for(let k=0;k<pos.length;k++){
+    const w2=baseW*(k===0?1:.82+rr()*.16), h2=Math.min(b.h*.58,w2*1.02);
+    const x=b.x0+b.w*pos[k][0], y=b.y0+b.h*pos[k][1];
+    g.beginPath();g.ellipse(x,y+h2*.48,w2*.44,h2*.11,0,0,6.2832);
+    g.fillStyle="rgba(72,64,48,.15)";g.fill();
+    g.beginPath();g.moveTo(x-w2/2,y+h2/2);g.lineTo(x-w2*.04,y-h2/2);g.lineTo(x+w2*.04,y+h2/2);g.closePath();
+    g.fillStyle="#9d9480";g.fill();
+    g.beginPath();g.moveTo(x-w2*.04,y-h2/2);g.lineTo(x+w2/2,y+h2/2);g.lineTo(x+w2*.04,y+h2/2);g.closePath();
+    g.fillStyle="#6a6252";g.fill();
+    g.beginPath();g.moveTo(x-w2*.15,y-h2*.26);g.lineTo(x-w2*.02,y-h2/2);g.lineTo(x+w2*.15,y-h2*.26);g.closePath();
+    g.fillStyle="rgba(250,248,242,.95)";g.fill();
+    g.strokeStyle="rgba(52,45,32,.42)";g.lineWidth=Math.max(.7,Math.min(1.6,geom.w*.0016));
+    g.beginPath();g.moveTo(x-w2/2,y+h2/2);g.lineTo(x-w2*.04,y-h2/2);g.lineTo(x+w2/2,y+h2/2);g.closePath();g.stroke();
+  }
+}
+/* 一丛草：三根小竖笔 */
+function drawGrass(g,x,y,s,col){
+  g.strokeStyle=col;g.lineWidth=Math.max(.7,s*.16);g.beginPath();
+  g.moveTo(x,y);g.lineTo(x-s*.16,y-s*.9);
+  g.moveTo(x,y);g.lineTo(x+s*.14,y-s*.72);
+  g.moveTo(x,y);g.lineTo(x+s*.02,y-s*1.02);
+  g.stroke();
 }
 function hash01(n){let s=(n*2654435761)%4294967296;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
 /* 平顶六边形：按横向、纵向两个半径画，地图被拉宽时格子跟着补缝又不叠 */
@@ -3720,7 +3759,7 @@ function hexPts(cx,cy,rx,ry){
 }
 let HEXC={key:"",r:null};
 function hexRadii(f){
-  const key=Math.round(geom.w)+"x"+Math.round(geom.h)+"_"+S.cells.length;
+  const key=Math.round(geom.w)+"x"+Math.round(geom.h)+"_"+S.cells.length+"_"+Math.round((VIEW.z||1)*100)+"_"+Math.round(VIEW.dx||0)+"_"+Math.round(VIEW.dy||0);
   if(HEXC.r&&HEXC.key===key)return HEXC.r;
   /* 规则蜂窝：每格就是单位六角，半径直接取横竖缩放系数，边贴边不留缝 */
   const r=Math.max(1,Math.min(f.sx,f.sy));
@@ -3729,68 +3768,54 @@ function hexRadii(f){
 }
 function paintHex(c,i,f,rad,g){
   const p=at(c,f), m=rad[i], pts=hexPts(p[0],p[1],m.rx,m.ry), b=boxOf(pts);
-  const col=TCOL[c.t]||TCOL.plain, rr=hash01(c.id*7+13);
+  const rr=hash01(c.id*7+13);
   g.save();tracePoly(pts,g);g.clip();g.lineCap="round";g.lineJoin="round";
   if(c.t==="sea"){
+    /* 海：上浅下深的整片蓝，叠白浪，几格连起来就是一整块海域 */
     const sg=g.createLinearGradient(0,b.y0,0,b.y1);
-    sg.addColorStop(0,"#3d84a0");sg.addColorStop(.55,"#357a95");sg.addColorStop(1,"#2d6d88");
-    g.fillStyle=sg;g.fillRect(b.x0,b.y0,b.w,b.h);
-    const step=Math.max(8,b.h/4);
-    g.strokeStyle="rgba(255,255,255,.42)";g.lineWidth=Math.max(1,geom.w*.0014);
-    for(let y=b.y0+step*.5;y<b.y1;y+=step){
-      for(let x=b.x0+rr()*step*.8;x<b.x1;x+=step*1.4){
-        g.beginPath();g.arc(x,y,Math.max(2,step*.2),Math.PI*1.06,Math.PI*1.94);g.stroke();
+    sg.addColorStop(0,"#3f92b6");sg.addColorStop(.55,"#337ea3");sg.addColorStop(1,"#2a6d90");
+    g.fillStyle=sg;g.fillRect(b.x0-2,b.y0-2,b.w+4,b.h+4);
+    const step=Math.max(9,b.h/4);
+    g.strokeStyle="rgba(255,255,255,.34)";g.lineWidth=Math.max(1,geom.w*.0013);
+    for(let y=b.y0+step*.5;y<b.y1+step*.5;y+=step){
+      for(let x=b.x0+rr()*step;x<b.x1;x+=step*1.5){
+        g.beginPath();g.arc(x,y,Math.max(2,step*.19),Math.PI*1.05,Math.PI*1.95);g.stroke();
       }
     }
     g.restore();return;
   }
-  g.fillStyle=tintOf(c,col.base);g.fillRect(b.x0-2,b.y0-2,b.w+4,b.h+4);
-  if(c.t==="plain"){
-    g.strokeStyle=col.ink;g.lineWidth=1;
-    const step=Math.max(6,Math.min(14,b.h/4.4));
-    for(let y=b.y0+step*.6;y<b.y1;y+=step){
-      g.beginPath();g.moveTo(b.x0-3,y);g.lineTo(b.x1+3,y-step*.26);g.stroke();
-    }
+  const col=TCOL[c.t]||TCOL.plain;
+  /* 陆地统一底色：相邻格同色，地貌连成整片，不再一格一块色板 */
+  g.fillStyle=col.base;g.fillRect(b.x0-2,b.y0-2,b.w+4,b.h+4);
+  if(c.t==="mountain"){
+    /* 山地：石色底 + 排布均匀的立体山峰，整片连起来就是山脉 */
+    g.fillStyle="rgba(140,130,110,.72)";g.fillRect(b.x0-2,b.y0-2,b.w+4,b.h+4);
+    drawPeaks(g,b,rr,Math.max(3,b.w*b.h/640),1.05);
+  }else if(c.t==="pass"){
+    g.fillStyle="rgba(146,138,116,.5)";g.fillRect(b.x0-2,b.y0-2,b.w+4,b.h+4);
+    drawPeaks(g,b,rr,2,.8);
   }else if(c.t==="steppe"){
-    g.fillStyle=col.ink;
-    const n=Math.min(90,Math.round(b.w*b.h/720));
-    for(let k=0;k<n;k++){const x=b.x0+rr()*b.w,y=b.y0+rr()*b.h,rad2=.7+rr()*1;g.beginPath();g.arc(x,y,rad2,0,6.2832);g.fill();}
-  }else if(c.t==="mountain"){
-    /* 山地：整格压深褐，再画成排的雪线山脊，远看就是桌面版图上那片深色山区 */
-    g.fillStyle="rgba(96,78,52,.55)";g.fillRect(b.x0-2,b.y0-2,b.w+4,b.h+4);
-    const n=Math.max(5,Math.round(b.w*b.h/430));
+    g.fillStyle="rgba(206,190,132,.30)";g.fillRect(b.x0-2,b.y0-2,b.w+4,b.h+4);
+    const n=Math.min(46,Math.round(b.w*b.h/1400));
     for(let k=0;k<n;k++){
-      const w2=Math.max(10,b.w*.34)*(.75+rr()*.6),h2=w2*.7;
-      const x=b.x0+b.w*.08+rr()*(b.w*.84),y=b.y0+b.h*.12+rr()*(b.h*.76);
-      g.beginPath();g.moveTo(x-w2/2,y+h2/2);g.lineTo(x,y-h2/2);g.lineTo(x+w2/2,y+h2/2);g.closePath();
-      g.fillStyle="rgba(120,100,68,.8)";g.fill();
-      g.strokeStyle="rgba(46,36,22,.92)";g.lineWidth=Math.max(1,geom.w*.0022);g.stroke();
-      g.beginPath();g.moveTo(x-w2*.18,y+h2*.4);g.lineTo(x,y-h2/2);g.lineTo(x+w2*.18,y+h2*.4);
-      g.strokeStyle="rgba(250,244,228,.75)";g.lineWidth=Math.max(1,geom.w*.0016);g.stroke();
-    }
-  }else if(c.t==="river"){
-    g.strokeStyle=col.ink;g.lineWidth=Math.max(.9,geom.w*.0013);
-    for(let k=1;k<=2;k++){
-      const y0=b.y0+b.h*(k/3);
-      g.beginPath();
-      for(let x=b.x0;x<=b.x1;x+=Math.max(6,b.w/6))g.lineTo(x,y0+Math.sin(x*.16+k)*Math.max(1.4,b.h*.02));
-      g.stroke();
+      drawGrass(g,b.x0+rr()*b.w,b.y0+rr()*b.h,Math.max(2.4,b.h*.05),"rgba(140,126,76,.55)");
     }
   }else if(c.t==="coast"){
-    g.fillStyle=col.ink;
-    const n=Math.min(70,Math.round(b.w*b.h/900));
-    for(let k=0;k<n;k++){const x=b.x0+rr()*b.w,y=b.y0+rr()*b.h;g.fillRect(x,y,1.6,1.4);}
-  }else if(c.t==="city"){
-    g.strokeStyle=col.ink;g.lineWidth=1;
-    const step=Math.max(5,b.w/7);
-    for(let x=b.x0+step;x<b.x1;x+=step){g.beginPath();g.moveTo(x,b.y0);g.lineTo(x,b.y1);g.stroke();}
-    for(let y=b.y0+step;y<b.y1;y+=step){g.beginPath();g.moveTo(b.x0,y);g.lineTo(b.x1,y);g.stroke();}
-  }else if(c.t==="pass"){
-    g.strokeStyle=col.ink;g.lineWidth=Math.max(1,geom.w*.0015);
-    const step=Math.max(6,b.w/6);
-    for(let x=b.x0;x<b.x1;x+=step*2){
-      g.beginPath();g.moveTo(x,b.y0+b.h*.22);g.lineTo(x+step,b.y0+b.h*.22);g.stroke();
-      g.beginPath();g.moveTo(x+step,b.y1-b.h*.22);g.lineTo(x+step*2,b.y1-b.h*.22);g.stroke();
+    g.fillStyle="rgba(232,214,158,.9)";g.fillRect(b.x0-2,b.y0-2,b.w+4,b.h+4);
+    const n=Math.min(40,Math.round(b.w*b.h/1600));
+    g.fillStyle="rgba(186,164,116,.7)";
+    for(let k=0;k<n;k++)g.fillRect(b.x0+rr()*b.w,b.y0+rr()*b.h,1.5,1.3);
+  }else if(c.t==="river"){
+    /* 河流格：草地底，河本身由 RIVERS 整条画在上面 */
+    const n=Math.min(22,Math.round(b.w*b.h/2400));
+    for(let k=0;k<n;k++)drawGrass(g,b.x0+rr()*b.w,b.y0+rr()*b.h,Math.max(2.2,b.h*.045),"rgba(122,142,88,.5)");
+  }else{
+    /* 平原 / 城 / 关：细草点，几乎看不出边界 */
+    const n=Math.min(20,Math.round(b.w*b.h/2600));
+    for(let k=0;k<n;k++){
+      const x=b.x0+rr()*b.w,y=b.y0+rr()*b.h;
+      g.strokeStyle="rgba(128,140,86,.35)";g.lineWidth=Math.max(.6,b.h*.008);
+      g.beginPath();g.moveTo(x,y);g.lineTo(x,y-Math.max(1.6,b.h*.035));g.stroke();
     }
   }
   g.restore();
@@ -3875,19 +3900,19 @@ function drawWall(f,g){
   const w=Math.max(1.2,geom.w*.0026);
   gr.save();gr.lineJoin="round";gr.lineCap="round";
   /* 长城画成红色小点串起来，跟实物版图上的红点边墙一致 */
-  gr.beginPath();traceLine(pts,gr);gr.strokeStyle="rgba(172,58,46,.55)";gr.lineWidth=w*1.1;gr.stroke();
-  const dot=Math.max(1.5,w*1.5);
+  gr.beginPath();traceLine(pts,gr);gr.strokeStyle="rgba(172,58,46,.4)";gr.lineWidth=w*1.1;gr.stroke();
+  const dot=Math.max(1.2,Math.min(3,Math.round(w*1.35)));
   for(let i=1;i<pts.length;i++){
     const a=pts[i-1],b=pts[i],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;
     const seg=Math.max(7,dot*3.1);
     for(let t=seg*.5;t<len;t+=seg){
       const x=a[0]+dx*t/len,y=a[1]+dy*t/len;
-      gr.beginPath();gr.arc(x,y,dot,0,6.2832);gr.fillStyle="rgba(168,52,42,.9)";gr.fill();
+      gr.beginPath();gr.arc(x,y,dot,0,6.2832);gr.fillStyle="rgba(168,62,48,.6)";gr.fill();
     }
   }
   gr.restore();
 }
-/* 省界：相邻两格分属不同省份时，在它们中间点一串红点，像实物版图上印的分界线 */
+/* 省界：相邻两格分属不同省份时，在它们中间点一串淡红点，像实物版图上印的分界线 */
 function drawProvBorders(f,rad){
   if(!S||!S.nb)return;
   ctx.save();
@@ -3899,32 +3924,28 @@ function drawProvBorders(f,rad){
       const j=list[k];if(j<=i)continue;
       const b=S.cells[j];if(!b||b.t==="sea")continue;
       if((PROVW[b.province]||b.province)===ka)continue;
-      const pb=at(b,f),dot=Math.max(1.05,rad[i].r*.05);
+      const pb=at(b,f),dot=Math.max(.9,Math.min(2.2,rad[i].r*.042));
       for(let t=-1;t<=1;t++){
         const k2=.5+t*.09,x=pa[0]+(pb[0]-pa[0])*k2,y=pa[1]+(pb[1]-pa[1])*k2;
-        ctx.beginPath();ctx.arc(x,y,dot,0,6.2832);ctx.fillStyle="rgba(168,56,44,.72)";ctx.fill();
+        ctx.beginPath();ctx.arc(x,y,dot,0,6.2832);ctx.fillStyle="rgba(160,74,60,.34)";ctx.fill();
       }
     }
   }
   ctx.restore();
 }
-function buildMapTexture(f,rad){
-  const dpr=Math.min(2.5,window.devicePixelRatio||1);
-  const cv=document.createElement("canvas");
-  cv.width=Math.max(1,Math.round(geom.w*dpr));cv.height=Math.max(1,Math.round(geom.h*dpr));
-  const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
-  /* 冷调宣纸底，像实物版图的青灰米黄 */
+function paintBase(g,f,rad){
+  /* 文明式底图：整块铺一层淡青绿，地图外面是同色系的暗边 */
   const pg=g.createLinearGradient(0,0,geom.w,geom.h);
-  pg.addColorStop(0,"#efeadd");pg.addColorStop(.45,"#e7e1d0");pg.addColorStop(1,"#dbd4c0");
+  pg.addColorStop(0,"#dfe1c6");pg.addColorStop(.5,"#d7dabf");pg.addColorStop(1,"#cdd1b4");
   g.fillStyle=pg;g.fillRect(0,0,geom.w,geom.h);
-  const fr=hash01(Math.round(geom.w)*31+Math.round(geom.h));
-  g.strokeStyle="rgba(148,138,110,.14)";g.lineWidth=1;
-  for(let i=0;i<24;i++){const y=fr()*geom.h;g.beginPath();g.moveTo(0,y);g.lineTo(geom.w,y+(fr()-.5)*7);g.stroke();}
-  const rg=g.createRadialGradient(geom.w*.5,geom.h*.45,Math.min(geom.w,geom.h)*.2,geom.w*.5,geom.h*.5,Math.max(geom.w,geom.h)*.84);
-  rg.addColorStop(0,"rgba(255,255,255,0)");rg.addColorStop(1,"rgba(92,80,52,.2)");
-  g.fillStyle=rg;g.fillRect(0,0,geom.w,geom.h);
   for(let i=0;i<S.cells.length;i++)paintHex(S.cells[i],i,f,rad,g);
-  return cv;
+  /* 极淡的格线：只用来读格子，不像棋盘那样切碎地图 */
+  g.save();g.strokeStyle="rgba(62,52,32,.10)";g.lineWidth=Math.max(.6,Math.min(1.3,geom.w*.0011));
+  for(let i=0;i<S.cells.length;i++){
+    const c=S.cells[i], m=rad[i], p=at(c,f);
+    tracePoly(hexPts(p[0],p[1],m.rx,m.ry),g);g.stroke();
+  }
+  g.restore();
 }
 /* 省份大字水印：蒙古、北直隶、山西……像印在版图底纹上 */
 function drawProvince(f,rad){
@@ -3941,14 +3962,14 @@ function drawProvince(f,rad){
     let x=0,y=0;gs.forEach(p=>{x+=p[0];y+=p[1];});
     x/=gs.length;y/=gs.length;
     let span=0;gs.forEach(p=>{span=Math.max(span,Math.hypot(p[0]-x,p[1]-y));});
-    const fs=Math.max(12,Math.min(34,span*.62));
+    const fs=Math.max(11,Math.min(26,span*.46/(VIEW.z||1)));
     const chars=[...k],step=fs*1.06;
     ctx.font=`700 ${fs}px "Noto Serif SC","Songti SC",serif`;
     /* 省名竖排、朱红色，像实物版图上印在格子底下的朱字 */
     chars.forEach((ch,i)=>{
       const yy=y+(i-(chars.length-1)/2)*step;
       ctx.lineWidth=3;ctx.strokeStyle="rgba(252,246,230,.5)";ctx.strokeText(ch,x,yy);
-      ctx.fillStyle="rgba(152,58,40,.30)";ctx.fillText(ch,x,yy);
+      ctx.fillStyle="rgba(150,60,44,.16)";ctx.fillText(ch,x,yy);
     });
   }
   ctx.restore();
@@ -4079,8 +4100,8 @@ function drawTroop(g,cx,cy,w,h,type,col){
 function drawArmy(c,i,f,rad){
   if(!c.army)return;
   const p=at(c,f), r=rad[i].r, a=c.army;
-  const W=Math.max(17,Math.min(46,r*1.55,geom.w*.058));
-  const H=W*1.06;
+  const W=Math.max(15,Math.min(40,r*1.34,geom.w*.05));
+  const H=W*1.02;
   const cx=p[0]+r*.26, cy=p[1]+r*.30;
   const sc=SIDES[a.side].color;
   const x0=cx-W/2, y0=cy-H/2;
@@ -4102,14 +4123,11 @@ function drawArmy(c,i,f,rad){
   ctx.beginPath();ctx.roundRect(ix,iy,iw,ih,W*.07);ctx.fill();
   ctx.save();
   ctx.beginPath();ctx.roundRect(ix,iy,iw,ih,W*.07);ctx.clip();
-  ctx.globalAlpha=.13;ctx.fillStyle=sc;
-  ctx.font=`700 ${ih*.62}px "Noto Serif SC","Songti SC",serif`;
-  ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillText(UNITS[a.type].icon,cx,iy+ih*.44);
-  ctx.globalAlpha=1;
+  ctx.imageSmoothingEnabled=true;
+  try{ctx.imageSmoothingQuality="high";}catch(_){}
   const img=TIMG[a.type];
   const regW=iw, regH=ih-bh;
-  if(img&&img.complete&&img.naturalWidth&&(zoomed||W>=30)){
+  if(img&&img.complete&&img.naturalWidth&&(VIEW.z>1.15||W>=58)){
     /* 小卡放全身只会糊成一团，改成头像特写：以人像为准放大，头部落在卡面上三分之一 */
     const k2=(regW/img.naturalWidth)*1.55;
     const dw=img.naturalWidth*k2, dh=img.naturalHeight*k2;
@@ -4131,7 +4149,7 @@ function drawArmy(c,i,f,rad){
   ctx.font=`800 ${nf*1.2}px "Noto Serif SC",serif`;
   ctx.fillStyle="#fffaf0";
   ctx.fillText(String(a.n),ix+iw*.90,by+bh*.50);
-  if(W>=30){
+  if(W>=62){
     const sf=Math.max(5.6,W*.155);
     ctx.font=`700 ${sf}px "Noto Serif SC",serif`;
     ctx.textBaseline="top";ctx.fillStyle=shade(sc,.05);
@@ -4146,19 +4164,17 @@ function drawArmy(c,i,f,rad){
 function draw(){
   if(!S||!geom.w)return;
   const f=fitMap();geom.fit=f;
-  ctx.clearRect(0,0,geom.w,geom.h);
   const rad=hexRadii(f);
-  const key=geom.w+"x"+geom.h;
-  if(!geom.tex||geom.texKey!==key){geom.tex=buildMapTexture(f,rad);geom.texKey=key;}
-  ctx.drawImage(geom.tex,0,0,geom.w,geom.h);
+  ctx.clearRect(0,0,geom.w,geom.h);
+  paintBase(ctx,f,rad);
   const legal=S.selected>=0?reachable(S.selected):[];
   const hx=S.cells.map((c,i)=>{const p=at(c,f),m=rad[i];return hexPts(p[0],p[1],m.rx,m.ry);});
   /* 势力淡染：只染有主的格，纸底仍透出来 */
   for(let i=0;i<S.cells.length;i++){
     const c=S.cells[i];
     if(c.owner<0||c.t==="sea")continue;
-    tracePoly(hx[i],ctx);ctx.fillStyle=SIDES[c.owner].light;ctx.globalAlpha=.18;ctx.fill();
-    tracePoly(hx[i],ctx);ctx.fillStyle=SIDES[c.owner].color;ctx.globalAlpha=.05;ctx.fill();
+    tracePoly(hx[i],ctx);ctx.fillStyle=SIDES[c.owner].light;ctx.globalAlpha=.10;ctx.fill();
+    tracePoly(hx[i],ctx);ctx.fillStyle=SIDES[c.owner].color;ctx.globalAlpha=.03;ctx.fill();
     ctx.globalAlpha=1;
   }
   /* 可走 / 可攻 底色 */
@@ -4282,11 +4298,69 @@ function scheduleAI(){
   clearTimeout(aiTimer);if(!S||S.over||canHuman())return;
   const id=S.run;canvas.dataset.timer="scheduled";aiTimer=setTimeout(()=>{canvas.dataset.fired=String((+canvas.dataset.fired||0)+1);canvas.dataset.fireinfo=id+"/"+(S&&S.run)+"/"+(S&&S.over);if(S&&S.run===id&&!S.over){canvas.dataset.timer="acting";aiAct();}},420);
 }
+/* 地图手势：双指捏合 / 滚轮缩放，单指（鼠标）拖动平移，轻点选格 */
+const zzPtrs=new Map();
+let zzDrag=null, zzPinch=null, zzRaf=0;
+function zzTicked(){
+  if(zzRaf)return;
+  zzRaf=requestAnimationFrame(()=>{zzRaf=0;draw();});
+}
+function zzTurned(){return $("zzGame").classList.contains("zzg-turn");}
+function zzLocalV(sx,sy){return zzTurned()?[-sy,sx]:[sx,sy];}
+function zzZoomAt(z){
+  const before=VIEW.z;
+  VIEW.z=Math.max(1,Math.min(4,z));
+  const k=VIEW.z/before;
+  VIEW.dx*=k;VIEW.dy*=k;
+  viewClamp();syncZoomBtn();zzTicked();
+}
 canvas.addEventListener("pointerdown",e=>{
-  /* offsetX/Y 是元素本地坐标，地图被 CSS 旋转 90° 时也能点准 */
-  clickCell(hit(e.offsetX,e.offsetY));
-});
-canvas.addEventListener("pointermove",e=>{hover=hit(e.offsetX,e.offsetY);});
+  if(canvas.setPointerCapture){try{canvas.setPointerCapture(e.pointerId);}catch(_){}}
+  zzPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(zzPtrs.size===1){
+    zzDrag={x:e.clientX,y:e.clientY,dx:VIEW.dx,dy:VIEW.dy,moved:false};
+    zzPinch=null;
+  }else if(zzPtrs.size===2){
+    const a=[...zzPtrs.values()];
+    zzPinch={d:Math.max(12,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)),z:VIEW.z};
+    if(zzDrag)zzDrag.moved=true;
+  }
+},{passive:true});
+canvas.addEventListener("pointermove",e=>{
+  if(zzPtrs.has(e.pointerId))zzPtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(zzPtrs.size>=2&&zzPinch){
+    const a=[...zzPtrs.values()];
+    const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+    zzZoomAt(zzPinch.z*d/zzPinch.d);
+    return;
+  }
+  if(zzDrag){
+    const mx=e.clientX-zzDrag.x, my=e.clientY-zzDrag.y;
+    if(!zzDrag.moved&&Math.hypot(mx,my)>5)zzDrag.moved=true;
+    if(zzDrag.moved){
+      const v=zzLocalV(mx,my);
+      VIEW.dx=zzDrag.dx+v[0];VIEW.dy=zzDrag.dy+v[1];
+      viewClamp();zzTicked();
+      return;
+    }
+  }
+  hover=hit(e.offsetX,e.offsetY);
+},{passive:true});
+function zzPtrEnd(e){
+  zzPtrs.delete(e.pointerId);
+  if(zzPtrs.size<2)zzPinch=null;
+  if(zzPtrs.size===0){
+    const d=zzDrag;zzDrag=null;
+    if(d&&!d.moved)clickCell(hit(e.offsetX,e.offsetY));
+  }
+}
+canvas.addEventListener("pointerup",zzPtrEnd);
+canvas.addEventListener("pointercancel",e=>{zzPtrs.delete(e.pointerId);if(zzPtrs.size<2)zzPinch=null;if(!zzPtrs.size)zzDrag=null;});
+canvas.addEventListener("wheel",e=>{
+  e.preventDefault();
+  zzZoomAt(VIEW.z*(e.deltaY<0?1.12:1/1.12));
+},{passive:false});
+canvas.addEventListener("dblclick",()=>{viewReset();draw();});
 $("zzgModes").addEventListener("click",e=>{const b=e.target.closest(".zzg-choice");if(b){setup.mode=b.dataset.mode;syncSetup();}});
 $("zzgSides").addEventListener("click",e=>{const b=e.target.closest(".zzg-choice");if(b){setup.side=+b.dataset.side;syncSetup();}});
 $("zzgScenes").addEventListener("click",e=>{const b=e.target.closest(".zzg-choice");if(b){setup.scene=b.dataset.scene;syncSetup();}});
@@ -4295,7 +4369,19 @@ $("zzgBack").addEventListener("click",closeGame);$("zzgSetupBack").addEventListe
 $("zzgRestart").addEventListener("click",()=>{clearTimeout(aiTimer);runId++;if(S)S.run=runId;$("zzgSetup").classList.add("show");});
 $("zzgAgain").addEventListener("click",newGame);
 $("zzgRules").addEventListener("click",()=>{if(typeof openZz==="function")openZz();});
-$("zzgZoom").addEventListener("click",()=>{zoomed=!zoomed;canvas.parentElement.classList.toggle("zoomed",zoomed);$("zzgZoom").textContent=zoomed?"全图":"放大";$("zzgBoardTip").textContent=zoomed?"已放大 · 地图可左右拖动，点部队操作":"已恢复全图";resize();});
+function syncZoomBtn(){
+  const b=$("zzgZoom");if(!b)return;
+  const t=VIEW.z>1.05?"全图":"放大";
+  if(b.textContent!==t)b.textContent=t;
+}
+$("zzgZoom").addEventListener("click",()=>{
+  if(VIEW.z>1.05){viewReset();}
+  else{VIEW.z=2.4;VIEW.dx=0;VIEW.dy=0;viewClamp();}
+  zoomed=VIEW.z>1.05;
+  syncZoomBtn();
+  $("zzgBoardTip").textContent=zoomed?"双指缩放、拖动移动地图，轻点部队操作":"已恢复全图";
+  draw();
+});
 $("zzgRecruitInf").addEventListener("click",()=>recruit("inf"));$("zzgRecruitCav").addEventListener("click",()=>recruit("cav"));
 $("zzgFort").addEventListener("click",fortify);$("zzgRelief").addEventListener("click",relief);$("zzgRaid").addEventListener("click",raid);
 $("zzgCapital").addEventListener("click",enthrone);$("zzgBribe").addEventListener("click",bribe);$("zzgEnd").addEventListener("click",endTurn);
