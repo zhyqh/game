@@ -327,6 +327,7 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
 /* 全屏时地图独占整屏，左侧浮一条最小工具条 */
 .zzg-hud{position:absolute;left:8px;top:8px;z-index:8;display:none;gap:6px}
 .zz-game.zzg-full .zzg-hud{display:flex}
+.zzg-main.drawer-open .zzg-hud{display:none}
 .zzg-hud button{min-height:30px;padding:3px 10px;font-size:11.5px;letter-spacing:1px;
   background:rgba(255,250,238,.93);border:1px solid #c3ab7e;border-radius:8px;color:#5a3d1e;
   box-shadow:0 2px 8px rgba(60,40,12,.16)}
@@ -371,10 +372,10 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
   .zzg-top h2{font-size:16px;letter-spacing:2px}
   .zzg-round{order:5;width:100%;text-align:center;margin:0;font-size:11px}
   .zzg-top button{min-height:34px;padding:4px 8px;font-size:11px}
-  .zzg-main{display:flex;flex-direction:column;overflow-y:auto;padding:6px;--dw:min(306px,90vw)}
-  .zzg-col{gap:5px;overflow:visible;flex:0 0 auto;justify-content:flex-start}
+  .zzg-main{display:flex;flex-direction:column;overflow:hidden;padding:6px;--dw:min(306px,90vw)}
+  .zzg-col{gap:5px;overflow:hidden;flex:1 1 auto;min-height:0;justify-content:flex-start}
   .zzg-tipbar{font-size:11px;padding:4px 8px}
-  .zzg-boardbox{flex:0 0 auto;width:100%;height:auto;aspect-ratio:auto;min-height:0}
+  .zzg-boardbox{flex:1 1 auto;width:100%;height:auto;aspect-ratio:auto;min-height:0}
   .zzg-side{display:flex;flex-direction:column;gap:7px}
   .zzg-panel{padding:8px 9px}
   .zzg-log{max-height:130px}
@@ -569,7 +570,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.6 · 12-14</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.7 · 12-14</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -2832,7 +2833,8 @@ function saveName(){
 }
 /* SECTION: 更新日志 */
 const CHANGELOG=[
-  {v:"v8.6",date:"12-14 · 当前版本",cur:true,items:["棋子换成桌游 token：势力色厚边框 + 米白卡面 + 兵种插画（步兵持枪带盾、骑兵骑马挺枪、炮兵推炮车），底边色条写兵种和兵力；缩到看不清插画时自动切成高对比剪影，放大后显示彩色插画","右侧详情改成抽屉：默认收在框外，点「‹ 详情」才拉出，点「收起 ›」推回，不再挤占地图宽度","点全屏后顶栏、提示条全部收起，版图按屏幕宽高各自拉伸，横屏一次看全 80 格、地图铺满整屏","修掉抽屉收起时仍露在框外一截的问题"]},
+  {v:"v8.7",date:"12-14 · 当前版本",cur:true,items:["修手机竖屏：点「全屏」后版图铺满整块屏幕，不再缩在顶部一小条、底下留一大片空白","手机竖屏常规对局也不留白：地图按可用宽高铺开，下方直接接抽屉把手","抽屉拉出时自动收起左上角的浮按钮，不再和「收起」按钮叠在一起"]},
+  {v:"v8.6",date:"12-14",cur:false,items:["棋子换成桌游 token：势力色厚边框 + 米白卡面 + 兵种插画（步兵持枪带盾、骑兵骑马挺枪、炮兵推炮车），底边色条写兵种和兵力；缩到看不清插画时自动切成高对比剪影，放大后显示彩色插画","右侧详情改成抽屉：默认收在框外，点「‹ 详情」才拉出，点「收起 ›」推回，不再挤占地图宽度","点全屏后顶栏、提示条全部收起，版图按屏幕宽高各自拉伸，横屏一次看全 80 格、地图铺满整屏","修掉抽屉收起时仍露在框外一截的问题"]},
   {v:"v8.5",date:"12-14",cur:false,items:["版图按实物版图重画：80 块地盘全改成六角蜂窝格，格子大小统一，各省按实物分开染色（北直隶米白、山西、山东、河南、陕西、南直隶、湖广、辽东、四川各有底色），蒙古一带压成褐调","城池关隘挂红色竖排木牌，像实物版图上的红签；非城池格改用淡墨小字，挤不下就不标，留白更像原版","兵种改成小兵牌：米白 token 上画兵种剪影（持枪步兵 / 骑马骑兵 / 炮车炮兵），数量写在兵牌底条上，不再是「步2」这种纯文字","右侧改成抽屉：默认收起只留一条「‹ 详情」，点一下从右边拉出三方态势、本格行动与战报，点「收起 ›」推回去","点全屏后顶栏和提示条全收起来，地图独占整屏；横屏时版图按屏幕摊满，格线随比例补缝"]},
   {v:"v8.4",date:"12-14",cur:false,items:["地图往南补进四川与重庆：成都府、保宁府、顺庆府、重庆府、夔州府、叙州府六格，外加湖广的荆州府，全图 80 格","经纬取景南界压到北纬 28.3°、西界到东经 102°，四川盆地整套进版图；长江从叙州府—重庆府—夔州府—荆州府一路接到武昌","成都府开局驻明军，天灾省份加进四川"]},
   {v:"v8.3",date:"12-14",cur:false,items:["版图补齐到 73 格：辽东的开原 / 抚顺 / 广宁 / 盖州 / 金州、京畿的通州 / 保定府 / 河间府 / 真定府 / 顺德府 / 永平府、关隘居庸关 / 紫荆关 / 一片石 / 雁门关 / 固原镇、山西平阳府 / 潞安府、河南彰德府 / 卫辉府、山东东昌府 / 兖州府、陕西宁夏镇、甘肃巩昌府 / 临洮府、南直隶凤阳府、蒙古察哈尔 / 喀喇沁 / 土默特 / 鄂尔多斯，实物地图上的地点都有了","地图按「装得下」算：宽度、高度都算一遍，手机横屏点全屏能一次看完整张版图，不再只露上半截","地名按版图叫法显示：大同镇、宣府镇、蓟镇、榆林镇、甘肃镇、天津卫、太原府、河南府等；长城线补上宁夏镇与居庸关"]},
@@ -3514,11 +3516,17 @@ function resize(){
   }
   let w=Math.round(zoomed?Math.max(320,box.width)*1.55:Math.max(1,box.width));
   let h=Math.round(w/aspect);
-  if(!zoomed&&availH){
+  if(!zoomed&&full){
+    /* 全屏：量整个游戏框来铺（手机竖屏时 col 高度不可靠，会只占顶部一条） */
+    const gr=game.getBoundingClientRect();
+    const gh=Math.max(240,Math.round(gr.height||window.innerHeight));
+    const bw=Math.max(120,Math.round(Math.max(box.width,gr.width)-2));
+    w=bw;h=gh;
+  }else if(!zoomed&&availH){
     const bw=Math.max(1,box.width);
-    if(full){
-      /* 全屏：整张版图直接铺满可视区，纵横按视口比例各缩各的，格子跟着补缝 */
-      w=Math.round(bw);h=Math.round(Math.max(1,availH));
+    if(matchMedia("(max-width:680px)").matches){
+      /* 手机竖屏：宽度和可用高度都用满，别在底下留一大片空白 */
+      w=Math.round(bw);h=Math.round(Math.max(120,availH));
     }else{
       /* 常规：版图比例只放宽 ±25%，横屏能铺得比较满，又不会把南北拉得太长 */
       const want=Math.max(aspect/1.25,Math.min(aspect*1.25,bw/availH));
