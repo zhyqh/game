@@ -80,5 +80,4 @@ ID 是随联机通道传给房主的。房主这边每进一个人会立刻「�
 
 ## 在线试玩
 
-- 千鹤游戏合集（本仓库首页）：https://zhyqh.github.io/qhchess/
-- 豆包托管页：https://4mqr3jbjgmum9.doubao.link/app/app_17kwuafnrjx
+https://zhyqh.github.io/qhchess/
