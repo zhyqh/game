@@ -96,8 +96,45 @@ input{font-family:inherit;font-size:16px;padding:8px 10px;border-radius:8px;min-
 .modal ul{padding-left:20px;font-size:14.5px;line-height:1.9}
 .modal .close-row{margin-top:16px;text-align:right}
 /* SECTION: menu */
-.menu-mask{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;
-  padding:18px;overflow-y:auto;
+/* SECTION: hub 首页 */
+.hub-mask{position:fixed;inset:0;z-index:72;display:none;align-items:center;justify-content:center;
+  padding:22px 18px 44px;overflow-y:auto;
+  background:radial-gradient(900px 520px at 50% -6%, #fdf6e6 0%, transparent 65%),
+    radial-gradient(760px 460px at 50% 120%, #efdfbc 0%, transparent 60%), #f3e9d2}
+.hub-mask.show{display:flex}
+.hub{width:100%;max-width:720px;text-align:center}
+.hub-brand{font-size:clamp(28px,6vw,44px);letter-spacing:9px;color:#5a3d1e}
+.hub-slogan{margin-top:8px;font-size:13px;color:#8a7354;letter-spacing:3px}
+.hub-hang{width:120px;height:2px;margin:18px auto 22px;background:linear-gradient(90deg,transparent,#c9a25a,transparent)}
+.hub-games{display:grid;gap:12px;text-align:left}
+.hub-game{display:flex;align-items:center;gap:16px;width:100%;padding:16px 18px;border-radius:16px;
+  border:1px solid #d9c49a;background:#fffaf0;box-shadow:0 4px 16px rgba(90,61,30,.1);
+  cursor:pointer;text-align:left;transition:transform .12s ease,box-shadow .12s ease}
+.hub-game:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(90,61,30,.18);border-color:#c9a25a}
+.hub-cover{flex:0 0 62px;height:62px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#f6e2b4,#e3c282);border:1px solid #c9a25a;
+  color:#6b4a1c;font-size:20px;letter-spacing:1px;font-weight:700}
+.hub-info{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.hub-info b{font-size:19px;letter-spacing:3px;color:#5a3d1e}
+.hub-info span{font-size:12.5px;line-height:1.6;color:#8a7354}
+.hub-go{flex:0 0 auto;font-size:12.5px;color:#8a5a1e;letter-spacing:1px}
+.hub-soon{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;
+  border:1px dashed #cdb489;background:rgba(255,250,240,.5);color:#9b8563;font-size:12.5px}
+.hub-soon b{font-size:13.5px;letter-spacing:2px;color:#8a7354}
+.hub-foot{margin:0 0 14px;display:flex;justify-content:flex-start;align-items:center;gap:12px}
+.hub-foot button{min-height:0;padding:5px 14px;font-size:12px;letter-spacing:2px}
+.hub-id{font-size:12.5px;color:#8a7354;letter-spacing:1.5px;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me-id{margin-top:10px;font-size:13px;letter-spacing:3px;color:#6b5334;max-width:80vw;margin-left:auto;margin-right:auto;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu-top{display:flex;justify-content:flex-start;margin-bottom:2px}
+.menu-top button{min-height:0;padding:4px 12px;font-size:12px;letter-spacing:1px}
+@media (max-width:520px){
+  .hub-go{display:none}
+  .hub-cover{flex:0 0 52px;height:52px;font-size:17px}
+  .hub-info b{font-size:17px;letter-spacing:2px}
+}
+/* SECTION: menu */
+.menu-mask{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;  padding:18px 18px 42px;overflow-y:auto;
   background:radial-gradient(900px 520px at 50% -6%, #fdf6e6 0%, transparent 65%),
     radial-gradient(760px 460px at 50% 120%, #efdfbc 0%, transparent 60%), #f3e9d2}
 .menu-mask.show{display:flex}
@@ -152,11 +189,51 @@ input{font-family:inherit;font-size:16px;padding:8px 10px;border-radius:8px;min-
 .over-card .win-sub{font-size:15px;color:#7a5c33;margin-bottom:22px;line-height:1.7}
 footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-spacing:1px}
 /* SECTION: 名号 & 更新日志 */
-.me-line{margin:-8px 0 16px;font-size:13px;color:#8a7354;letter-spacing:1px}
+.me-line{margin:-8px 0 16px;font-size:13px;color:#8a7354;letter-spacing:1px;display:none}
+.me-id{margin:-6px 0 16px;font-size:12.5px;color:#8a7354;letter-spacing:2px}
 .me-line b{color:#5a3d1e;letter-spacing:2px}
 .me-line button{margin-left:8px;min-height:0;padding:3px 12px;font-size:12px}
 .log-entry{margin-top:16px}
 .log-entry button{min-height:0;padding:8px 18px;font-size:13px;letter-spacing:2px}
+/* SECTION: 千鹤的奇思妙想 & 署名 */
+.idea-entry{margin-top:10px}
+.idea-entry button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:0;width:100%;
+  padding:9px 18px;border-radius:12px;border:1px dashed #c9a25a;background:linear-gradient(#fffdf5,#f8edd6);
+  color:#5a3d1e;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.idea-entry button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(90,61,30,.14)}
+.idea-entry b{font-size:14px;letter-spacing:3px;font-weight:700}
+.idea-entry span{font-size:11.5px;color:#8a7354;letter-spacing:.5px}
+.credit{position:fixed;left:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:74;display:none;
+  flex-direction:column;gap:1px;font-size:11px;line-height:1.55;color:#8a7354;letter-spacing:.4px;
+  pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.menu-mask.show ~ .credit{display:flex}
+.hub-mask.show ~ .credit{display:flex}
+.idea-card p.lead{font-size:12.5px;color:#7a5c33;line-height:1.8;text-align:center;margin:2px 0 12px}
+.idea-list{list-style:none;margin:0}
+.idea-list:empty{display:none}
+.idea-list li{padding:10px 0;border-bottom:1px dashed #ddc9a0}
+.idea-list li:last-child{border-bottom:0}
+.idea-list b{display:block;font-size:13.5px;color:#8a5a1e;letter-spacing:2px;margin-bottom:3px}
+.idea-list span{font-size:12.5px;color:#6b5334;line-height:1.75}
+.idea-empty{text-align:center;font-size:12.5px;color:#9b8563;letter-spacing:1px;padding:14px 0 6px}
+.idea-sign{margin-top:12px;padding-top:10px;border-top:1px dashed #ddc9a0;font-size:11.5px;color:#9b8563;
+  line-height:1.7;letter-spacing:.5px;text-align:right}
+/* SECTION: 二级菜单 · 对局设置 */
+.setup-mask{position:fixed;inset:0;z-index:88;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(40,28,10,.62)}
+.setup-mask.show{display:flex}
+.setup-card{width:100%;max-width:400px;background:linear-gradient(#fff8e8,#f5e6c4);border:2px solid #c9a25a;
+  border-radius:16px;padding:20px 20px 18px;text-align:center;box-shadow:0 12px 34px rgba(60,40,10,.3)}
+.setup-card h3{font-size:18px;letter-spacing:4px;color:#5a3d1e;margin-bottom:14px}
+.setup-line{display:flex;align-items:center;gap:10px;margin:10px 0;text-align:left}
+.setup-line[hidden]{display:none}
+.setup-line .side-label{flex:0 0 auto;font-size:13px;color:#8a7354;letter-spacing:2px}
+.setup-line .side-pick{margin:0;justify-content:flex-start;gap:8px}
+.setup-line .lv-row{margin:0}
+.setup-line .side-btn{min-height:42px}
+.setup-line .lv{min-height:40px;padding:6px 14px;font-size:14px}
+.setup-hint{font-size:12px;color:#7a5c33;line-height:1.7;margin:12px 0 4px;min-height:36px}
+.setup-row{display:flex;gap:10px;margin-top:8px}
+.setup-row button{flex:1;min-height:46px;letter-spacing:2px}
 .name-mask{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(40,28,10,.62)}
 .name-mask.show{display:flex}
 .name-card{width:100%;max-width:390px;background:linear-gradient(#fff8e8,#f5e6c4);border:2px solid #c9a25a;
@@ -215,6 +292,15 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
   .lobby-row{gap:8px}
   .lobby-row button{flex:1 1 100%}
   .lobby-row .side-btn{flex:0 0 auto;min-width:56px}
+.seat-btn{min-width:56px;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #d9c49a;
+  background:#fffaf0;color:#6b5334;font-size:15px;letter-spacing:3px;cursor:pointer}
+.seat-btn.on{border-color:#b8862f;background:linear-gradient(180deg,#f6e2b4,#e9c887);color:#4a3315;font-weight:600;
+  box-shadow:inset 0 0 0 1px rgba(184,134,47,.5)}
+.seat-btn[disabled]{opacity:.42;cursor:not-allowed;box-shadow:none;background:#f3ebda;color:#9b8a6f}
+.seat-btn[disabled]::after{content:"";}
+.seat-list li.seat-can{cursor:pointer;border-radius:8px;transition:background .12s ease}
+.seat-list li.seat-can:hover{background:#fff4dc}
+.seat-list li.seat-can .who{color:#8a5a1e;text-decoration:underline dotted}
   .lobby-row input{flex:1 1 100%}
   .seat-list{font-size:13.5px}
   .side-card .flag{width:30px;height:30px;flex:0 0 30px;font-size:17px}
@@ -275,29 +361,36 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   <footer id="hintFoot">键盘：方向键选点 · 回车/空格 选子落子 · Esc 取消选择</footer>
 </div>
 
+<!-- SECTION: 首页 · 千鹤游戏合集 -->
+<div class="hub-mask show" id="hubMask">
+  <div class="hub">
+    <div class="hub-brand">千鹤游戏合集</div>
+    <div class="hub-slogan">一个人慢慢做的小游戏</div>
+    <div class="hub-hang"></div>
+    <div class="hub-foot"><span class="hub-id" id="hubIdText">ID —</span><button class="ghost" id="hubNameBtn">名字</button></div>
+    <div class="hub-games">
+      <button class="hub-game" id="enterChess">
+        <span class="hub-cover">象棋</span>
+        <span class="hub-info"><b>三国象棋</b><span>魏 · 蜀 · 吴 三分天下，三盘半棋拼成一个环</span></span>
+        <span class="hub-go">进去下棋 →</span>
+      </button>
+      <div class="hub-soon"><b>下一款</b><span>还在琢磨，先下棋</span></div>
+    </div>
+  </div>
+</div>
+
 <!-- SECTION: 开局菜单 -->
-<div class="menu-mask show" id="menuMask">
+<div class="menu-mask" id="menuMask">
   <div class="menu">
+    <div class="menu-top"><button class="ghost" id="backHubBtn">← 游戏合集</button></div>
     <div class="brand">三国象棋</div>
     <div class="slogan">魏 · 蜀 · 吴 三分天下</div>
+    <div class="me-id" id="menuIdText">ID —</div>
     <div class="hang"></div>
-    <div class="me-line" id="meLine">你的名号：<b id="meName">—</b><button class="ghost" id="nameEditBtn">改名</button></div>
-    <div class="side-pick" id="sidePick">
-      <span class="side-label">你执</span>
-      <button class="side-btn" data-side="0">魏</button>
-      <button class="side-btn" data-side="1">蜀</button>
-      <button class="side-btn" data-side="2">吴</button>
-    </div>
     <div class="modes">
       <button class="mode-card" data-mode="ai">
         <b>人机对战</b>
         <span id="aiCardTip">你执蜀汉，魏吴两路电脑（难度：普通）</span>
-        <span class="lv-row" id="lvRow">
-          <span class="lv" data-lv="easy">简单</span>
-          <span class="lv" data-lv="normal">普通</span>
-          <span class="lv" data-lv="hard">困难</span>
-          <span class="lv" data-lv="hell">地狱</span>
-        </span>
       </button>
       <button class="mode-card" data-mode="local">
         <b>本地对战</b>
@@ -309,9 +402,36 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       </button>
     </div>
     <div class="log-entry"><button class="ghost" id="logBtn">更新日志 · 往期版本</button></div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v6.7 · 12-13</div></div>
+    <div class="idea-entry"><button id="ideasBtn"><b>千鹤的奇思妙想</b><span>点子、半成品、还没成形的玩法都收在这儿</span></button></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v7.3 · 12-14</div></div>
   </div>
 </div>
+<!-- SECTION: 二级菜单 · 对局设置 -->
+<div class="setup-mask" id="setupMask">
+  <div class="setup-card" role="dialog" aria-modal="true" aria-label="对局设置">
+    <h3 id="setupTitle">人机对战</h3>
+    <div class="setup-line" id="setupSideLine">
+      <span class="side-label">你执</span>
+      <div class="side-pick" id="sidePick">
+        <button class="side-btn" data-side="0">魏</button>
+        <button class="side-btn" data-side="1">蜀</button>
+        <button class="side-btn" data-side="2">吴</button>
+      </div>
+    </div>
+    <div class="setup-line" id="setupLvLine">
+      <span class="side-label">难度</span>
+      <span class="lv-row" id="lvRow">
+        <span class="lv" data-lv="easy">简单</span>
+        <span class="lv" data-lv="normal">普通</span>
+        <span class="lv" data-lv="hard">困难</span>
+        <span class="lv" data-lv="hell">地狱</span>
+      </span>
+    </div>
+    <p class="setup-hint" id="setupHint"></p>
+    <div class="setup-row"><button id="setupBack" class="ghost">返回</button><button id="setupGo">开始对局</button></div>
+  </div>
+</div>
+<div class="credit" id="authorCredit"><span>作者：zhy</span><span>作者邮箱：zhonghaoyang0000@163.com</span></div>
 
 <!-- SECTION: 联机房 -->
 <div class="modal-mask" id="lobbyMask">
@@ -320,18 +440,12 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
     <div id="lobbyHome">
       <div class="lobby-row"><button id="createRoomBtn">创建房间</button></div>
-      <div class="lobby-row side-pick">
-        <span class="side-label">你执</span>
-        <button class="side-btn" data-side="0">魏</button>
-        <button class="side-btn" data-side="1">蜀</button>
-        <button class="side-btn" data-side="2">吴</button>
-      </div>
       <div class="lobby-row"><button id="chanBtn" class="ghost">通道：中继（稳，推荐）</button></div>
       <div class="lobby-row">
         <input id="roomInput" maxlength="6" placeholder="房间码" aria-label="房间码" autocomplete="off">
         <button id="joinRoomBtn" class="ghost">加入</button>
       </div>
-      <p class="hint">房主坐上面选的阵营（默认蜀），另外两国由先到的人依次执子；三个座位坐满后，再进来的人自动进观战席（房主可关）。坐着的对手都要点「准备」，房主才能开局。</p>
+      <p class="hint">阵营统一在房间里选：房主建好房间、客人加入之后，点座位表里「电脑接管 · 点此换过来」那一行，或者点下面的「选阵营」。三个座位坐满后，再进来的人自动进观战席（房主可关）。坐着的对手都要点「准备」，房主才能开局。</p>
       <p class="hint">远程对局：默认走「中继」通道（经公共服务器转发，跨网络最稳，回合制对延迟不敏感）。房主建好房间后点「复制邀请」，把链接连同房间码发给对手；同一局域网想更快可切到「直连」。</p>
       <p class="hint bad" id="lobbyErr"></p>
       <div class="close-row"><button id="lobbyClose" class="ghost">返回</button></div>
@@ -341,6 +455,12 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       <div class="code-big" id="roomCode">——</div>
       <div class="ready-line" id="readyLine"></div>
       <ul class="seat-list" id="seatList"></ul>
+      <div class="lobby-row side-pick" id="roomSideRow" hidden>
+        <span class="side-label">选阵营</span>
+        <button class="seat-btn" data-seat="0">魏</button>
+        <button class="seat-btn" data-seat="1">蜀</button>
+        <button class="seat-btn" data-seat="2">吴</button>
+      </div>
       <p class="hint" id="nameHint" hidden>对面显示「未报名号」，说明他那台还开着旧页面：让他刷新一下，名号就会传过来。</p>
       <div class="lobby-row">
         <button id="readyBtn" hidden>准备</button>
@@ -392,10 +512,21 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <div class="name-mask" id="nameMask">
   <div class="name-card" role="dialog" aria-modal="true" aria-label="填写名号">
     <h3>起个名号</h3>
-    <p>联机对局必须有名字，对手在座位上就能看到你是谁；之后随时可以改。</p>
+    <p>联机对局必须有名字，对手在座位上就能看到你是谁。</p>
     <input id="nameInput" maxlength="12" placeholder="例如：阿q" autocomplete="off" aria-label="名号">
     <div class="name-err" id="nameErr"></div>
     <div class="row"><button id="nameOk">进入棋局</button></div>
+  </div>
+</div>
+
+<!-- SECTION: 名字 / ID -->
+<div class="name-mask" id="nameViewMask">
+  <div class="name-card" role="dialog" aria-modal="true" aria-label="名字">
+    <h3>名字</h3>
+    <p>ID 会显示在联机座位和对局里，随时可以改</p>
+    <input id="idInput" maxlength="12" placeholder="例如：qh" autocomplete="off" aria-label="ID">
+    <div class="name-err" id="idErr"></div>
+    <div class="row"><button id="idSave">保存</button><button id="nameViewClose" class="ghost">关闭</button></div>
   </div>
 </div>
 
@@ -405,6 +536,16 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <h3>更新日志</h3>
     <div id="logList"></div>
     <div class="close-row"><button id="logClose" class="ghost">关闭</button></div>
+  </div>
+</div>
+<div class="log-mask" id="ideaMask">
+  <div class="log-card idea-card" role="dialog" aria-modal="true" aria-label="千鹤的奇思妙想">
+    <h3>千鹤的奇思妙想</h3>
+    <p class="lead">三个人下棋这件事还没玩透，别的点子先在这儿排着队。</p>
+    <ul class="idea-list" id="ideaList"></ul>
+    <div class="idea-empty" id="ideaEmpty">还没挂出来 · 下一个点子正在路上</div>
+    <div class="idea-sign">千鹤 · zhy<br>zhonghaoyang0000@163.com</div>
+    <div class="close-row"><button id="ideaClose" class="ghost">关闭</button></div>
   </div>
 </div>
 <div class="ver-frame" id="verFrame"><iframe id="verIframe" title="往期版本试玩"></iframe></div>
@@ -1237,6 +1378,18 @@ function lobbyMsg(text,cls){
 function renderLobby(){
   const codeEl=document.getElementById("roomCode");
   if(codeEl)codeEl.textContent=net.code||"——";
+  const rsr=document.getElementById("roomSideRow");
+  if(rsr){
+    rsr.hidden=!(net.mySide>=0&&!net.started&&(net.role==="host"||net.joined));
+    if(!rsr.hidden){
+      const btns=rsr.querySelectorAll(".seat-btn");
+      for(const b of btns){
+        const s=Number(b.dataset.seat);
+        b.classList.toggle("on",s===net.mySide);
+        b.disabled=(s!==net.mySide)&&net.humanSeats.includes(s);
+      }
+    }
+  }
   const rl=document.getElementById("readyLine");
   if(rl){
     if(!net.joined&&net.role==="guest"){
@@ -1255,8 +1408,7 @@ function renderLobby(){
       rl.textContent="观战中 · 等房主开局";
     }
   }
-  const ul=document.getElementById("seatList");
-  if(ul){
+  const ul=document.getElementById("seatList");  if(ul){
     ul.textContent="";
     const my=net.mySide;
     for(let s=0;s<3;s++){
@@ -1269,6 +1421,12 @@ function renderLobby(){
       const nmName=(net.names&&net.names[s])||"";
       if(!human){
         who.textContent="电脑接管";
+        /* 空位可点：直接把自己的座换过去（房里有其它人就更好认） */
+        if(!net.started&&net.mySide>=0&&(net.role==="host"||net.joined)){
+          li.className="seat-can";
+          who.textContent="电脑接管 · 点此换过来";
+          bindTap(li,()=>pickSeat(s));
+        }
       }else if(s===net.hostSide){
         who.className="who st-ready";
         who.textContent=(net.role==="host"?"你（房主）":(nmName?nmName+"（房主）":"房主"));
@@ -1389,6 +1547,30 @@ function hostCreate(){
           addLog(nm+" 执"+SIDES[g.side].name+"入场。","big");
           broadcastSeats();renderLobby();
         }
+      }else if(d.t==="take"){
+        /* 客人请求换到空位：房主这边改座，再广播 + 回执 */
+        const g=net.guests.find(x=>x.conn===conn);
+        if(!g||net.started)return;
+        const s=Number(d.s);
+        if(!(s===0||s===1||s===2))return;
+        if(s===g.side)return;
+        if(net.humanSeats.includes(s)){
+          try{conn.send({t:"seat",side:g.side,err:SIDES[s].name+"国已经有人坐了。"});}catch(e){}
+          return;
+        }
+        const old=g.side;
+        net.humanSeats=net.humanSeats.filter(x=>x!==old);
+        net.humanSeats.push(s);net.humanSeats.sort((a,b)=>a-b);
+        net.ready=net.ready.filter(x=>x!==old);
+        if(net.names){
+          const nm=net.names[old];
+          delete net.names[old];
+          if(nm)net.names[s]=nm;
+        }
+        g.side=s;
+        addLog("有对手改执"+SIDES[s].name+"国。");
+        try{conn.send({t:"seat",side:s});}catch(e){}
+        broadcastSeats();renderLobby();
       }else if(d.t==="ready"){
         const g=net.guests.find(x=>x.conn===conn);
         if(!g)return;
@@ -1517,11 +1699,20 @@ function joinRoom(code,relayOnly){
         net.joined=true;
         net.mySide=d.spect?-1:d.side;
         net.ready=[];
+        /* 座位由房主分配：自己选的阵营若已被占，直接改坐分到的这一国，并说清原因 */
+        let sideNote="";
+        if(!d.spect&&myPick!==d.side){
+          const want=SIDES[myPick]?SIDES[myPick].name:"";
+          myPick=d.side;HUMAN=d.side;paintSides();
+          if(want)sideNote="你选的"+want+"国已经有人坐了，你改执"+SIDES[d.side].name+"国。";
+        }
         net.names=(d.names&&typeof d.names==="object")?d.names:{};
         if(!net.humanSeats.length)net.humanSeats=[net.hostSide||0];
         if(!d.spect&&!net.humanSeats.includes(d.side))net.humanSeats.push(d.side);
         renderLobby();
-        lobbyMsg(d.spect?"座位已满，你在观战席观战。":"已连上房主，点「准备」等房主开局。",d.spect?"":"ok");
+        if(d.spect)lobbyMsg("座位已满，你在观战席观战。","bad");
+        else if(sideNote)lobbyMsg(sideNote+"点「准备」等房主开局。","bad");
+        else lobbyMsg("已连上房主，点「准备」等房主开局。","ok");
       }else if(d.t==="seats"){
         net.humanSeats=d.humanSeats.slice();
         net.ready=(d.ready||[]).slice();
@@ -1534,6 +1725,15 @@ function joinRoom(code,relayOnly){
       }else if(d.t==="who"){
         /* 房主点名：再报一次名号，防止首次报到丢包 */
         try{if(net.conn&&net.conn.open)net.conn.send({t:"id",n:myName||""});}catch(e){}
+      }else if(d.t==="seat"){
+        /* 房主确认换座 */
+        if(d.err){lobbyMsg(d.err,"bad");return;}
+        const s=Number(d.side);
+        if(!(s===0||s===1||s===2))return;
+        net.mySide=s;myPick=s;HUMAN=s;
+        net.ready=net.ready.filter(x=>x!==s);
+        paintSides();renderLobby();
+        lobbyMsg("房主已同意，你现在执"+SIDES[s].name+"国，点「准备」等开局。","ok");
       }else if(d.t==="start"){
         net.humanSeats=d.humanSeats.slice();
         net.mySide=d.spect?-1:d.mySide;
@@ -1903,9 +2103,56 @@ canvas.addEventListener("keydown",e=>{
   if(best){cursorKey=best.k;render();}
 });
 
+/* SECTION: 首页切换 */
+function enterChess(){
+  const hub=document.getElementById("hubMask");
+  if(hub)hub.classList.remove("show");
+  document.getElementById("menuMask").classList.add("show");
+  if(!myName)askName();
+}
+function backToHub(){
+  document.getElementById("menuMask").classList.remove("show");
+  closeSetup();
+  const nm=document.getElementById("nameMask");
+  if(!myName&&nm)nm.classList.remove("show");
+  const hub=document.getElementById("hubMask");
+  if(hub)hub.classList.add("show");
+}
+const enterChessBtn=document.getElementById("enterChess");
+if(enterChessBtn)bindTap(enterChessBtn,enterChess);
+const backHubBtn=document.getElementById("backHubBtn");
+if(backHubBtn)bindTap(backHubBtn,backToHub);
 /* SECTION: wiring */
+let setupMode=null;
+function setupHintText(m){
+  if(m==="ai"){
+    const others=[0,1,2].filter(s=>s!==myPick).map(s=>SIDES[s].name).join("、");
+    return "你执"+SIDES[myPick].name+"，"+others+"两国由电脑操控 · 难度："+aiLevelName();
+  }
+  if(m==="local")return "同屏三人轮流执子，一机分三国";
+  return "进房间再选阵营：建好或加入后，点座位表里空着的那一行";
+}
+function paintSetupHint(){
+  const hint=document.getElementById("setupHint");
+  if(hint&&setupMode)hint.textContent=setupHintText(setupMode);
+}
+function openSetup(m){
+  setupMode=m;
+  const t=document.getElementById("setupTitle");
+  if(t)t.textContent=m==="ai"?"人机对战":(m==="local"?"本地对战":"联机对战");
+  const sideLine=document.getElementById("setupSideLine");
+  const lvLine=document.getElementById("setupLvLine");
+  if(sideLine)sideLine.hidden=(m!=="ai");
+  if(lvLine)lvLine.hidden=(m!=="ai");
+  const goBtn=document.getElementById("setupGo");
+  if(goBtn)goBtn.textContent=(m==="online")?"进入房间":"开始对局";
+  paintSetupHint();
+  document.getElementById("setupMask").classList.add("show");
+}
+function closeSetup(){document.getElementById("setupMask").classList.remove("show");}
 function chooseMode(m){
   if(!myName){pendingMode=m;askName();return;}
+  closeSetup();
   document.getElementById("menuMask").classList.remove("show");
   document.getElementById("overMask").classList.remove("show");
   if(m==="online"){
@@ -1922,7 +2169,16 @@ function chooseMode(m){
   setTimeout(go,30);
 }
 document.querySelectorAll(".mode-card").forEach(b=>{
-  bindTap(b,()=>chooseMode(b.dataset.mode));
+  bindTap(b,()=>openSetup(b.dataset.mode));
+});
+const setupGoBtn=document.getElementById("setupGo");
+if(setupGoBtn)bindTap(setupGoBtn,()=>{if(setupMode)chooseMode(setupMode);});
+const setupBackBtn=document.getElementById("setupBack");
+if(setupBackBtn)bindTap(setupBackBtn,closeSetup);
+const setupMaskEl=document.getElementById("setupMask");
+if(setupMaskEl)setupMaskEl.addEventListener("click",ev=>{if(ev.target===setupMaskEl)closeSetup();});
+document.querySelectorAll("#roomSideRow .seat-btn").forEach(b=>{
+  bindTap(b,()=>{if(!b.disabled)pickSeat(Number(b.dataset.seat));});
 });
 const sideButtons=[...document.querySelectorAll(".side-btn")];
 const lvBtnList=[...document.querySelectorAll("#lvRow .lv")];
@@ -1935,8 +2191,9 @@ function paintSides(){
   const tip=document.getElementById("aiCardTip");
   if(tip){
     const others=[0,1,2].filter(s=>s!==myPick).map(s=>SIDES[s].name).join("、");
-    tip.textContent="你执"+SIDES[myPick].name+"（"+others+"两国由电脑操控 · 难度："+aiLevelName()+"）";
+    tip.textContent="你执"+SIDES[myPick].name+" · "+others+"两路电脑 · 难度"+aiLevelName();
   }
+  paintSetupHint();
 }
 for(const b of lvBtnList){
   bindTap(b,ev=>{
@@ -1987,6 +2244,24 @@ document.getElementById("spectateToggle").addEventListener("click",()=>{
   broadcastSeats();renderLobby();
 });
 document.getElementById("inviteBtn").addEventListener("click",copyInvite);
+/* 房里换阵营：空位直接换，房主本地改，客人发请求 */
+function pickSeat(s){
+  if(net.mySide<0||net.started)return;
+  if(s===net.mySide)return;
+  if(net.humanSeats.includes(s)){lobbyMsg(SIDES[s].name+"国已经有人坐了，挑个空位。","bad");renderLobby();return;}
+  if(net.role==="host"){
+    const old=net.mySide;
+    net.humanSeats=net.humanSeats.filter(x=>x!==old);
+    net.humanSeats.push(s);net.humanSeats.sort((a,b)=>a-b);
+    net.mySide=s;net.hostSide=s;myPick=s;HUMAN=s;
+    if(net.names){net.names[s]=net.names[old]||myName||"房主";delete net.names[old];}
+    paintSides();broadcastSeats();renderLobby();
+    lobbyMsg("你改执"+SIDES[s].name+"国。","ok");
+  }else if(net.role==="guest"&&net.conn&&net.conn.open){
+    try{net.conn.send({t:"take",s});}catch(e){}
+    lobbyMsg("已请求改坐"+SIDES[s].name+"国，等房主那边确认…");
+  }
+}
 document.getElementById("retryBtn").addEventListener("click",()=>{
   if(net.role!=="guest"||!net.code)return;
   try{if(net.peer)net.peer.destroy();}catch(e){}
@@ -2018,12 +2293,34 @@ const nameOkBtn=document.getElementById("nameOk");
 if(nameOkBtn)bindTap(nameOkBtn,saveName);
 const nameInputEl=document.getElementById("nameInput");
 if(nameInputEl)nameInputEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();saveName();}});
-const nameEditBtn=document.getElementById("nameEditBtn");
-if(nameEditBtn)bindTap(nameEditBtn,()=>askName());
+const hubNameBtn=document.getElementById("hubNameBtn");
+if(hubNameBtn)bindTap(hubNameBtn,()=>{
+  paintMe();
+  const inp=document.getElementById("idInput");
+  const er=document.getElementById("idErr");
+  if(inp)inp.value=myName||"";
+  if(er)er.textContent="";
+  const m=document.getElementById("nameViewMask");
+  if(m)m.classList.add("show");
+});
+const idSaveBtn=document.getElementById("idSave");
+if(idSaveBtn)bindTap(idSaveBtn,saveId);
+const idInputEl=document.getElementById("idInput");
+if(idInputEl)idInputEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();saveId();}});
+const nameViewCloseBtn=document.getElementById("nameViewClose");
+if(nameViewCloseBtn)bindTap(nameViewCloseBtn,()=>{document.getElementById("nameViewMask").classList.remove("show");});
+const nameViewMaskEl=document.getElementById("nameViewMask");
+if(nameViewMaskEl)nameViewMaskEl.addEventListener("click",ev=>{if(ev.target===nameViewMaskEl)nameViewMaskEl.classList.remove("show");});
 const logBtn=document.getElementById("logBtn");
 if(logBtn)bindTap(logBtn,openLog);
 const logCloseBtn=document.getElementById("logClose");
 if(logCloseBtn)bindTap(logCloseBtn,()=>document.getElementById("logMask").classList.remove("show"));
+const ideasBtn=document.getElementById("ideasBtn");
+if(ideasBtn)bindTap(ideasBtn,openIdeas);
+const ideaCloseBtn=document.getElementById("ideaClose");
+if(ideaCloseBtn)bindTap(ideaCloseBtn,closeIdeas);
+const ideaMaskEl=document.getElementById("ideaMask");
+if(ideaMaskEl)ideaMaskEl.addEventListener("click",ev=>{if(ev.target===ideaMaskEl)closeIdeas();});
 const verBackBtn=document.getElementById("verBack");
 if(verBackBtn)bindTap(verBackBtn,closeOld);
 const logMaskEl=document.getElementById("logMask");
@@ -2039,8 +2336,27 @@ let myName="";
 let pendingMode=null;
 try{myName=(localStorage.getItem(NAME_KEY)||"").trim().slice(0,12);}catch(e){myName="";}
 function paintMe(){
-  const el=document.getElementById("meName");
-  if(el)el.textContent=myName||"—";
+  const txt="ID "+(myName||"—");
+  const a=document.getElementById("hubIdText");
+  if(a)a.textContent=txt;
+  const m=document.getElementById("menuIdText");
+  if(m)m.textContent=txt;
+}
+function saveId(){
+  const inp=document.getElementById("idInput");
+  const er=document.getElementById("idErr");
+  if(!inp)return;
+  const v=(inp.value||"").replace(/\s+/g," ").trim().slice(0,12);
+  if(!v){if(er)er.textContent="ID 不能为空，起一个吧。";return;}
+  myName=v;
+  try{localStorage.setItem(NAME_KEY,myName);}catch(e){}
+  paintMe();
+  document.getElementById("nameViewMask").classList.remove("show");
+  if(net&&net.names){
+    if(net.role==="host"&&net.mySide>=0)net.names[net.mySide]=myName;
+    if(net.conn&&net.conn.open){try{net.conn.send({t:"id",n:myName});}catch(e){}}
+    if(net.role==="host")try{broadcastSeats();renderLobby();}catch(e){}
+  }
 }
 function askName(){
   const mask=document.getElementById("nameMask");
@@ -2069,7 +2385,41 @@ function saveName(){
 }
 /* SECTION: 更新日志 */
 const CHANGELOG=[
-  {v:"v6.7",date:"12-13 · 当前版本",cur:true,items:[
+  {v:"v7.3",date:"12-14 · 当前版本",cur:true,items:[
+    "首页「名字」旁边去掉「ID：」这个前缀，只留 ID 本身",
+    "象棋菜单标题下面（分隔线上方）也显示 ID"
+  ]},
+  {v:"v7.2",date:"12-14",items:[
+    "「名字」入口从列表下面搬到标题下方，隔壁直接显示 ID",
+    "点「名字」现在能改 ID，改完座位和对局里立刻换上"
+  ]},
+  {v:"v7.1",date:"12-14",items:[
+    "「改名」入口从象棋菜单搬到首页，改叫「名字」",
+    "点「名字」只看得到当前名字，不再能在这里改"
+  ]},
+  {v:"v7.0",date:"12-14",items:[
+    "新增首页「千鹤游戏合集」：进来先看到游戏列表，点「三国象棋」进棋局，以后再加新游戏只往这里挂",
+    "象棋菜单左上角加了「← 游戏合集」，随时回首页",
+    "名号改成进棋局时才问，首页不再弹窗",
+    "邀请链接（带房间码）仍然直接进房间，不经过首页"
+  ]},
+  {v:"v6.9",date:"12-14",items:[
+    "首页瘦身：阵营、难度收进二级菜单，点玩法卡片先进「对局设置」再开局",
+    "二级菜单里按玩法只显示该显示的项目：人机有阵营与难度，联机、本地都不用选",
+    "联机的阵营不在菜单里，也不在联机首页，统一进房间后点座位表选，整条流程只出现一次",
+    "两人选到同一国也不会撞：座位按先到先得分配，被挤走的一方会当场收到「你选的蜀国已经有人坐了，你改执魏国」的提示，座位表上直接是你现在的国",
+    "房主建好房间后阵营选择自动收起，免得以为还能改",
+    "进了房间也能改：座位表里「电脑接管」那一行直接点，就把自己的座换过去；也可以用下面「选阵营」那排按钮，被占的那国是灰的",
+    "开局之后座位锁定，不能再换",
+    "卡片上直接标出当前配置，比如「你执蜀 · 魏吴两路电脑 · 难度普通」",
+    "联机房去掉重复的阵营选择，只留一行「你执某国」"
+  ]},
+  {v:"v6.8",date:"12-14",items:[
+    "菜单新增入口「千鹤的奇思妙想」：点子、半成品、没成形的玩法都收在里面",
+    "首页左下角署名：作者 zhy 与联系邮箱",
+    "军情栏实测确认：联机对局里显示对手名号（房主、客机都验证过）"
+  ]},
+  {v:"v6.7",date:"12-13",items:[
     "联机名号补强：房主进人会主动「点名」再要一次名号，防止首次报到丢包",
     "对方名号没传上来时，座位显示「对面·未报名号」，并在座位表下提示让对方刷新页面",
     "说明：旧版页面（v6.5 及以前）不会发送名号，两边都得是新版才能显示"
@@ -2135,6 +2485,26 @@ function openLog(){
   renderLog();
   document.getElementById("logMask").classList.add("show");
 }
+/* SECTION: 千鹤的奇思妙想 */
+const IDEAS=[];
+function renderIdeas(){
+  const box=document.getElementById("ideaList");
+  const emp=document.getElementById("ideaEmpty");
+  if(!box||!emp)return;
+  box.textContent="";
+  for(const it of IDEAS){
+    const li=document.createElement("li");
+    const b=document.createElement("b");b.textContent=it.t;
+    const s=document.createElement("span");s.textContent=it.d;
+    li.appendChild(b);li.appendChild(s);box.appendChild(li);
+  }
+  emp.hidden=IDEAS.length>0;
+}
+function openIdeas(){
+  renderIdeas();
+  document.getElementById("ideaMask").classList.add("show");
+}
+function closeIdeas(){document.getElementById("ideaMask").classList.remove("show");}
 function playOld(i){
   const o=(window.QH_OLD||[])[i];
   const fr=document.getElementById("verFrame");
@@ -2160,7 +2530,6 @@ fitCanvas();updateHUD();
 paintMe();
 /* 调试口子：控制台里能看当前模式与联机座位，不影响玩法 */
 try{window.__qh={get mode(){return mode;},get net(){return net;},get turn(){return turn;}};}catch(e){}
-if(!myName)askName();
 if(window.matchMedia("(hover:none)").matches){
   const f=document.getElementById("hintFoot");
   if(f)f.textContent="点自己的棋子 → 再点亮起的落点落子 · 观战只读";
@@ -2169,9 +2538,11 @@ try{
   const rl=(new URLSearchParams(location.search).get("room")||"").trim().toUpperCase().slice(0,6);
   if(rl){
     document.getElementById("roomInput").value=rl;
+    document.getElementById("hubMask").classList.remove("show");
     document.getElementById("menuMask").classList.remove("show");
     document.getElementById("lobbyMask").classList.add("show");
     showLobbyHome();
+    if(!myName)askName();
   }
 }catch(e){}
 if(window.visualViewport&&window.visualViewport.addEventListener){
