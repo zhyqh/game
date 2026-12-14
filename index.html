@@ -219,6 +219,120 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
 .idea-empty{text-align:center;font-size:12.5px;color:#9b8563;letter-spacing:1px;padding:14px 0 6px}
 .idea-sign{margin-top:12px;padding-top:10px;border-top:1px dashed #ddc9a0;font-size:11.5px;color:#9b8563;
   line-height:1.7;letter-spacing:.5px;text-align:right}
+/* SECTION: 昭昭天明 · 设定集 */
+.zz-mask{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(40,28,10,.62)}
+.zz-mask.show{display:flex}
+.zz-card{width:100%;max-width:660px;max-height:88vh;display:flex;flex-direction:column;
+  background:linear-gradient(#fff8e8,#f5e6c4);border:2px solid #c9a25a;border-radius:16px;
+  overflow:hidden;box-shadow:0 12px 34px rgba(60,40,10,.3)}
+.zz-head{padding:14px 18px 0;text-align:center;flex:0 0 auto}
+.zz-head h3{font-size:18px;letter-spacing:5px;color:#5a3d1e}
+.zz-head p{margin-top:4px;font-size:11.5px;color:#8a7354;letter-spacing:1.5px}
+.zz-tabs{display:flex;gap:6px;overflow-x:auto;padding:11px 14px 9px;border-bottom:1px dashed #ddc9a0;scrollbar-width:none;flex:0 0 auto}
+.zz-tabs::-webkit-scrollbar{display:none}
+.zz-tab{flex:0 0 auto;min-height:0;padding:5px 12px;border-radius:999px;border:1px solid #d9c49a;
+  background:#fffdf6;color:#7a6244;font-size:12.5px;letter-spacing:1px;cursor:pointer}
+.zz-tab.on{border-color:#b8862f;background:linear-gradient(180deg,#f6e2b4,#e9c887);color:#4a3315;font-weight:700}
+.zz-body{overflow-y:auto;padding:13px 18px 8px;font-size:13px;line-height:1.8;color:#4a3b28;text-align:left;
+  flex:1 1 auto;min-height:0}
+.zz-body section{display:none}
+.zz-body section.on{display:block}
+.zz-body h4{font-size:13.5px;letter-spacing:2px;color:#8a5a1e;margin:14px 0 6px}
+.zz-body section > h4:first-child{margin-top:0}
+.zz-body p{margin:0 0 8px}
+.zz-body ul,.zz-body ol{margin:0 0 8px;padding-left:19px}
+.zz-body li{margin:3px 0}
+.zz-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;margin:0 0 10px}
+.zz-kv b{color:#8a7354;font-weight:400;letter-spacing:1px;white-space:nowrap}
+.zz-fact{padding:9px 11px;border:1px dashed #d9c49a;border-radius:10px;background:rgba(255,253,246,.72);margin:0 0 9px}
+.zz-fact b{display:block;font-size:13px;letter-spacing:2px;margin-bottom:3px;color:#5a3d1e}
+.zz-fact.ming b{color:#b3372f}
+.zz-fact.qing b{color:#3b5f9e}
+.zz-fact.yi b{color:#4d7a3a}
+.zz-fact span{font-size:12.5px;color:#6b5334;line-height:1.75}
+.zz-body table{width:100%;border-collapse:collapse;font-size:12px;margin:0 0 10px}
+.zz-body th,.zz-body td{border-bottom:1px dashed #ddc9a0;padding:5px 6px;text-align:left;vertical-align:top}
+.zz-body th{color:#8a7354;font-weight:400;letter-spacing:1px;white-space:nowrap}
+.zz-code{background:#fffdf6;border:1px solid #e6d7b6;border-radius:8px;padding:10px 11px;margin:0 0 10px;
+  font-size:11.5px;line-height:1.7;overflow-x:auto;white-space:pre;color:#5a4632;
+  font-family:ui-monospace,Consolas,Menlo,monospace}
+.zz-foot{display:flex;gap:8px;padding:10px 18px 14px;border-top:1px dashed #ddc9a0;flex:0 0 auto}
+.zz-foot button{flex:1;min-height:42px;letter-spacing:2px}
+@media (max-width:520px){
+  .zz-card{max-height:90vh}
+  .zz-body{padding:12px 13px 4px;font-size:12.5px}
+  .zz-head h3{font-size:16px;letter-spacing:3px}
+  .zz-tabs{flex-wrap:wrap;overflow:visible;gap:5px;padding:10px 12px 8px}
+  .zz-tab{padding:4px 10px;font-size:12px}
+}
+/* SECTION: 昭昭天明 · 可玩版 */
+.zz-game{position:fixed;inset:0;z-index:84;display:none;flex-direction:column;background:#eee3ca;color:#43331f}
+.zz-game.show{display:flex}
+.zzg-top{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #c9b488;
+  background:rgba(255,250,238,.96);box-shadow:0 2px 10px rgba(70,48,20,.08)}
+.zzg-top h2{font-size:20px;letter-spacing:5px;color:#5a3d1e;white-space:nowrap}
+.zzg-round{margin-left:auto;font-size:12px;color:#7a6244;letter-spacing:1px;white-space:nowrap}
+.zzg-top button{min-height:36px;padding:5px 11px;font-size:12px;letter-spacing:1px}
+.zzg-main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:10px;padding:10px}
+.zzg-boardbox{position:relative;min-width:0;min-height:0;border:1px solid #bca578;border-radius:12px;overflow:hidden;
+  background:#d9cfb6;box-shadow:inset 0 0 30px rgba(72,52,25,.12)}
+.zzg-boardbox.zoomed{overflow-x:auto;overflow-y:hidden}
+#zzgBoard{display:block;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
+.zzg-boardtip{position:absolute;left:10px;top:9px;pointer-events:none;padding:5px 9px;border-radius:8px;
+  background:rgba(255,250,238,.88);border:1px solid rgba(201,162,90,.7);font-size:12px;color:#6b5334;letter-spacing:.5px}
+.zzg-side{min-height:0;display:flex;flex-direction:column;gap:9px;overflow-y:auto;padding-right:2px}
+.zzg-panel{background:rgba(255,250,238,.9);border:1px solid #cdb489;border-radius:11px;padding:10px 11px}
+.zzg-panel h3{font-size:13px;letter-spacing:3px;color:#6b4a1c;margin-bottom:7px}
+.zzg-factions{display:grid;gap:5px}
+.zzg-frow{display:grid;grid-template-columns:44px 1fr auto;gap:6px;align-items:center;font-size:11.5px;line-height:1.55;
+  padding:5px 6px;border-radius:7px;border:1px solid transparent}
+.zzg-frow.on{background:#fff2d3;border-color:#c9a25a}
+.zzg-frow b{font-size:13px;letter-spacing:2px}
+.zzg-frow .res{color:#6b5334}
+.zzg-frow .pts{font-weight:700;color:#8a5a1e}
+.zzg-sel{font-size:12px;line-height:1.7;min-height:42px;color:#5a4632}
+.zzg-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.zzg-actions button{min-height:38px;padding:6px 5px;font-size:12px;letter-spacing:0;border-radius:8px}
+.zzg-actions button.wide{grid-column:1/-1}
+.zzg-actions button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.zzg-log{list-style:none;margin:0;font-size:11.5px;line-height:1.65;color:#6b5334;max-height:180px;overflow-y:auto}
+.zzg-log li{padding:5px 0;border-bottom:1px dashed #dfcfaa}
+.zzg-log li:first-child{color:#4a3315}
+.zzg-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(40,28,10,.66)}
+.zzg-modal.show{display:flex}
+.zzg-dialog{width:100%;max-width:510px;max-height:90vh;overflow-y:auto;background:linear-gradient(#fff8e8,#f5e6c4);
+  border:2px solid #c9a25a;border-radius:16px;padding:20px;text-align:center;box-shadow:0 14px 38px rgba(50,32,8,.35)}
+.zzg-dialog h3{font-size:23px;letter-spacing:6px;color:#5a3d1e}
+.zzg-dialog .sub{font-size:12px;color:#8a7354;line-height:1.7;margin:5px 0 14px}
+.zzg-label{text-align:left;font-size:12px;color:#8a7354;letter-spacing:2px;margin:12px 0 6px}
+.zzg-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.zzg-choice{min-height:62px;padding:8px 5px;border-radius:10px;border:1px solid #d9c49a;background:#fffaf0;color:#5a4632;font-size:14px;letter-spacing:2px}
+.zzg-choice small{display:block;font-size:10.5px;color:#8a7354;letter-spacing:0;margin-top:4px;line-height:1.45}
+.zzg-choice.on{border-color:#b8862f;background:linear-gradient(#f6e2b4,#e9c887);font-weight:700}
+.zzg-setup-foot{display:flex;gap:9px;margin-top:16px}
+.zzg-setup-foot button{flex:1;min-height:44px}
+.zzg-result-score{margin:14px 0;text-align:left;display:grid;gap:7px}
+.zzg-result-score div{display:flex;justify-content:space-between;padding:8px 10px;background:rgba(255,253,246,.7);border-radius:8px;font-size:14px}
+@media (max-width:900px){
+  .zzg-main{grid-template-columns:minmax(0,1fr) 250px;gap:7px;padding:7px}
+  .zzg-top h2{font-size:17px;letter-spacing:3px}
+}
+@media (max-width:680px){
+  .zzg-top{padding:6px 7px;gap:5px;flex-wrap:wrap}
+  .zzg-top h2{font-size:16px;letter-spacing:2px}
+  .zzg-round{order:5;width:100%;text-align:center;margin:0;font-size:11px}
+  .zzg-top button{min-height:34px;padding:4px 8px;font-size:11px}
+  .zzg-main{display:flex;flex-direction:column;overflow-y:auto;padding:6px}
+  .zzg-boardbox{flex:0 0 auto;width:100%;height:min(64vh,520px);min-height:360px}
+  .zzg-side{overflow:visible;flex:0 0 auto;display:grid;grid-template-columns:1fr;gap:7px}
+  .zzg-panel{padding:8px 9px}
+  .zzg-log{max-height:130px}
+  .zzg-actions{grid-template-columns:repeat(3,1fr)}
+  .zzg-actions button.wide{grid-column:auto}
+  .zzg-actions button:last-child{grid-column:1/-1}
+  .zzg-dialog{padding:16px 13px}
+  .zzg-choice{font-size:12px;letter-spacing:1px}
+}
 /* SECTION: 二级菜单 · 对局设置 */
 .setup-mask{position:fixed;inset:0;z-index:88;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(40,28,10,.62)}
 .setup-mask.show{display:flex}
@@ -371,6 +485,11 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <span class="hub-info"><b>三国象棋</b><span>魏 · 蜀 · 吴 三分天下，三盘半棋拼成一个环</span></span>
         <span class="hub-go">进去下棋 →</span>
       </button>
+      <button class="hub-game" id="zzBtn">
+        <span class="hub-cover">昭昭</span>
+        <span class="hub-info"><b>昭昭天明</b><span>可玩 · 明末三方六角兵棋，破关、流民、大捷与定都</span></span>
+        <span class="hub-go">进去推演 →</span>
+      </button>
     </div>
     <div class="idea-entry hub-idea"><button id="ideasBtn"><b>千鹤的奇思妙想</b><span>点子、半成品、还没成形的玩法都收在这儿</span></button></div>
     <div class="log-entry hub-log"><button class="ghost" id="logBtn">更新日志</button></div>
@@ -399,7 +518,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v7.7 · 12-14</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.0 · 12-14</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -542,6 +661,286 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div class="idea-empty" id="ideaEmpty">还没挂出来 · 下一个点子正在路上</div>
     <div class="idea-sign">千鹤 · zhy<br>zhonghaoyang0000@163.com</div>
     <div class="close-row"><button id="ideaClose" class="ghost">关闭</button></div>
+  </div>
+</div>
+
+<!-- SECTION: 昭昭天明 · 设定集 -->
+<div class="zz-mask" id="zzMask">
+  <div class="zz-card" role="dialog" aria-modal="true" aria-label="昭昭天明 · 设定集">
+    <div class="zz-head">
+      <h3>昭昭天明</h3>
+      <p>明末三方兵棋 · 设定与规则</p>
+    </div>
+    <div class="zz-tabs" id="zzTabs">
+      <button class="zz-tab on" data-tab="over">概览</button>
+      <button class="zz-tab" data-tab="side">三方</button>
+      <button class="zz-tab" data-tab="turn">回合</button>
+      <button class="zz-tab" data-tab="data">兵种地形</button>
+      <button class="zz-tab" data-tab="lite">简化版</button>
+      <button class="zz-tab" data-tab="json">数据</button>
+    </div>
+    <div class="zz-body" id="zzBody">
+
+      <section class="on" data-panel="over">
+        <div class="zz-kv">
+          <b>类型</b><span>六角格兵棋推演 · 三方非对称对抗</span>
+          <b>人数</b><span>2–4 人（标准 3 人，明 / 清 / 义军）</span>
+          <b>时长</b><span>240–480 分钟，单局约 4–11 回合</span>
+          <b>地图</b><span>北起蒙古、南抵长江、东到朝鲜、西至甘肃（北中国 8 省）</span>
+          <b>基调</b><span>明末王朝崩溃史：资源管理 + 军事微操 + 政治博弈</span>
+        </div>
+        <h4>三方各一句话</h4>
+        <ul>
+          <li><b>大明</b>：地盘最大、税收最厚，但要在三个方向同时开战，天灾、流民和贪腐从内部啃它。</li>
+          <li><b>大清</b>：兵最少、野战最强，被山海关这类要塞锁在关外，破关之后一路劫掠。</li>
+          <li><b>义军</b>：跑得最快、打散了还能再起，前期没有根据地，靠流民与「均田免粮」滚起来。</li>
+        </ul>
+        <h4>胜负</h4>
+        <p>不靠吃光对方。明：顺天府、应天府各 1 分，五军每个尚存 1 分，大捷另记 1 分；清：宁远、山海关、顺天府各 2 分，每完成一次四城大掠再得 2 分；义军：每使一省崩溃得 2 分，顺天府 2 分、应天府 1 分，称帝 1 分。</p>
+        <h4>剧本</h4>
+        <table>
+          <tr><th>剧本</th><th>回合</th><th>侧重</th></tr>
+          <tr><td>全剧本</td><td>11</td><td>完整体验明末清初</td></tr>
+          <tr><td>励精图治</td><td>4</td><td>明军早期的内部改革与平叛</td></tr>
+          <tr><td>风雨飘摇</td><td>4</td><td>内忧外患的极限生存</td></tr>
+          <tr><td>日落西山</td><td>4</td><td>明亡前的最后挣扎</td></tr>
+          <tr><td>顺清战争</td><td>8</td><td>清军入关后与南明、义军对抗</td></tr>
+        </table>
+      </section>
+
+      <section data-panel="side">
+        <div class="zz-fact ming"><b>大明帝国 · 明军</b><span>综合最强：领土广、税收多、兵种齐全，能自主招兵。痛点是多线作战，内里还有天灾、流民、贪腐三把刀。</span></div>
+        <ul>
+          <li>五军都督府：军队分前、中、左、右、后五军，调兵要按军府归属算。</li>
+          <li>财政与漕运：靠南中国的漕运收入打仗，税收与赈灾只能二选一。</li>
+          <li>崇祯与诏狱：皇帝要求「大捷」，交不出战果，前线将领下诏狱；伪造战报会被判「杀良冒功」，该省直接叛乱。</li>
+          <li>贪腐标记：随回合累积，每点压低收入、拖慢征兵。</li>
+        </ul>
+        <div class="zz-fact qing"><b>大清帝国 · 清军</b><span>野战最强：兵少但都是精锐，机动性高。痛点是地盘小，初期被明军要塞堵在关外。</span></div>
+        <ul>
+          <li>八旗：满蒙八旗与汉军八旗，兵种精锐，战力与士气都高。</li>
+          <li>劫掠与牧场：打城取资源，牧场维持骑兵机动。</li>
+          <li>破关：集中兵力砸开明军要塞，一旦入关就能在中原大掠，顺带断明军补给。</li>
+        </ul>
+        <div class="zz-fact yi"><b>农民起义军 · 义军</b><span>机动最强「春风吹又生」，流动作战。痛点是前期没有固定根据地，一直被进剿。</span></div>
+        <ul>
+          <li>流民与老营：初期是流民武装，攻城取粮取兵，占下的营盘当临时基地。</li>
+          <li>均田免粮：政治口号，占住特定地区就能大批招流民，越打越大。</li>
+          <li>定都：势力到一定程度可攻占大城市定都，建稳固政权。</li>
+        </ul>
+      </section>
+
+      <section data-panel="turn">
+        <h4>一、事件阶段</h4>
+        <ul>
+          <li><b>天灾</b>：每回合掷 1d6 查表，该省民心 −1、流民 +1；民心见底就有起义。</li>
+          <li><b>随机事件</b>：义军一方掷 2d6 定编号，可能触发奢安之乱、土司叛乱、将领招募。</li>
+          <li><b>崇祯 / 天命</b>：皇帝震怒、藩王判定、天命转移这类政治事件。</li>
+        </ul>
+        <h4>二、移动与战斗阶段</h4>
+        <ul>
+          <li>兵种克制：步兵高防、骑兵高机动、炮兵远程火力与攻城加成。</li>
+          <li>将领：孙传庭、皇太极这类人给练兵、战斗、士气加成；士气越高越不容易溃。</li>
+          <li>地形：平原、山地、河流、棱堡对移动消耗与战斗结果都有修正。</li>
+        </ul>
+        <h4>三、特殊战术</h4>
+        <ul>
+          <li>海上运输：拿到制海权就能跨海投送兵力。</li>
+          <li>棱堡防御：明军修棱堡，防御大幅提升，专治骑兵冲锋。</li>
+          <li>劫掠城市：清军与义军抢钱抢粮，代价是该地区控制度下降。</li>
+        </ul>
+      </section>
+
+      <section data-panel="data">
+        <h4>兵种</h4>
+        <table>
+          <tr><th>兵种</th><th>移动</th><th>战力</th><th>造价</th><th>特点</th></tr>
+          <tr><td>步兵</td><td>1</td><td>1</td><td>2</td><td>守城、结阵，守住地形加成</td></tr>
+          <tr><td>骑兵</td><td>2</td><td>2</td><td>3</td><td>追击迂回，撞棱堡吃亏</td></tr>
+          <tr><td>炮兵</td><td>1</td><td>2</td><td>4</td><td>攻城 +2，野战要步兵掩护</td></tr>
+        </table>
+        <h4>地形</h4>
+        <table>
+          <tr><th>地形</th><th>移动消耗</th><th>防御修正</th></tr>
+          <tr><td>平原</td><td>1</td><td>0</td></tr>
+          <tr><td>丘陵</td><td>2</td><td>+1</td></tr>
+          <tr><td>山地</td><td>3</td><td>+2</td></tr>
+          <tr><td>河流</td><td>2</td><td>+1</td></tr>
+          <tr><td>关隘 / 棱堡</td><td>2</td><td>+3</td></tr>
+          <tr><td>城池</td><td>1</td><td>+2</td></tr>
+          <tr><td>海岸</td><td>1</td><td>0</td></tr>
+          <tr><td>草原</td><td>1</td><td>0</td></tr>
+        </table>
+        <h4>将领</h4>
+        <table>
+          <tr><th>将领</th><th>势力</th><th>加成</th></tr>
+          <tr><td>孙传庭</td><td>明</td><td>练兵 +1，秦军战力 +1</td></tr>
+          <tr><td>卢象升</td><td>明</td><td>守土：本省战斗士气 +1</td></tr>
+          <tr><td>洪承畴</td><td>明</td><td>剿抚并用：可招降义军残部</td></tr>
+          <tr><td>吴三桂</td><td>明</td><td>关宁铁骑：骑兵机动 +1</td></tr>
+          <tr><td>皇太极</td><td>清</td><td>八旗战力 +1</td></tr>
+          <tr><td>多尔衮</td><td>清</td><td>入塞劫掠收益 +1</td></tr>
+          <tr><td>阿济格</td><td>清</td><td>追击：败敌额外损兵</td></tr>
+          <tr><td>李自成</td><td>义</td><td>老营：招流民 +2</td></tr>
+          <tr><td>张献忠</td><td>义</td><td>流窜：被围可突围</td></tr>
+          <tr><td>高迎祥</td><td>义</td><td>闯王：起事省份民心 −1</td></tr>
+          <tr><td>罗汝才</td><td>义</td><td>合营：多股义军可合兵</td></tr>
+        </table>
+        <h4>天灾表（1d6）</h4>
+        <table>
+          <tr><th>点数</th><th>省份</th><th>灾种</th></tr>
+          <tr><td>1</td><td>京畿</td><td>旱</td></tr>
+          <tr><td>2</td><td>山东</td><td>蝗</td></tr>
+          <tr><td>3</td><td>山西</td><td>旱</td></tr>
+          <tr><td>4</td><td>陕西</td><td>大旱</td></tr>
+          <tr><td>5</td><td>河南</td><td>河决</td></tr>
+          <tr><td>6</td><td>辽东</td><td>疫</td></tr>
+        </table>
+      </section>
+
+      <section data-panel="lite">
+        <p>把上面这套 4–8 小时的桌面规则压成网页 / 手机能玩的一局 8–12 分钟：</p>
+        <h4>一、盘面</h4>
+        <ul>
+          <li>42 格六角盘：覆盖北中国主要城池、关隘、山地与海岸，三方各有起始核心。</li>
+          <li>每格最多放 3 个兵种标记 + 1 名将领，超了就得分格。</li>
+        </ul>
+        <h4>二、三种资源</h4>
+        <ul>
+          <li>钱：招兵、修城；粮：养兵；民心：0–10，见底就能被人煽起事。</li>
+          <li>明：每回合按仍控制的省份 +3 金，再减贪腐；另有 3 粮。贪腐每点压低收入。</li>
+          <li>清：没有固定税收，劫掠一城 +3 钱 +3 粮，但该省民心 −2。</li>
+          <li>义：占城 +2 粮；民心 ≥ 7 的省可免费召 1 队流民。</li>
+        </ul>
+        <h4>三、一回合（三方依次，各 3 行动点）</h4>
+        <ol>
+          <li>天灾：掷 1d6 查表，该省民心 −1、流民 +1。</li>
+          <li>行动：移动 1 点 / 招兵 1 点 / 战斗 1 点 / 休整 1 点（明赈灾回 2 民心，其余回 1）。</li>
+          <li>结算：粮不够就每缺 1 粮解散 1 队。</li>
+        </ol>
+        <h4>四、战斗一次掷骰定胜负</h4>
+        <p>双方各掷 1d6：攻方 = 兵种战力 + 将领（1–3）+ 骰；守方 = 兵种战力 + 地形防御 + 骰。高出 4 点守方损 2 队；只高不溃则守方损 1 队；反过来同理；差 ≤ 1 双方各损 1 队。歼灭守军即占领该格。</p>
+        <h4>五、三条招牌机制（保留原味）</h4>
+        <ul>
+          <li><b>诏狱</b>：每 3 回合查一次，期内没打下任何叛军城池，随机一名前线将领下狱（移除）并 +1 贪腐。</li>
+          <li><b>破关</b>：清军攻下任一关隘即入塞，之后每回合都能劫掠相邻明城。</li>
+          <li><b>定都</b>：义军控制 ≥ 3 省且占一座大城市可定都，招兵成本减半，但从此被围就是决战。</li>
+        </ul>
+        <h4>六、机制伪代码</h4>
+        <pre class="zz-code">天灾阶段：
+  d = 1d6; 省 = 天灾表[d]
+  省.民心 -= 1; 省.流民 += 1
+  if 省.民心 <= 0:
+      省.叛军 += 1
+      if 省.归义军: 义军.免费招兵(1)
+
+诏狱检查（每 3 回合，明方）：
+  if 期内未攻取任一叛军城池:
+      将 = 随机(明.前线将领)
+      明.移除(将); 明.贪腐 += 1; 京畿.民心 -= 1
+  else:
+      明.士气 += 1
+
+贪腐结算（每回合，明方）：
+  明.收入 = max(0, 控制省数*2 + 漕运3 - 明.贪腐)
+
+破关（清方）：
+  if 清.攻下任一关隘: 清.入塞 = true
+  入塞后每回合可对相邻明城「劫掠」: +3钱 +3粮, 该省.民心 -= 2
+
+定都（义军）：
+  if 义.控制省数 >= 3 and 义.占大城市:
+      义.定都(); 招兵成本 *= 0.5; 义.可突围 = false
+
+一次掷骰战斗：
+  A = 兵种战力 + 将领 + 士气 + 1d6
+  D = 兵种战力 + 地形防御 + 士气 + 1d6
+  if A - D >= 4: 守方溃退1格, 损1队
+  elif A > D:   守方损1队
+  elif D - A >= 4: 攻方溃退1格, 损1队
+  else:         双方各损1队</pre>
+        <p>照这套数值，单局 3 人 8–12 分钟，能一屏放下盘面；人机可以先做「明」这一方，其余两国交给简单启发式。</p>
+      </section>
+
+      <section data-panel="json">
+        <p>结构化的阵营 / 兵种 / 地形 / 将领 / 剧本 / 天灾表，直接复制走就能喂给引擎或表格：</p>
+        <pre class="zz-code" id="zzJson"></pre>
+      </section>
+
+    </div>
+    <div class="zz-foot">
+      <button id="zzCopy" class="ghost">复制 JSON</button>
+      <button id="zzClose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: 昭昭天明 · 可玩版 -->
+<div class="zz-game" id="zzGame">
+  <div class="zzg-top">
+    <button class="ghost" id="zzgBack">← 游戏合集</button>
+    <h2>昭昭天明</h2>
+    <span class="zzg-round" id="zzgRound">尚未开局</span>
+    <button class="ghost" id="zzgRules">规则设定</button>
+    <button class="ghost" id="zzgZoom">放大</button>
+    <button class="ghost" id="zzgRestart">重开</button>
+  </div>
+  <div class="zzg-main">
+    <div class="zzg-boardbox">
+      <canvas id="zzgBoard" aria-label="昭昭天明六角格地图"></canvas>
+      <div class="zzg-boardtip" id="zzgBoardTip">点自己的部队，再点相邻格移动或进攻</div>
+    </div>
+    <aside class="zzg-side">
+      <div class="zzg-panel"><h3>三方态势</h3><div class="zzg-factions" id="zzgStats"></div></div>
+      <div class="zzg-panel">
+        <h3>本格与行动</h3>
+        <div class="zzg-sel" id="zzgSel">尚未选择格子</div>
+        <div class="zzg-actions">
+          <button id="zzgRecruitInf">招步兵</button>
+          <button id="zzgRecruitCav">招骑兵</button>
+          <button id="zzgFort">修棱堡</button>
+          <button id="zzgRelief">赈灾休整</button>
+          <button id="zzgRaid">劫掠</button>
+          <button id="zzgCapital">定都称帝</button>
+          <button id="zzgBribe">反贪 / 捞人</button>
+          <button id="zzgEnd" class="wide">结束本方行动</button>
+        </div>
+      </div>
+      <div class="zzg-panel"><h3>战报</h3><ul class="zzg-log" id="zzgLog"></ul></div>
+    </aside>
+  </div>
+</div>
+<div class="zzg-modal" id="zzgSetup">
+  <div class="zzg-dialog">
+    <h3>昭昭天明</h3>
+    <p class="sub">明 · 清 · 义军三方非对称兵棋<br>这是一版按原作机制简化的网页推演，保留六角地图与阵营差异</p>
+    <div class="zzg-label">玩法</div>
+    <div class="zzg-choices" id="zzgModes">
+      <button class="zzg-choice on" data-mode="ai">人机推演<small>你选一方，其余电脑</small></button>
+      <button class="zzg-choice" data-mode="local">同屏三人<small>轮流操作同一设备</small></button>
+      <button class="zzg-choice" data-mode="watch">观战<small>三方都由电脑推演</small></button>
+    </div>
+    <div class="zzg-label" id="zzgSideLabel">你扮演</div>
+    <div class="zzg-choices" id="zzgSides">
+      <button class="zzg-choice on" data-side="0">大明<small>税收招兵 · 大捷压力</small></button>
+      <button class="zzg-choice" data-side="1">大清<small>八旗破关 · 入关劫掠</small></button>
+      <button class="zzg-choice" data-side="2">义军<small>流动作战 · 定都称帝</small></button>
+    </div>
+    <div class="zzg-label">剧本</div>
+    <div class="zzg-choices" id="zzgScenes">
+      <button class="zzg-choice on" data-scene="reform">励精图治<small>4 回合 · 标准开局</small></button>
+      <button class="zzg-choice" data-scene="sunset">日落西山<small>4 回合 · 清军更强</small></button>
+      <button class="zzg-choice" data-scene="full">全剧本<small>8 回合 · 完整推演</small></button>
+    </div>
+    <div class="zzg-setup-foot"><button class="ghost" id="zzgSetupBack">返回合集</button><button id="zzgStart">开始推演</button></div>
+  </div>
+</div>
+<div class="zzg-modal" id="zzgResult">
+  <div class="zzg-dialog">
+    <h3 id="zzgWin">推演结束</h3>
+    <p class="sub" id="zzgWinSub"></p>
+    <div class="zzg-result-score" id="zzgScores"></div>
+    <div class="zzg-setup-foot"><button class="ghost" id="zzgResultHub">返回合集</button><button id="zzgAgain">再来一局</button></div>
   </div>
 </div>
 
@@ -2372,7 +2771,9 @@ function saveName(){
 }
 /* SECTION: 更新日志 */
 const CHANGELOG=[
-  {v:"v7.7",date:"12-14 · 当前版本",cur:true,items:["「更新日志」搬到首页最下面，象棋菜单不再放它","去掉往期版本试玩：不再内嵌老版本，文件因此从 800KB 缩到 115KB"]},
+  {v:"v8.0",date:"12-14 · 当前版本",cur:true,items:["「昭昭天明」变成真正可玩的游戏：42 格六角地图、明 / 清 / 义军三方、人机 / 同屏 / 观战","实现移动、骰点战斗、招兵、棱堡、天灾、民心、贪腐、诏狱捞人、破关劫掠、定都与三方独立计分","原作设定与简化规则收进对局右上角的「规则设定」"]},
+  {v:"v7.8",date:"12-14",items:["首页加了「昭昭天明」设定集：明末三方兵棋的阵营、回合、兵种地形、简化网页规则都收在里面","设定集带数据页，一键复制阵营 / 兵种 / 地形 / 将领 / 剧本 / 天灾表的 JSON"]},
+  {v:"v7.7",date:"12-14",items:["「更新日志」搬到首页最下面，象棋菜单不再放它","去掉往期版本试玩：不再内嵌老版本，文件因此从 800KB 缩到 115KB"]},
   {v:"v7.6",date:"12-14",items:["去掉首页「下一款 · 还在琢磨」占位条，列表只留真游戏"]},
   {v:"v7.5",date:"12-14",items:["「千鹤的奇思妙想」入口从象棋菜单搬到合集首页，挂在游戏列表下面"]},
   {v:"v7.4",date:"12-14",items:["首页用户名去掉「ID」字样，放大居中显示","象棋菜单里的用户名同样只留名字"]},
@@ -2492,6 +2893,105 @@ function openIdeas(){
 }
 function closeIdeas(){document.getElementById("ideaMask").classList.remove("show");}
 
+/* SECTION: 昭昭天明 · 设定集 */
+const ZZ_DATA={
+  game:"昭昭天明", type:"六角格兵棋推演", players:"2-4（标准3）", minutes:"240-480", roundsMax:11,
+  map:{scope:"北起蒙古、南抵长江、东到朝鲜、西至甘肃", provinces:["京畿","山东","山西","陕西","河南","辽东","宣大","甘肃"]},
+  factions:[
+    {id:"ming",name:"大明",color:"#b3372f",strength:"综合最强",weak:"多线作战、内忧",
+     mechanics:["五军都督府","财政与漕运","崇祯与诏狱","贪腐标记"],
+     win:"坚持到末回合且核心省份未失，或压制所有反明势力"},
+    {id:"qing",name:"大清",color:"#3b5f9e",strength:"野战最强",weak:"被关隘锁在关外",
+     mechanics:["八旗","劫掠与牧场","破关"],
+     win:"破关入塞并攻占北京，或核心省份数达标"},
+    {id:"yi",name:"义军",color:"#4d7a3a",strength:"机动最强",weak:"无固定根据地",
+     mechanics:["流民与老营","均田免粮","定都"],
+     win:"定都大城市并稳住 2 回合，或歼灭明军主力"}
+  ],
+  units:[
+    {id:"inf",name:"步兵",move:1,power:1,cost:2,note:"守城、结阵"},
+    {id:"cav",name:"骑兵",move:2,power:2,cost:3,note:"追击迂回，怕棱堡"},
+    {id:"art",name:"炮兵",move:1,power:2,cost:4,note:"攻城+2，野战需步兵掩护"}
+  ],
+  terrain:[
+    {id:"plain",name:"平原",move:1,def:0},
+    {id:"hill",name:"丘陵",move:2,def:1},
+    {id:"mount",name:"山地",move:3,def:2},
+    {id:"river",name:"河流",move:2,def:1},
+    {id:"pass",name:"关隘/棱堡",move:2,def:3},
+    {id:"city",name:"城池",move:1,def:2},
+    {id:"coast",name:"海岸",move:1,def:0},
+    {id:"steppe",name:"草原",move:1,def:0}
+  ],
+  leaders:[
+    {name:"孙传庭",side:"明",buff:"练兵+1，秦军战力+1"},
+    {name:"卢象升",side:"明",buff:"守土：本省战斗士气+1"},
+    {name:"洪承畴",side:"明",buff:"剿抚并用：可招降义军残部"},
+    {name:"吴三桂",side:"明",buff:"关宁铁骑：骑兵机动+1"},
+    {name:"皇太极",side:"清",buff:"八旗战力+1"},
+    {name:"多尔衮",side:"清",buff:"入塞劫掠收益+1"},
+    {name:"阿济格",side:"清",buff:"追击：败敌额外损兵"},
+    {name:"李自成",side:"义",buff:"老营：招流民+2"},
+    {name:"张献忠",side:"义",buff:"流窜：被围可突围"},
+    {name:"高迎祥",side:"义",buff:"闯王：起事省份民心-1"},
+    {name:"罗汝才",side:"义",buff:"合营：多股义军可合兵"}
+  ],
+  scenarios:[
+    {name:"全剧本",rounds:11,note:"完整体验明末清初"},
+    {name:"励精图治",rounds:4,note:"明军早期改革与平叛"},
+    {name:"风雨飘摇",rounds:4,note:"内忧外患的极限生存"},
+    {name:"日落西山",rounds:4,note:"明亡前的最后挣扎"},
+    {name:"顺清战争",rounds:8,note:"清军与南明、义军对抗"}
+  ],
+  disaster:{die:"1d6",table:{"1":"京畿·旱","2":"山东·蝗","3":"山西·旱","4":"陕西·大旱","5":"河南·河决","6":"辽东·疫"}},
+  score:{ming:"顺天府/应天府各1，五军每个尚存1，大捷各1",qing:"宁远/山海关/顺天府各2，每次四城大掠2",yi:"每省崩溃2，顺天府2，应天府1，称帝1"}
+};
+function zzJsonText(){return JSON.stringify(ZZ_DATA,null,2);}
+function zzShowTab(k){
+  const body=document.getElementById("zzBody");
+  if(!body)return;
+  body.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.dataset.panel===k));
+  document.querySelectorAll("#zzTabs .zz-tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===k));
+  body.scrollTop=0;
+}
+function openZz(){
+  const pre=document.getElementById("zzJson");
+  if(pre&&!pre.textContent)pre.textContent=zzJsonText();
+  zzShowTab("over");
+  document.getElementById("zzMask").classList.add("show");
+}
+function closeZz(){document.getElementById("zzMask").classList.remove("show");}
+function zzCopy(){
+  const btn=document.getElementById("zzCopy");
+  const done=()=>{if(!btn)return;btn.textContent="已复制";setTimeout(()=>{btn.textContent="复制 JSON";},1600);};
+  const txt=zzJsonText();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>{zzCopyFallback(txt,done);});
+  }else{zzCopyFallback(txt,done);}
+}
+function zzCopyFallback(txt,done){
+  try{
+    const ta=document.createElement("textarea");
+    ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();document.execCommand("copy");
+    document.body.removeChild(ta);done();
+  }catch(_){}
+}
+const zzBtn=document.getElementById("zzBtn");
+if(zzBtn)bindTap(zzBtn,()=>window.QH_ZZ&&window.QH_ZZ.openMenu());
+const zzTabsEl=document.getElementById("zzTabs");
+if(zzTabsEl)zzTabsEl.addEventListener("click",e=>{
+  const b=e.target.closest?e.target.closest(".zz-tab"):null;
+  if(b)zzShowTab(b.dataset.tab);
+});
+const zzCloseBtn=document.getElementById("zzClose");
+if(zzCloseBtn)bindTap(zzCloseBtn,closeZz);
+const zzCopyBtn=document.getElementById("zzCopy");
+if(zzCopyBtn)bindTap(zzCopyBtn,zzCopy);
+const zzMaskEl=document.getElementById("zzMask");
+if(zzMaskEl)zzMaskEl.addEventListener("click",e=>{if(e.target===zzMaskEl)closeZz();});
+
+
 /* SECTION: boot */
 setupPieces();computeChecks();
 fitCanvas();updateHUD();
@@ -2516,6 +3016,455 @@ try{
 if(window.visualViewport&&window.visualViewport.addEventListener){
   window.visualViewport.addEventListener("resize",fitCanvas);
 }
+</script>
+<script>
+/* SECTION: 昭昭天明 · 可玩版引擎 */
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const SIDES=[{name:"大明",short:"明",color:"#a94435",light:"#ead0bd"},{name:"大清",short:"清",color:"#355f8d",light:"#c6d3df"},{name:"义军",short:"义",color:"#51733b",light:"#cad8b9"}];
+const UNITS={inf:{name:"步兵",icon:"步",power:1,move:1,cost:2},cav:{name:"骑兵",icon:"骑",power:2,move:2,cost:3},art:{name:"炮兵",icon:"砲",power:2,move:1,cost:4}};
+const TERRAIN={plain:{name:"平原",def:0},city:{name:"城池",def:2},pass:{name:"关隘",def:3},mountain:{name:"山地",def:2},river:{name:"河流",def:1},steppe:{name:"草原",def:0},coast:{name:"海岸",def:0},sea:{name:"海面",def:0}};
+const LEADERS={"皇太极":3,"多尔衮":2,"阿济格":2,"孙传庭":3,"卢象升":3,"洪承畴":2,"吴三桂":3,"孙承宗":3,"朱大典":2,"李自成":3,"张献忠":3,"李过":2,"袁时中":2,"高迎祥":2,"罗汝才":2};
+const RAW=[
+ [["蒙古草原","steppe",1,null],["辽阳","city",1,"辽东"],["沈阳","city",1,"辽东"],["锦州","plain",1,"辽东"],["朝鲜","plain",-1,null],["义州","coast",-1,null],["渤海","sea",-2,null]],
+ [["河套","steppe",1,null],["宣府","pass",0,"宣大"],["大同","city",0,"宣大"],["蓟州","plain",0,"京畿"],["宁远","pass",0,"辽东"],["山海关","pass",0,"京畿"],["旅顺","coast",0,"辽东"]],
+ [["榆林","city",0,"陕西"],["延安","plain",0,"陕西"],["太原","city",0,"山西"],["顺天府","city",0,"京畿"],["天津","coast",0,"京畿"],["登州","coast",0,"山东"],["黄海","sea",-2,null]],
+ [["甘肃","mountain",0,"甘肃"],["西安","city",0,"陕西"],["商洛","mountain",2,"陕西"],["洛阳","city",0,"河南"],["开封","city",0,"河南"],["济南","city",0,"山东"],["青州","coast",0,"山东"]],
+ [["汉中","mountain",0,"陕西"],["郧阳","mountain",2,"河南"],["南阳","plain",2,"河南"],["汝宁","plain",0,"河南"],["归德","plain",0,"河南"],["徐州","city",0,"南直隶"],["淮安","coast",0,"南直隶"]],
+ [["阶州","mountain",0,"甘肃"],["襄阳","city",0,"湖广"],["武昌","city",0,"湖广"],["九江","river",0,"湖广"],["扬州","city",0,"南直隶"],["应天府","city",0,"南直隶"],["长江","river",0,"南直隶"]]
+];
+const DISASTER=["京畿","山东","山西","陕西","河南","辽东"];
+const FIVE=["大同","太原","西安","开封","济南"];
+let S=null, runId=0, aiTimer=0, geom={size:30,ox:0,oy:0,w:0,h:0}, hover=-1, zoomed=false;
+let setup={mode:"ai",side:0,scene:"reform"};
+const canvas=$("zzgBoard"), ctx=canvas.getContext("2d");
+function rand(n){return Math.floor(Math.random()*n);}
+function d6(){return 1+rand(6);}
+function cellAt(name){return S.cells.find(c=>c.name===name);}
+function owned(side){return S.cells.filter(c=>c.owner===side);}
+function armies(side){return S.cells.filter(c=>c.army&&c.army.side===side);}
+function activeLeader(side,name){return armies(side).some(c=>c.army.leader===name);}
+function addLog(text){
+  if(!S)return;
+  S.logs.unshift({round:S.round,side:S.side,text});
+  if(S.logs.length>50)S.logs.length=50;
+  renderLog();
+}
+function makeCells(scene){
+  const out=[];
+  RAW.forEach((row,r)=>row.forEach((v,c)=>out.push({id:out.length,r,c,name:v[0],t:v[1],owner:v[2],home:v[2],province:v[3],morale:v[1]==="sea"?0:(v[1]==="city"?7:6),fort:v[1]==="pass",army:null,raided:false})));
+  function put(name,side,type,n,leader){const c=out.find(x=>x.name===name);if(c)c.army={side,type,n,leader};}
+  put("沈阳",1,"cav",4,"皇太极");put("辽阳",1,"inf",3,"阿济格");put("锦州",1,"cav",3,"多尔衮");put("蒙古草原",1,"cav",2,null);
+  put("宁远",0,"inf",3,"孙承宗");put("山海关",0,"cav",3,"吴三桂");put("顺天府",0,"inf",3,"卢象升");put("大同",0,"inf",2,null);put("太原",0,"inf",2,null);
+  put("西安",0,"inf",2,"孙传庭");put("开封",0,"inf",2,null);put("济南",0,"inf",2,null);put("应天府",0,"inf",2,"洪承畴");put("登州",0,"art",2,"朱大典");
+  put("商洛",2,"inf",2,"李自成");put("郧阳",2,"inf",2,"张献忠");put("南阳",2,"inf",1,"袁时中");
+  if(scene==="sunset"){
+    put("朝鲜",1,"inf",2,null);put("义州",1,"cav",2,null);
+    const a=cellFrom(out,"西安");if(a&&a.army)a.army.leader=null;
+    const b=cellFrom(out,"商洛");if(b&&b.army)b.army.n=1;
+    const c=cellFrom(out,"宁远");if(c&&c.army)c.army.n=2;
+  }
+  return out;
+}
+function cellFrom(arr,name){return arr.find(c=>c.name===name);}
+function newGame(){
+  clearTimeout(aiTimer);
+  const scene=setup.scene;
+  S={round:1,side:0,ap:3,mode:setup.mode,human:setup.mode==="ai"?setup.side:-1,scene,maxRounds:scene==="full"?8:4,
+    cells:makeCells(scene),res:[
+      {gold:scene==="sunset"?6:8,food:10,corruption:scene==="sunset"?2:1,victories:0,lastWin:0,jail:[]},
+      {gold:5,food:8,raids:0,entered:false},
+      {gold:3,food:6,emperor:false,capital:-1,collapsed:0}
+    ],selected:-1,logs:[],over:false,winner:-1};
+  runId++; S.run=runId;
+  $("zzgResult").classList.remove("show");$("zzgSetup").classList.remove("show");$("zzGame").classList.add("show");
+  addLog("剧本开始："+(scene==="reform"?"励精图治":scene==="sunset"?"日落西山":"全剧本")+"，明军先行动。");
+  roundEvents(); renderAll(); resize();
+  scheduleAI();
+}
+function openMenu(){
+  $("zzGame").classList.add("show");$("zzgSetup").classList.add("show");$("zzgResult").classList.remove("show");
+  $("hubMask").classList.remove("show");$("menuMask").classList.remove("show");
+  syncSetup();
+}
+function closeGame(){
+  clearTimeout(aiTimer);runId++;if(S)S.over=true;
+  $("zzGame").classList.remove("show");$("zzgSetup").classList.remove("show");$("zzgResult").classList.remove("show");
+  $("zzMask").classList.remove("show");$("hubMask").classList.add("show");
+}
+function syncSetup(){
+  document.querySelectorAll("#zzgModes .zzg-choice").forEach(b=>b.classList.toggle("on",b.dataset.mode===setup.mode));
+  document.querySelectorAll("#zzgSides .zzg-choice").forEach(b=>b.classList.toggle("on",+b.dataset.side===setup.side));
+  document.querySelectorAll("#zzgScenes .zzg-choice").forEach(b=>b.classList.toggle("on",b.dataset.scene===setup.scene));
+  $("zzgSideLabel").style.visibility=setup.mode==="ai"?"visible":"hidden";
+  $("zzgSides").style.display=setup.mode==="ai"?"grid":"none";
+}
+function neighbors(idx){
+  const c=S.cells[idx], even=c.r%2===0;
+  const ds=even?[[1,0],[-1,0],[0,-1],[-1,-1],[0,1],[-1,1]]:[[1,0],[-1,0],[1,-1],[0,-1],[1,1],[0,1]];
+  return ds.map(d=>S.cells.find(x=>x.r===c.r+d[0]&&x.c===c.c+d[1])).filter(x=>x&&x.t!=="sea").map(x=>x.id);
+}
+function unitRange(c){return c.army?UNITS[c.army.type].move:1;}
+function reachable(idx){
+  const c=S.cells[idx];if(!c||!c.army)return[];
+  const range=unitRange(c), seen=new Map([[idx,0]]), q=[idx], out=[];
+  while(q.length){
+    const cur=q.shift(), dep=seen.get(cur);if(dep>=range)continue;
+    for(const n of neighbors(cur)){
+      if(seen.has(n))continue;
+      const t=S.cells[n];
+      if(t.army&&t.army.side!==c.army.side){out.push(n);seen.set(n,dep+1);continue;}
+      if(t.army&&t.army.side===c.army.side&&dep+1>=range){seen.set(n,dep+1);continue;}
+      seen.set(n,dep+1);q.push(n);out.push(n);
+    }
+  }
+  return [...new Set(out)];
+}
+function leaderBonus(a){return a&&a.leader?(LEADERS[a.leader]||1):0;}
+function costFor(type){const base=UNITS[type].cost;return S.side===2&&S.res[2].emperor?Math.max(1,Math.floor(base/2)):base;}
+function power(c){
+  if(!c.army)return 0;
+  return c.army.n*UNITS[c.army.type].power+leaderBonus(c.army);
+}
+function capture(att,def){
+  const old=def.owner, side=att.army.side;
+  def.army=att.army;att.army=null;def.owner=side;
+  if(side===0&&old!==0&&(def.t==="city"||def.t==="pass")){
+    S.res[0].victories++;S.res[0].lastWin=S.round;
+    addLog("明军取得大捷：收复"+def.name+"！");
+  }
+  if(side===1&&def.name==="山海关")S.res[1].entered=true;
+}
+function battle(att,def){
+  const side=att.army.side, an=att.army.n, dn=def.army.n;
+  const ad=d6(), dd=d6(), a=power(att)+ad, d=power(def)+TERRAIN[def.t].def+(def.fort&&def.t!=="pass"?2:0)+dd;
+  let text="";
+  if(a-d>=4){
+    def.army.n-=2;def.army.n=Math.max(0,def.army.n);
+    text="击溃守军";
+    if(def.army.n<=0){capture(att,def);text+="，占领"+def.name;}
+    else{att.army.n=Math.max(1,att.army.n-1);text+="，守军损 2，仍守本格";}
+  }else if(a>d){
+    def.army.n--;text="攻方小胜，守军损 1";
+    if(def.army.n<=0){capture(att,def);text+="，占领"+def.name;}
+  }else if(d-a>=4){
+    att.army.n=Math.max(0,att.army.n-2);text="攻方溃败，损 2";
+    if(att.army.n<=0)att.army=null;
+  }else if(d>a){att.army.n--;text="守方小胜，攻军损 1";if(att.army.n<=0)att.army=null;}
+  else{att.army.n--;def.army.n--;text="势均力敌，双方各损 1";if(att.army.n<=0)att.army=null;if(def.army.n<=0){def.army=null;def.owner=-1;}}
+  addLog(SIDES[side].short+"军 "+att.name+" → "+def.name+"："+a+" 对 "+d+"（骰 "+ad+"/"+dd+"），"+text+"。");
+}
+function actOn(target){
+  if(!S||S.over||S.selected<0)return false;
+  const a=S.cells[S.selected], b=S.cells[target];
+  if(!a.army||a.army.side!==S.side||!reachable(a.id).includes(target))return false;
+  if(b.army&&b.army.side!==S.side){battle(a,b);}
+  else{
+    const moving=a.army;
+    if(b.army&&b.army.side===S.side){
+      if(b.army.type!==moving.type){addLog("不同兵种不能合堆，换一支部队试试。");return false;}
+      const cap=S.side===2?9:6;
+      if(b.army.n+moving.n>cap){addLog("本格堆叠最多 "+cap+" 队。");return false;}
+      b.army.n+=moving.n;if(!b.army.leader&&moving.leader)b.army.leader=moving.leader;a.army=null;
+    }else{a.army=null;b.army=moving;b.owner=S.side;if(S.side===1&&b.name==="山海关")S.res[1].entered=true;}
+    addLog(SIDES[S.side].short+"军 "+a.name+" 移驻 "+b.name+"。");
+  }
+  S.ap--;S.selected=-1;afterAction();return true;
+}
+function selectedOwn(){
+  if(!S||S.selected<0)return null;
+  const c=S.cells[S.selected];return c.owner===S.side||(c.army&&c.army.side===S.side)?c:null;
+}
+function recruit(type){
+  const c=selectedOwn();if(!c||!canHuman())return false;
+  const valid=c.t==="city"||c.t==="pass"||(S.side===2&&c.army&&c.army.side===2);
+  if(!valid){addLog("招兵要选己方城池、关隘，义军也可在老营流民中招募。");return false;}
+  if(c.army&&c.army.side!==S.side)return false;
+  let cost=costFor(type);
+  if(S.res[S.side].gold<cost){addLog("金钱不足。");return false;}
+  if(c.army&&c.army.type!==type){addLog("同格已有其他兵种，不能混堆。");return false;}
+  const cap=S.side===2?9:6;if(c.army&&c.army.n>=cap){addLog("本格兵力已满。");return false;}
+  S.res[S.side].gold-=cost;
+  if(c.army)c.army.n++;else c.army={side:S.side,type,n:1,leader:null};
+  if(type==="cav")S.res[S.side].food=Math.max(0,S.res[S.side].food-1);
+  S.ap--;addLog(SIDES[S.side].short+"在"+c.name+"招募 1 队"+UNITS[type].name+"，耗 "+cost+" 金。");afterAction();return true;
+}
+function fortify(){
+  const c=selectedOwn();if(!c||S.side!==0||!canHuman())return false;
+  if(c.t==="sea"||c.fort)return false;
+  if(S.res[0].gold<3){addLog("修棱堡需要 3 金。");return false;}
+  S.res[0].gold-=3;c.fort=true;S.ap--;addLog("明军在"+c.name+"修筑棱堡，防御 +2。");afterAction();return true;
+}
+function relief(){
+  const c=selectedOwn();if(!c||!canHuman())return false;
+  if(S.side===0){if(S.res[0].gold<2){addLog("赈灾需要 2 金。");return false;}S.res[0].gold-=2;c.morale=Math.min(10,c.morale+2);addLog("明廷在"+c.name+"赈灾，民心 +2。");}
+  else{if(S.res[S.side].food<1){addLog("休整需要 1 粮。");return false;}S.res[S.side].food--;c.morale=Math.min(10,c.morale+1);addLog(SIDES[S.side].short+"在"+c.name+"休整，民心 +1。");}
+  S.ap--;afterAction();return true;
+}
+function raid(){
+  const c=S&&S.selected>=0?S.cells[S.selected]:null;
+  if(!c||S.side!==1||!c.army||c.army.side!==1||!canHuman())return false;
+  if(c.home!==0||c.raided){addLog("这里不能重复劫掠；要选清军控制的明朝城池或地区。");return false;}
+  c.raided=true;S.res[1].gold+=3;S.res[1].food+=3;c.morale=Math.max(0,c.morale-2);S.res[1].entered=true;
+  const n=S.cells.filter(x=>x.raided).length;
+  if(n%4===0){S.res[1].raids++;addLog("清军完成一次入关大掠（四城），战绩 +2 分！");}
+  else addLog("清军在"+c.name+"劫掠：+3 金、+3 粮，大掠进度 "+(n%4)+"/4。");
+  S.ap--;afterAction();return true;
+}
+function enthrone(){
+  const c=selectedOwn();if(!c||S.side!==2||!canHuman())return false;
+  if(S.res[2].emperor||c.t!=="city"||owned(2).length<3){addLog("定都需要控制至少 3 个地区，并选择己方城池。");return false;}
+  S.res[2].emperor=true;S.res[2].capital=c.id;S.ap--;
+  addLog("义军在"+c.name+"定都称帝！招兵费用减半，终局 +1 分。");afterAction();return true;
+}
+function bribe(){
+  if(S.side!==0||!canHuman())return false;
+  if(S.res[0].gold<3){addLog("反贪或营救需要 3 金。");return false;}
+  S.res[0].gold-=3;S.ap--;
+  if(S.res[0].jail.length){
+    const name=S.res[0].jail.shift(), dest=S.cells.find(c=>c.name==="顺天府"&&c.owner===0)||owned(0).find(c=>c.t==="city");
+    if(dest){if(!dest.army)dest.army={side:0,type:"inf",n:1,leader:name};else dest.army.leader=name;addLog(name+" 被救出诏狱，赴"+dest.name+"领兵。");}
+    else S.res[0].jail.unshift(name);
+  }else{S.res[0].corruption=Math.max(0,S.res[0].corruption-1);addLog("明廷整饬吏治，贪腐 -1。");}
+  afterAction();return true;
+}
+function afterAction(){
+  checkInstant();S.selected=-1;renderAll();if(!S.over)scheduleAI();
+}
+function roundEvents(){
+  const province=DISASTER[d6()-1], candidates=S.cells.filter(c=>c.province===province&&c.t!=="sea");
+  if(candidates.length){
+    const c=candidates[rand(candidates.length)];c.morale=Math.max(0,c.morale-1);
+    addLog("天灾："+province+"受灾，"+c.name+"民心 -1。");
+    if(c.morale<=1&&c.owner===0&&(!c.army||c.army.side!==0)){
+      c.owner=2;c.army={side:2,type:"inf",n:2,leader:null};S.res[2].collapsed++;
+      addLog(c.name+"爆发起义，义军 +2 崩溃分！");
+    }
+  }
+  const counts=[0,1,2].map(side=>armies(side).reduce((n,c)=>n+c.army.n,0));
+  const income0=Math.max(2,new Set(owned(0).filter(c=>c.province).map(c=>c.province)).size+3-S.res[0].corruption);
+  S.res[0].gold+=income0;S.res[0].food+=3;
+  S.res[1].gold+=2;S.res[1].food+=3;
+  S.res[2].gold+=Math.max(1,owned(2).filter(c=>c.t==="city").length);S.res[2].food+=2;
+  addLog("岁入：明 +"+income0+" 金（已扣贪腐 "+S.res[0].corruption+"），清 +2 金，义军按城池征税。");
+  counts.forEach((total,side)=>{
+    const need=Math.ceil(total/4);
+    if(S.res[side].food<need){
+      const short=need-S.res[side].food;S.res[side].food=0;
+      const list=armies(side).sort((a,b)=>a.army.n-b.army.n);
+      for(let i=0;i<short&&list.length;i++){const c=list[i%list.length];if(c.army){c.army.n--;if(c.army.n<=0)c.army=null;}}
+      addLog(SIDES[side].short+"缺粮，部分部队减员。");
+    }else S.res[side].food-=need;
+  });
+  if(S.round%3===0)mingPressure();
+}
+function mingPressure(){
+  if(S.res[0].lastWin<S.round-2){
+    const leaders=armies(0).filter(c=>c.army.leader);
+    if(leaders.length){const c=leaders[rand(leaders.length)],name=c.army.leader;c.army.leader=null;S.res[0].jail.push(name);addLog("崇祯震怒：三回合未报大捷，"+name+"下诏狱！可用「捞人」营救。");}
+    else addLog("崇祯震怒：前线无将可追责，但贪腐 +1。");
+    S.res[0].corruption++;
+  }else addLog("前线已报大捷，崇祯暂不加罪。");
+}
+function endTurn(){
+  if(!S||S.over)return;
+  clearTimeout(aiTimer);S.selected=-1;
+  const old=S.side;S.side=(S.side+1)%3;
+  if(S.side===0){S.round++;if(S.round>S.maxRounds){finishScore();return;}roundEvents();}
+  S.ap=3;addLog("轮到"+SIDES[S.side].name+"行动。");
+  renderAll();scheduleAI();
+}
+function scores(){
+  const val=(name,side)=>{const c=cellAt(name);return c&&c.owner===side;};
+  return [
+    (val("顺天府",0)?1:0)+(val("应天府",0)?1:0)+FIVE.filter(n=>val(n,0)).length+S.res[0].victories,
+    (val("宁远",1)?2:0)+(val("山海关",1)?2:0)+(val("顺天府",1)?2:0)+S.res[1].raids*2,
+    S.res[2].collapsed*2+(val("顺天府",2)?2:0)+(val("应天府",2)?1:0)+(S.res[2].emperor?1:0)
+  ];
+}
+function checkInstant(){
+  if(!S||S.over)return;
+  const q=cellAt("顺天府"), shan=cellAt("山海关");
+  if(q&&shan&&q.owner===1&&shan.owner===1){finish(1,"清军破关并攻占顺天府，取得立即胜利。");return;}
+  if(q&&q.owner===2&&S.res[2].emperor){finish(2,"义军定都后攻占顺天府，取得立即胜利。");return;}
+  if(S.round>1&&armies(1).length===0&&armies(2).length===0){finish(0,"清军与义军主力均被消灭，大明保住天下。");}
+}
+function finishScore(){
+  const sc=scores(), max=Math.max(...sc), winners=sc.map((v,i)=>v===max?i:-1).filter(i=>i>=0);
+  const win=winners.length===1?winners[0]:winners.sort((a,b)=>S.res[b].gold-S.res[a].gold)[0];
+  finish(win,"剧本第 "+S.maxRounds+" 回合结束，按三方战绩计分。");
+}
+function finish(winner,reason){
+  if(S.over)return;S.over=true;S.winner=winner;clearTimeout(aiTimer);
+  const sc=scores();$("zzgWin").textContent=SIDES[winner].name+"胜";
+  $("zzgWinSub").textContent=reason;
+  $("zzgScores").innerHTML=SIDES.map((s,i)=>`<div><span>${s.name}${i===S.human?"（你）":""}</span><b>${sc[i]} 分</b></div>`).join("");
+  $("zzgResult").classList.add("show");renderAll();
+}
+function canHuman(){return !!S&&!S.over&&(S.aiForce||((S.mode==="local"||S.side===S.human)&&S.mode!=="watch"));}
+function aiCall(fn){S.aiForce=true;const ok=fn();S.aiForce=false;if(!ok&&S&&!S.over){S.ap--;S.selected=-1;renderAll();}scheduleAI();}
+function renderStats(){
+  const sc=scores();
+  $("zzgStats").innerHTML=SIDES.map((sd,i)=>{
+    const r=S.res[i], res=i===0?`金${r.gold} 粮${r.food} 贪${r.corruption}`:i===1?`金${r.gold} 粮${r.food} 大掠${r.raids}`:`金${r.gold} 粮${r.food} ${r.emperor?"已称帝":"未称帝"}`;
+    return `<div class="zzg-frow ${S.side===i?"on":""}"><b style="color:${sd.color}">${sd.name}</b><span class="res">${res}<br>地${owned(i).length} · 兵${armies(i).reduce((n,c)=>n+c.army.n,0)}</span><span class="pts">${sc[i]}分</span></div>`;
+  }).join("");
+  const ap=canHuman()?` · 剩余 ${S.ap} 行动点`:" · 电脑推演中";
+  $("zzgRound").textContent=`${S.scene==="full"?"全剧本":S.scene==="sunset"?"日落西山":"励精图治"} · 第 ${Math.min(S.round,S.maxRounds)}/${S.maxRounds} 回合 · ${SIDES[S.side].name}${ap}`;
+}
+function renderSel(){
+  if(S.selected<0){$("zzgSel").textContent="点选己方部队或己方城池。";$("zzgBoardTip").textContent=canHuman()?"点自己的部队，再点高亮格移动或进攻":"电脑正在推演，请稍候";return;}
+  const c=S.cells[S.selected], a=c.army;
+  $("zzgSel").innerHTML=`<b>${c.name}</b> · ${TERRAIN[c.t].name} · ${c.owner>=0?SIDES[c.owner].name:"无主"}<br>民心 ${c.morale} · 防御 +${TERRAIN[c.t].def+(c.fort&&c.t!=="pass"?2:0)}${c.fort?" · 棱堡":""}<br>${a?`${SIDES[a.side].short}军 ${a.leader||"无将"} · ${UNITS[a.type].name} ${a.n} 队（战力 ${power(c)}）`:"无驻军"}`;
+  $("zzgBoardTip").textContent=a&&a.side===S.side?`${UNITS[a.type].name}可走 ${UNITS[a.type].move} 格 · 绿格移动 / 红格进攻`:"己方城池可直接招兵、赈灾或修堡";
+}
+function renderActions(){
+  const human=canHuman(), c=human?selectedOwn():null, r=S.res[S.side];
+  const canBase=!!c&&S.ap>0;
+  $("zzgRecruitInf").textContent="招步兵·"+costFor("inf")+"金";
+  $("zzgRecruitCav").textContent="招骑兵·"+costFor("cav")+"金";
+  $("zzgRecruitInf").disabled=!canBase||r.gold<costFor("inf");
+  $("zzgRecruitCav").disabled=!canBase||r.gold<costFor("cav");
+  $("zzgFort").disabled=!canBase||S.side!==0||c.fort||r.gold<3;
+  $("zzgRelief").disabled=!canBase;
+  $("zzgRaid").disabled=!canBase||S.side!==1||!c.army||c.army.side!==1||c.home!==0||c.raided;
+  $("zzgCapital").disabled=!canBase||S.side!==2||c.t!=="city"||owned(2).length<3||S.res[2].emperor;
+  $("zzgBribe").disabled=!human||S.side!==0||r.gold<3||S.ap<=0;
+  $("zzgBribe").textContent=S.side===0?(S.res[0].jail.length?"捞人·3金":"反贪·3金"):"反贪 / 捞人";
+  $("zzgEnd").disabled=!human;
+  document.querySelectorAll(".zzg-actions button").forEach(b=>{if(b.id!=="zzgEnd"&&!human)b.disabled=true;});
+}
+function renderLog(){
+  if(!S)return;
+  $("zzgLog").innerHTML=S.logs.map(x=>`<li><b>第${x.round}回合</b> ${x.text}</li>`).join("");
+}
+function renderAll(){if(!S)return;renderStats();renderSel();renderActions();renderLog();draw();canvas.dataset.debug=JSON.stringify({side:S.side,ap:S.ap,run:S.run,force:!!S.aiForce,human:canHuman(),over:S.over});}
+function resize(){
+  if(!$("zzGame").classList.contains("show"))return;
+  const box=canvas.parentElement.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1);
+  const w=zoomed?Math.max(box.width,720):box.width,h=box.height;
+  canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));
+  canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+  const size=Math.max(10,Math.min((w-16)/(Math.sqrt(3)*7.5),(h-16)/8));
+  geom={size,ox:(w-Math.sqrt(3)*7.5*size)/2,oy:(h-8*size)/2,w,h};draw();
+}
+function center(c){return{x:geom.ox+Math.sqrt(3)*geom.size*(c.c+0.5*(c.r%2)+0.5),y:geom.oy+geom.size*(1.5*c.r+1)};}
+function polygon(c){
+  const p=center(c), arr=[];for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);arr.push([p.x+geom.size*Math.cos(a),p.y+geom.size*Math.sin(a)]);}return arr;
+}
+function pathPoly(arr){ctx.beginPath();arr.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();}
+function draw(){
+  if(!S||!geom.w)return;
+  ctx.clearRect(0,0,geom.w,geom.h);ctx.fillStyle="#d9cfb6";ctx.fillRect(0,0,geom.w,geom.h);
+  const legal=S.selected>=0?reachable(S.selected):[];
+  for(const c of S.cells){
+    const poly=polygon(c), p=center(c);pathPoly(poly);
+    ctx.fillStyle=c.t==="sea"?"#a9c6cc":c.owner>=0?SIDES[c.owner].light:"#ded4bd";ctx.fill();
+    ctx.lineWidth=c.id===S.selected?3:1.2;ctx.strokeStyle=c.id===S.selected?"#d0911f":c.owner>=0?SIDES[c.owner].color:"#9e9076";ctx.stroke();
+    if(legal.includes(c.id)&&c.id!==S.selected){pathPoly(poly);ctx.fillStyle=c.army&&c.army.side!==S.side?"rgba(179,55,47,.22)":"rgba(46,125,79,.22)";ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=c.army&&c.army.side!==S.side?"#b3372f":"#2e7d4f";ctx.stroke();}
+    if(c.t==="sea"){ctx.fillStyle="#5d8790";ctx.font=`${Math.max(9,geom.size*.3)}px serif`;ctx.textAlign="center";ctx.fillText(c.name,p.x,p.y+3);continue;}
+    ctx.fillStyle="#4b3b28";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font=`${Math.max(8,Math.min(12,geom.size*.25))}px sans-serif`;
+    ctx.fillText(c.name,p.x,p.y-geom.size*.34);
+    ctx.font=`${Math.max(7,geom.size*.19)}px sans-serif`;ctx.fillStyle="#78684e";
+    ctx.fillText(`${TERRAIN[c.t].name} · 民${c.morale}${c.fort&&c.t!=="pass"?" · 堡":""}`,p.x,p.y-geom.size*.07);
+    if(S.res[2].capital===c.id){ctx.fillStyle="#8a5a1e";ctx.font=`bold ${Math.max(9,geom.size*.24)}px serif`;ctx.fillText("都城",p.x,p.y+geom.size*.2);}
+    if(c.army){
+      const a=c.army,w=geom.size*1.38,h=geom.size*.52,x=p.x-w/2,y=p.y+geom.size*.25;
+      ctx.fillStyle=SIDES[a.side].color;ctx.beginPath();ctx.roundRect(x,y,w,h,4);ctx.fill();
+      ctx.fillStyle="#fffaf0";ctx.font=`bold ${Math.max(8,Math.min(11,geom.size*.22))}px sans-serif`;
+      const text=(a.leader?a.leader+" ":"")+UNITS[a.type].icon+a.n;ctx.fillText(text,p.x,y+h/2+1);
+    }
+  }
+}
+function hit(x,y){
+  for(let i=S.cells.length-1;i>=0;i--){
+    const poly=polygon(S.cells[i]);let inside=false;
+    for(let a=0,b=poly.length-1;a<poly.length;b=a++){
+      const xi=poly[a][0],yi=poly[a][1],xj=poly[b][0],yj=poly[b][1];
+      if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;
+    }
+    if(inside)return i;
+  }return -1;
+}
+function clickCell(idx){
+  if(!S||S.over||idx<0||!canHuman())return;
+  const c=S.cells[idx];
+  if(S.selected>=0&&reachable(S.selected).includes(idx)&&S.cells[S.selected].army){actOn(idx);return;}
+  if((c.army&&c.army.side===S.side)||c.owner===S.side){S.selected=idx;renderAll();}
+  else{S.selected=idx;renderAll();}
+}
+function nearestTarget(from,side){
+  const targets=S.cells.filter(c=>c.t!=="sea"&&c.owner!==side&&(c.army||c.t==="city"||c.t==="pass"));
+  if(!targets.length)return null;
+  let best=targets[0],bd=999;
+  for(const t of targets){const d=Math.abs(t.r-from.r)+Math.abs(t.c-from.c);if(d<bd){bd=d;best=t;}}
+  return best;
+}
+function aiAct(){
+  if(!S||S.over||canHuman())return;
+  const side=S.side, before=S.ap;
+  if(S.ap<=0){endTurn();return;}
+  if(side===2&&!S.res[2].emperor){
+    const c=owned(2).find(x=>x.t==="city"&&x.army&&x.army.side===2);
+    if(c&&owned(2).length>=3){S.selected=c.id;aiCall(enthrone);return;}
+  }
+  if(side===1){
+    const c=armies(1).find(x=>x.home===0&&!x.raided);
+    if(c){S.selected=c.id;aiCall(raid);return;}
+  }
+  const opts=[];
+  for(const c of armies(side)){
+    for(const n of reachable(c.id)){
+      const t=S.cells[n];if(t.army&&t.army.side!==side){
+        const val=power(c)-power(t)-TERRAIN[t.t].def+(t.t==="pass"?2:0)+(t.name==="顺天府"?4:0);
+        opts.push({from:c.id,to:n,val});
+      }
+    }
+  }
+  opts.sort((a,b)=>b.val-a.val);
+  if(opts.length&&opts[0].val>=(side===1?-2:0)){S.selected=opts[0].from;actOn(opts[0].to);return;}
+  if(side===0&&S.res[0].jail.length&&S.res[0].gold>=3){aiCall(bribe);return;}
+  if(S.res[side].gold>=2){
+    const type=side===1&&S.res[1].gold>=3?"cav":"inf";
+    const cities=owned(side).filter(c=>(c.t==="city"||c.t==="pass")&&(!c.army||(c.army.side===side&&c.army.type===type&&c.army.n<3)));
+    const c=cities.sort((a,b)=>(a.army?a.army.n:0)-(b.army?b.army.n:0))[0];
+    if(c){S.selected=c.id;aiCall(()=>recruit(type));return;}
+  }
+  const movers=armies(side).sort((a,b)=>power(b)-power(a));
+  for(const c of movers){
+    const dest=nearestTarget(c,side), moves=reachable(c.id).filter(n=>{const t=S.cells[n];return !t.army||t.army.side===side;});
+    if(!dest||!moves.length)continue;
+    moves.sort((a,b)=>{const x=S.cells[a],y=S.cells[b];return (Math.abs(x.r-dest.r)+Math.abs(x.c-dest.c))-(Math.abs(y.r-dest.r)+Math.abs(y.c-dest.c));});
+    const to=moves[0];if(to!==undefined&&(Math.abs(S.cells[to].r-dest.r)+Math.abs(S.cells[to].c-dest.c)<Math.abs(c.r-dest.r)+Math.abs(c.c-dest.c))){S.selected=c.id;actOn(to);return;}
+  }
+  if(S.ap===before)S.ap--;
+  renderAll();if(S.ap<=0)endTurn();else scheduleAI();
+}
+function scheduleAI(){
+  clearTimeout(aiTimer);if(!S||S.over||canHuman())return;
+  const id=S.run;canvas.dataset.timer="scheduled";aiTimer=setTimeout(()=>{canvas.dataset.fired=String((+canvas.dataset.fired||0)+1);canvas.dataset.fireinfo=id+"/"+(S&&S.run)+"/"+(S&&S.over);if(S&&S.run===id&&!S.over){canvas.dataset.timer="acting";aiAct();}},420);
+}
+canvas.addEventListener("pointerdown",e=>{
+  const r=canvas.getBoundingClientRect();clickCell(hit(e.clientX-r.left,e.clientY-r.top));
+});
+canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();hover=hit(e.clientX-r.left,e.clientY-r.top);});
+$("zzgModes").addEventListener("click",e=>{const b=e.target.closest(".zzg-choice");if(b){setup.mode=b.dataset.mode;syncSetup();}});
+$("zzgSides").addEventListener("click",e=>{const b=e.target.closest(".zzg-choice");if(b){setup.side=+b.dataset.side;syncSetup();}});
+$("zzgScenes").addEventListener("click",e=>{const b=e.target.closest(".zzg-choice");if(b){setup.scene=b.dataset.scene;syncSetup();}});
+$("zzgStart").addEventListener("click",newGame);
+$("zzgBack").addEventListener("click",closeGame);$("zzgSetupBack").addEventListener("click",closeGame);$("zzgResultHub").addEventListener("click",closeGame);
+$("zzgRestart").addEventListener("click",()=>{clearTimeout(aiTimer);runId++;if(S)S.run=runId;$("zzgSetup").classList.add("show");});
+$("zzgAgain").addEventListener("click",newGame);
+$("zzgRules").addEventListener("click",()=>{if(typeof openZz==="function")openZz();});
+$("zzgZoom").addEventListener("click",()=>{zoomed=!zoomed;canvas.parentElement.classList.toggle("zoomed",zoomed);$("zzgZoom").textContent=zoomed?"全图":"放大";$("zzgBoardTip").textContent=zoomed?"已放大 · 地图可左右拖动，点部队操作":"已恢复全图";resize();});
+$("zzgRecruitInf").addEventListener("click",()=>recruit("inf"));$("zzgRecruitCav").addEventListener("click",()=>recruit("cav"));
+$("zzgFort").addEventListener("click",fortify);$("zzgRelief").addEventListener("click",relief);$("zzgRaid").addEventListener("click",raid);
+$("zzgCapital").addEventListener("click",enthrone);$("zzgBribe").addEventListener("click",bribe);$("zzgEnd").addEventListener("click",endTurn);
+window.addEventListener("resize",resize);
+window.QH_ZZ={openMenu,close:closeGame,start:newGame,clickCell,endTurn,recruit,fortify,relief,raid,enthrone,bribe,get state(){return S;},resize};
+})();
 </script>
 </body>
 </html>
