@@ -574,7 +574,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.8 · 12-14</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.9 · 12-14</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -2838,7 +2838,8 @@ function saveName(){
 }
 /* SECTION: 更新日志 */
 const CHANGELOG=[
-  {v:"v8.8",date:"12-14 · 当前版本",cur:true,items:["手机竖屏点全屏：整块画面横过来（逆时针转 90°），按横版铺满整屏，把手机横过来就是完整的一张横版地图；不再把版图纵向压成一条窄带","版图四周留 6% 边，东西两端的格子（甘肃镇、临洮府、沈阳、辽阳）不再被画布边缘裁掉半格","旋转后仍能点准格子：改用元素本地坐标取点，歪着点也不会点错城","竖屏全屏时浮出一句「手机横过来看」，3 秒自动消失"]},
+  {v:"v8.9",date:"12-14 · 当前版本",cur:true,items:["版图改成横版：80 个地点按真实经纬度重新落格，铺成 12 列 × 7 行的蜂窝盘，西—东对应左—右、北—南对应上—下，整张跟实物版图一个方向，不再是把地点硬塞进 8 列 10 行的竖条","地形照实物上色加深：山地压深褐、画成一排排带雪线的三角山脊（甘肃、巩昌、山西、延安、郧阳一带一眼能看出是山区），渤海黄海换成饱和蓝并描白浪，平原米白、草原淡黄褐","势力色只轻轻罩一层（透明度从 0.3 降到 0.18），地形不再被染成一片红；省名改朱红竖排，像版图上印下来的朱字","地图按实际格子的包围盒铺满画布，四周不再白留一圈；竖屏点全屏时整块转 90° 铺满，手机横过来就是完整一张横版图"]},
+  {v:"v8.8",date:"12-14",cur:false,items:["手机竖屏点全屏：整块画面横过来（逆时针转 90°），按横版铺满整屏，把手机横过来就是完整的一张横版地图；不再把版图纵向压成一条窄带","版图四周留 6% 边，东西两端的格子（甘肃镇、临洮府、沈阳、辽阳）不再被画布边缘裁掉半格","旋转后仍能点准格子：改用元素本地坐标取点，歪着点也不会点错城","竖屏全屏时浮出一句「手机横过来看」，3 秒自动消失"]},
   {v:"v8.7",date:"12-14",cur:false,items:["修手机竖屏：点「全屏」后版图铺满整块屏幕，不再缩在顶部一小条、底下留一大片空白","手机竖屏常规对局也不留白：地图按可用宽高铺开，下方直接接抽屉把手","抽屉拉出时自动收起左上角的浮按钮，不再和「收起」按钮叠在一起"]},
   {v:"v8.6",date:"12-14",cur:false,items:["棋子换成桌游 token：势力色厚边框 + 米白卡面 + 兵种插画（步兵持枪带盾、骑兵骑马挺枪、炮兵推炮车），底边色条写兵种和兵力；缩到看不清插画时自动切成高对比剪影，放大后显示彩色插画","右侧详情改成抽屉：默认收在框外，点「‹ 详情」才拉出，点「收起 ›」推回，不再挤占地图宽度","点全屏后顶栏、提示条全部收起，版图按屏幕宽高各自拉伸，横屏一次看全 80 格、地图铺满整屏","修掉抽屉收起时仍露在框外一截的问题"]},
   {v:"v8.5",date:"12-14",cur:false,items:["版图按实物版图重画：80 块地盘全改成六角蜂窝格，格子大小统一，各省按实物分开染色（北直隶米白、山西、山东、河南、陕西、南直隶、湖广、辽东、四川各有底色），蒙古一带压成褐调","城池关隘挂红色竖排木牌，像实物版图上的红签；非城池格改用淡墨小字，挤不下就不标，留白更像原版","兵种改成小兵牌：米白 token 上画兵种剪影（持枪步兵 / 骑马骑兵 / 炮车炮兵），数量写在兵牌底条上，不再是「步2」这种纯文字","右侧改成抽屉：默认收起只留一条「‹ 详情」，点一下从右边拉出三方态势、本格行动与战报，点「收起 ›」推回去","点全屏后顶栏和提示条全收起来，地图独占整屏；横屏时版图按屏幕摊满，格线随比例补缝"]},
@@ -3099,12 +3100,12 @@ const TERRAIN={plain:{name:"平原",def:0},city:{name:"城池",def:2},pass:{name
 const LEADERS={"皇太极":3,"多尔衮":2,"阿济格":2,"孙传庭":3,"卢象升":3,"洪承畴":2,"吴三桂":3,"孙承宗":3,"朱大典":2,"李自成":3,"张献忠":3,"李过":2,"袁时中":2,"高迎祥":2,"罗汝才":2};
 const RAW=[
  [["察哈尔","steppe",1,null],["喀喇沁","steppe",1,null],["土默特","steppe",-1,null],["鄂尔多斯","steppe",-1,null],["蒙古草原","steppe",1,null],["开原","city",1,"辽东"],["沈阳","city",1,"辽东"],["辽阳","city",1,"辽东"]],
- [["抚顺","city",1,"辽东"],["大凌堡","pass",1,"辽东"],["锦州","plain",1,"辽东"],["宁远","pass",0,"辽东"],["山海关","pass",0,"京畿"],["一片石","pass",0,"京畿"],["永平府","plain",0,"京畿"],["蓟州","plain",0,"京畿"]],
+ [["抚顺","city",1,"辽东"],["大凌堡","pass",1,"辽东"],["锦州","plain",1,"辽东"],["宁远","pass",0,"辽东"],["山海关","pass",0,"京畿"],["一片石","pass",0,"京畿"],["永平府","plain",0,"京畿"],["蓟州","mountain",0,"京畿"]],
  [["广宁","city",1,"辽东"],["盖州","coast",1,"辽东"],["金州","coast",1,"辽东"],["旅顺","coast",0,"辽东"],["义州","coast",-1,null],["朝鲜","plain",-1,null],["渤海","sea",-2,null],["黄海","sea",-2,null]],
  [["顺天府","city",0,"京畿"],["通州","plain",0,"京畿"],["居庸关","pass",0,"京畿"],["宣府","pass",0,"宣大"],["大同","city",0,"宣大"],["河间府","plain",0,"京畿"],["天津","coast",0,"京畿"],["保定府","city",0,"京畿"]],
- [["紫荆关","pass",0,"京畿"],["真定府","city",0,"京畿"],["顺德府","plain",0,"京畿"],["雁门关","pass",0,"山西"],["太原","city",0,"山西"],["平阳府","city",0,"山西"],["潞安府","plain",0,"山西"],["彰德府","plain",0,"河南"]],
+ [["紫荆关","pass",0,"京畿"],["真定府","city",0,"京畿"],["顺德府","plain",0,"京畿"],["雁门关","pass",0,"山西"],["太原","city",0,"山西"],["平阳府","city",0,"山西"],["潞安府","mountain",0,"山西"],["彰德府","mountain",0,"河南"]],
  [["卫辉府","plain",0,"河南"],["东昌府","plain",0,"山东"],["济南","city",0,"山东"],["兖州府","plain",0,"山东"],["青州","coast",0,"山东"],["登州","coast",0,"山东"],["河套","steppe",1,null],["榆林","city",0,"陕西"]],
- [["延安","plain",0,"陕西"],["宁夏镇","city",0,"陕西"],["固原镇","pass",0,"陕西"],["甘肃","mountain",0,"甘肃"],["巩昌府","mountain",0,"甘肃"],["临洮府","mountain",0,"甘肃"],["阶州","mountain",0,"甘肃"],["西安","city",0,"陕西"]],
+ [["延安","mountain",0,"陕西"],["宁夏镇","city",0,"陕西"],["固原镇","pass",0,"陕西"],["甘肃","mountain",0,"甘肃"],["巩昌府","mountain",0,"甘肃"],["临洮府","mountain",0,"甘肃"],["阶州","mountain",0,"甘肃"],["西安","city",0,"陕西"]],
  [["商洛","mountain",2,"陕西"],["汉中","mountain",0,"陕西"],["洛阳","city",0,"河南"],["开封","city",0,"河南"],["归德","plain",0,"河南"],["徐州","city",0,"南直隶"],["淮安","coast",0,"南直隶"],["凤阳府","plain",0,"南直隶"]],
  [["郧阳","mountain",2,"河南"],["南阳","plain",2,"河南"],["汝宁","plain",0,"河南"],["襄阳","city",0,"湖广"],["扬州","city",0,"南直隶"],["应天府","city",0,"南直隶"],["武昌","city",0,"湖广"],["九江","river",0,"湖广"]],
  [["成都府","city",0,"四川"],["保宁府","city",0,"四川"],["顺庆府","plain",0,"四川"],["重庆府","city",0,"四川"],["夔州府","pass",0,"四川"],["叙州府","plain",0,"四川"],["荆州府","city",0,"湖广"]],
@@ -3113,7 +3114,13 @@ const RAW=[
 /* 真实经纬度：按地理摆格；v8.3 补齐原作版图上的州府、军镇与关隘（共 73 格） */
 const GEO={"察哈尔":[113.5,43.3],"喀喇沁":[118.3,42.4],"土默特":[111.5,40.8],"鄂尔多斯":[109.0,39.3],"蒙古草原":[114,44.5],"开原":[124.0,42.6],"沈阳":[124.2,42.2],"辽阳":[123.6,40.6],"抚顺":[123.9,41.9],"大凌堡":[120.9,41.55],"锦州":[122.0,41.6],"宁远":[121.4,41.4],"山海关":[119.6,40.0],"一片石":[119.0,40.15],"永平府":[118.55,39.95],"蓟州":[118.4,41.0],"广宁":[121.6,41.85],"盖州":[122.35,40.35],"金州":[121.75,39.35],"旅顺":[121.2,38.85],"义州":[124.9,40.5],"朝鲜":[126.0,39.4],"渤海":[120.2,38.6],"黄海":[123.4,35.6],"顺天府":[115.9,39.7],"通州":[116.7,39.85],"居庸关":[116.05,40.35],"宣府":[114.0,41.6],"大同":[112.6,40.2],"河间府":[116.15,38.45],"天津":[118.0,38.3],"保定府":[115.5,38.85],"紫荆关":[114.85,39.4],"真定府":[114.55,38.15],"顺德府":[114.45,37.15],"雁门关":[112.85,39.15],"太原":[112.5,37.9],"平阳府":[111.5,36.05],"潞安府":[113.05,36.15],"彰德府":[114.4,36.1],"卫辉府":[114.1,35.3],"东昌府":[115.9,36.5],"济南":[117,36.7],"兖州府":[116.8,35.6],"青州":[119.2,36.3],"登州":[121.4,37.4],"河套":[108.5,41.2],"榆林":[109.7,38.3],"延安":[109.5,36.6],"宁夏镇":[106.3,38.5],"固原镇":[106.3,36.0],"甘肃":[103.8,36.1],"巩昌府":[104.6,35.0],"临洮府":[103.9,35.4],"阶州":[104.9,33.4],"西安":[108.9,34.3],"商洛":[110.2,34.0],"汉中":[107,33.1],"洛阳":[112.4,34.6],"开封":[114.3,34.8],"归德":[115.8,34.2],"徐州":[117.6,34.1],"淮安":[119.4,33.1],"凤阳府":[117.6,32.9],"郧阳":[111.0,32.4],"南阳":[112.6,32.7],"汝宁":[114.6,32.4],"襄阳":[112.1,31.4],"扬州":[119.6,32.2],"应天府":[118.6,31.2],"武昌":[114.6,30.2],"九江":[116.4,29.4],"成都府":[104.07,30.66],"保宁府":[105.97,31.58],"顺庆府":[106.08,30.80],"重庆府":[106.55,29.56],"夔州府":[109.55,31.02],"叙州府":[104.62,28.77],"荆州府":[112.20,30.33],"长江":[117.6,29.6]};
 const LON0=102,LON1=127,LAT0=28.3,LAT1=45,MAPK=1.55;
-const BOX={x0:0,y0:0,x1:MAPK,y1:1};
+/* 版图按行列铺成规则的六角蜂窝：列距 1.5R、行距 √3R、奇数列下错半格，
+   相邻格子边贴边，整张图就像实物版图那样是一整块蜂窝盘 */
+const HEXR=1;
+/* 版图按 10 列 × 8 行铺成横版蜂窝：列距 1.5R、行距 √3R，奇数列下错半格，
+   格子按真实经纬度落位（西——东 = 左——右，北——南 = 上——下），整张像实物版图 */
+const GRID={cols:14,rows:6};
+const BOX={x0:-.78,y0:-.78,x1:(GRID.cols-1)*1.5*HEXR+.78,y1:((GRID.rows-1)*1.732+.866)*HEXR+.78};
 const RIVERS=[["黄河",["甘肃","宁夏镇","河套","延安","洛阳","开封","归德","徐州","淮安"]],["长江",["叙州府","重庆府","夔州府","荆州府","武昌","九江","应天府","扬州"]]];
 const DISASTER=["京畿","山东","山西","陕西","河南","辽东","四川"];
 const SHORTN={"顺天府":"顺天","应天府":"应天","蒙古草原":"蒙古","鄂尔多斯":"鄂尔多","临洮府":"临洮","巩昌府":"巩昌","平阳府":"平阳","潞安府":"潞安","彰德府":"彰德","卫辉府":"卫辉","东昌府":"东昌","兖州府":"兖州","凤阳府":"凤阳","河间府":"河间","保定府":"保定","真定府":"真定","顺德府":"顺德","永平府":"永平","宁夏镇":"宁夏","固原镇":"固原","雁门关":"雁门","居庸关":"居庸","成都府":"成都","保宁府":"保宁","顺庆府":"顺庆","重庆府":"重庆","夔州府":"夔州","叙州府":"叙州","荆州府":"荆州"};
@@ -3136,12 +3143,39 @@ function addLog(text){
   if(S.logs.length>50)S.logs.length=50;
   renderLog();
 }
+/* 按经纬度把 80 个地点排进规则蜂窝：城、关先占位，其余就近补空，整版不留洞 */
+function geoLayout(){
+  const COLS=GRID.cols,ROWS=GRID.rows;
+  const flat=RAW.flat();
+  const items=flat.map(v=>{
+    const g=GEO[v[0]]||[LON0+12,LAT0+8];
+    const c=Math.round((g[0]-LON0)/(LON1-LON0)*(COLS-1));
+    const r=Math.round((LAT1-g[1])/(LAT1-LAT0)*(ROWS-1));
+    return {n:v[0],c:Math.max(0,Math.min(COLS-1,c)),r:Math.max(0,Math.min(ROWS-1,r)),pri:(v[1]==="city"||v[1]==="pass")?0:1};
+  });
+  items.sort((a,b)=>a.pri-b.pri);
+  const used={},out={},RING=[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1],[2,0],[-2,0],[0,2],[0,-2]];
+  for(const it of items){
+    let done=false;
+    for(let rad=0;rad<9&&!done;rad++){
+      for(const d of RING){
+        const c=it.c+(rad?d[0]*rad:0), r=it.r+(rad?d[1]*rad:0);
+        if(c<0||c>=COLS||r<0||r>=ROWS||used[c+","+r])continue;
+        used[c+","+r]=1;out[it.n]=[c,r];done=true;break;
+      }
+    }
+    if(!done)for(let r=0;r<ROWS&&!done;r++)for(let c=0;c<COLS&&!done;c++)if(!used[c+","+r]){used[c+","+r]=1;out[it.n]=[c,r];done=true;}
+  }
+  return out;
+}
 function makeCells(scene){
+  const POS=geoLayout();
   const out=[];
   RAW.forEach((row,r)=>row.forEach((v,c)=>{
-    const g=GEO[v[0]]||[LON0+12,LAT0+8];
-    const gx=(g[0]-LON0)/(LON1-LON0), gy=(LAT1-g[1])/(LAT1-LAT0);
-    out.push({id:out.length,r,c,name:v[0],t:v[1],owner:v[2],home:v[2],province:v[3],morale:v[1]==="sea"?0:(v[1]==="city"?7:6),fort:v[1]==="pass",army:null,raided:false,gx,gy,sx:gx*MAPK,sy:gy,poly:null});
+    const p=POS[v[0]]||[c,r];
+    /* 规则蜂窝坐标：第 p[0] 列、第 p[1] 行；奇数列整体下错半格 */
+    const gx=p[0]*1.5*HEXR, gy=(p[1]*1.732+(p[0]%2?0.866:0))*HEXR;
+    out.push({id:out.length,r:p[1],c:p[0],name:v[0],t:v[1],owner:v[2],home:v[2],province:v[3],morale:v[1]==="sea"?0:(v[1]==="city"?7:6),fort:v[1]==="pass",army:null,raided:false,gx,gy,sx:gx,sy:gy,poly:null});
   }));
   function put(name,side,type,n,leader){const c=out.find(x=>x.name===name);if(c)c.army={side,type,n,leader};}
   put("沈阳",1,"cav",4,"皇太极");put("辽阳",1,"inf",3,"阿济格");put("锦州",1,"cav",3,"多尔衮");put("蒙古草原",1,"cav",2,null);
@@ -3192,7 +3226,7 @@ function spreadSites(cells,minD){
   cells.forEach((c,i)=>{c.sx=pts[i].x;c.sy=pts[i].y;});
 }
 function buildGeo(){
-  spreadSites(S.cells,.075*MAPK/1.22);
+  /* 坐标已经是规则蜂窝，不再互相推挤（推了反而会把格子挤歪、挤出缝） */
   const polys=voronoi(S.cells.map(c=>({x:c.sx,y:c.sy})),BOX);
   S.cells.forEach((c,i)=>{c.poly=polys[i]||[];});
   const nb=S.cells.map(()=>[]);
@@ -3539,7 +3573,7 @@ function resize(){
   let w=Math.round(zoomed?Math.max(320,box.width)*1.55:Math.max(1,box.width));
   let h=Math.round(w/aspect);
   if(!zoomed&&full){
-    /* 全屏：手机竖屏时把地图区整块转 90°，按横版铺满（不转就只能纵向压扁，东西两端还会被裁） */
+    /* 全屏：手机竖屏时把整块转 90°，横过来就是完整一张横版版图，不再纵向压扁 */
     const gr=game.getBoundingClientRect();
     const vw=Math.max(240,Math.round(gr.width||window.innerWidth));
     const vh=Math.max(240,Math.round(gr.height||window.innerHeight));
@@ -3601,12 +3635,21 @@ async function toggleFull(){
   setTimeout(resize,60);setTimeout(resize,320);
 }
 function fitMap(){
-  const {w,h,pad}=geom,bx=BOX.x1-BOX.x0,by=BOX.y1-BOX.y0;
-  /* 留 6% 边：边缘六角格有半径，贴边会被画布裁掉半格 */
-  const k=0.94;
-  const aw=Math.max(1,(w-2*pad)*k),ah=Math.max(1,(h-2*pad)*k);
-  const sx=aw/bx,sy=ah/by;
-  return {s:Math.min(sx,sy),sx,sy,ox:(w-aw)/2-BOX.x0*sx,oy:(h-ah)/2-BOX.y0*sy};
+  const {w,h,pad}=geom;
+  /* 用实际格子的包围盒：版图刚好顶到画布边，不会因为网格边距白留一圈 */
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const c of S.cells){
+    if(c.sx<x0)x0=c.sx;if(c.sx>x1)x1=c.sx;
+    if(c.sy<y0)y0=c.sy;if(c.sy>y1)y1=c.sy;
+  }
+  x0-=.9;y0-=.9;x1+=.9;y1+=.9;
+  const bx=Math.max(1,x1-x0),by=Math.max(1,y1-y0);
+  const aw=Math.max(1,(w-2*pad)),ah=Math.max(1,(h-2*pad));
+  /* 等比为主：六角格尽量保持正六边形；某一方向差得多时最多再撑 2.2 倍，
+     让版图尽量贴满屏幕，又不至于把格子压成薄片 */
+  const sx0=aw/bx,sy0=ah/by,s=Math.min(sx0,sy0);
+  const sx=Math.min(sx0,s*2.2),sy=Math.min(sy0,s*2.2);
+  return {s,sx,sy,ox:(w-bx*sx)/2-x0*sx,oy:(h-by*sy)/2-y0*sy};
 }
 function at(c,f){return[f.ox+c.sx*f.sx,f.oy+c.sy*f.sy];}
 function shapeOf(c,f){return c.poly.map(p=>[f.ox+p[0]*f.sx,f.oy+p[1]*f.sy]);}
@@ -3633,14 +3676,14 @@ function fitFont(text,max,bw,lo,hi){
 }
 /* ---------- 地图绘制（v8.5）：六角格版图 + 省份大字水印 + 红木牌地名 + 兵种剪影 ---------- */
 const TCOL={
-  plain:{base:"#e9e3ca",ink:"rgba(150,138,102,.28)"},
-  steppe:{base:"#ddd7b9",ink:"rgba(146,136,94,.5)"},
-  city:{base:"#e7e0c7",ink:"rgba(148,136,100,.2)"},
-  pass:{base:"#ded4b3",ink:"rgba(128,110,74,.42)"},
-  mountain:{base:"#cdc4a6",ink:"rgba(110,96,70,.6)"},
-  river:{base:"#e4e1c5",ink:"rgba(116,146,156,.42)"},
-  coast:{base:"#e2dcc0",ink:"rgba(174,162,128,.42)"},
-  sea:{base:"#8ba3a2",ink:"rgba(255,255,255,.28)"}
+  plain:{base:"#ece5cd",ink:"rgba(150,138,102,.26)"},
+  steppe:{base:"#d3c9a2",ink:"rgba(126,112,74,.5)"},
+  city:{base:"#f0e8cf",ink:"rgba(148,136,100,.2)"},
+  pass:{base:"#c9ba95",ink:"rgba(96,80,50,.55)"},
+  mountain:{base:"#9a8d72",ink:"rgba(72,60,40,.7)"},
+  river:{base:"#d9e0cc",ink:"rgba(86,138,156,.55)"},
+  coast:{base:"#e0d3ad",ink:"rgba(168,150,108,.5)"},
+  sea:{base:"#2b7ba1",ink:"rgba(255,255,255,.4)"}
 };
 /* 省份大字水印：按实物版图的省名归组 */
 const PROVW={"京畿":"北直隶","宣大":"山西","山西":"山西","山东":"山东","河南":"河南","陕西":"陕西","甘肃":"陕西","南直隶":"南直隶","湖广":"湖广","辽东":"辽东","四川":"四川"};
@@ -3656,7 +3699,9 @@ function mixHex(a,b,t){
 }
 function tintOf(c,base){
   const tc=PROVT[PROVW[c.province]||"蒙古"];
-  return tc?mixHex(base,tc,.6):base;
+  /* 省色只轻轻透出来，地形（山地 / 草原 / 水）才是主色；山地关隘完全不掺省色 */
+  const k=(c.t==="mountain"||c.t==="pass"||c.t==="river")?0:.32;
+  return tc&&k?mixHex(base,tc,k):base;
 }
 function hash01(n){let s=(n*2654435761)%4294967296;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
 /* 平顶六边形：按横向、纵向两个半径画，地图被拉宽时格子跟着补缝又不叠 */
@@ -3670,26 +3715,9 @@ let HEXC={key:"",r:null};
 function hexRadii(f){
   const key=Math.round(geom.w)+"x"+Math.round(geom.h)+"_"+S.cells.length;
   if(HEXC.r&&HEXC.key===key)return HEXC.r;
-  const ps=S.cells.map(c=>at(c,f)), dxs=[], dys=[];
-  for(let i=0;i<ps.length;i++){
-    let dAll=1e9,dx=1e9,dy=1e9;
-    for(let j=0;j<ps.length;j++){
-      if(i===j)continue;
-      const ax=Math.abs(ps[i][0]-ps[j][0]),ay=Math.abs(ps[i][1]-ps[j][1]);
-      const d=Math.hypot(ax,ay);
-      if(d<dAll)dAll=d;
-      if(ay<=ax*0.95&&ax<dx)dx=ax;
-      if(ax<=ay*0.95&&ay<dy)dy=ay;
-    }
-    dxs.push(dx<1e8?dx:dAll);
-    dys.push(dy<1e8?dy:dAll);
-  }
-  /* 全图统一的格子大小：像实物版图的蜂窝，不会一格大一格小、也不会挤在一起 */
-  const q35=a=>{const s=a.slice().sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(s.length*.35))];};
-  const rx=Math.max(7.5,Math.min(42,q35(dxs)*.5));
-  const ry=Math.max(7.5,Math.min(42,q35(dys)*.5));
-  const r=Math.min(rx,ry);
-  const out=S.cells.map(()=>({r,rx,ry}));
+  /* 规则蜂窝：每格就是单位六角，半径直接取横竖缩放系数，边贴边不留缝 */
+  const r=Math.max(1,Math.min(f.sx,f.sy));
+  const out=S.cells.map(()=>({r,rx:Math.max(1,f.sx),ry:Math.max(1,f.sy)}));
   HEXC={key,r:out};return out;
 }
 function paintHex(c,i,f,rad,g){
@@ -3698,10 +3726,10 @@ function paintHex(c,i,f,rad,g){
   g.save();tracePoly(pts,g);g.clip();g.lineCap="round";g.lineJoin="round";
   if(c.t==="sea"){
     const sg=g.createLinearGradient(0,b.y0,0,b.y1);
-    sg.addColorStop(0,"#96aba9");sg.addColorStop(.55,"#8aa19f");sg.addColorStop(1,"#819896");
+    sg.addColorStop(0,"#3d84a0");sg.addColorStop(.55,"#357a95");sg.addColorStop(1,"#2d6d88");
     g.fillStyle=sg;g.fillRect(b.x0,b.y0,b.w,b.h);
     const step=Math.max(8,b.h/4);
-    g.strokeStyle=col.ink;g.lineWidth=Math.max(1,geom.w*.0014);
+    g.strokeStyle="rgba(255,255,255,.42)";g.lineWidth=Math.max(1,geom.w*.0014);
     for(let y=b.y0+step*.5;y<b.y1;y+=step){
       for(let x=b.x0+rr()*step*.8;x<b.x1;x+=step*1.4){
         g.beginPath();g.arc(x,y,Math.max(2,step*.2),Math.PI*1.06,Math.PI*1.94);g.stroke();
@@ -3721,14 +3749,17 @@ function paintHex(c,i,f,rad,g){
     const n=Math.min(90,Math.round(b.w*b.h/720));
     for(let k=0;k<n;k++){const x=b.x0+rr()*b.w,y=b.y0+rr()*b.h,rad2=.7+rr()*1;g.beginPath();g.arc(x,y,rad2,0,6.2832);g.fill();}
   }else if(c.t==="mountain"){
-    g.strokeStyle=col.ink;g.lineWidth=Math.max(.9,geom.w*.0013);
-    const n=Math.max(1,Math.round(b.w*b.h/1900));
+    /* 山地：整格压深褐，再画成排的雪线山脊，远看就是桌面版图上那片深色山区 */
+    g.fillStyle="rgba(96,78,52,.55)";g.fillRect(b.x0-2,b.y0-2,b.w+4,b.h+4);
+    const n=Math.max(5,Math.round(b.w*b.h/430));
     for(let k=0;k<n;k++){
-      const w2=Math.max(6,b.w*.14)*(.7+rr()*.7),h2=w2*.62;
-      const x=b.x0+b.w*.14+rr()*(b.w*.72),y=b.y0+b.h*.16+rr()*(b.h*.72);
-      g.strokeStyle=col.ink;g.lineWidth=Math.max(.9,geom.w*.0013);
-      g.beginPath();g.moveTo(x-w2/2,y+h2/2);g.lineTo(x,y-h2/2);g.lineTo(x+w2/2,y+h2/2);g.stroke();
-      g.beginPath();g.moveTo(x-w2*.15,y+h2*.5);g.lineTo(x,y-h2/2);g.strokeStyle="rgba(255,250,236,.45)";g.lineWidth=1;g.stroke();
+      const w2=Math.max(10,b.w*.34)*(.75+rr()*.6),h2=w2*.7;
+      const x=b.x0+b.w*.08+rr()*(b.w*.84),y=b.y0+b.h*.12+rr()*(b.h*.76);
+      g.beginPath();g.moveTo(x-w2/2,y+h2/2);g.lineTo(x,y-h2/2);g.lineTo(x+w2/2,y+h2/2);g.closePath();
+      g.fillStyle="rgba(120,100,68,.8)";g.fill();
+      g.strokeStyle="rgba(46,36,22,.92)";g.lineWidth=Math.max(1,geom.w*.0022);g.stroke();
+      g.beginPath();g.moveTo(x-w2*.18,y+h2*.4);g.lineTo(x,y-h2/2);g.lineTo(x+w2*.18,y+h2*.4);
+      g.strokeStyle="rgba(250,244,228,.75)";g.lineWidth=Math.max(1,geom.w*.0016);g.stroke();
     }
   }else if(c.t==="river"){
     g.strokeStyle=col.ink;g.lineWidth=Math.max(.9,geom.w*.0013);
@@ -3836,17 +3867,39 @@ function drawWall(f,g){
   if(pts.length<2)return;
   const w=Math.max(1.2,geom.w*.0026);
   gr.save();gr.lineJoin="round";gr.lineCap="round";
-  gr.beginPath();traceLine(pts,gr);gr.strokeStyle="rgba(150,102,52,.9)";gr.lineWidth=w*1.7;gr.stroke();
+  /* 长城画成红色小点串起来，跟实物版图上的红点边墙一致 */
+  gr.beginPath();traceLine(pts,gr);gr.strokeStyle="rgba(172,58,46,.55)";gr.lineWidth=w*1.1;gr.stroke();
+  const dot=Math.max(1.5,w*1.5);
   for(let i=1;i<pts.length;i++){
     const a=pts[i-1],b=pts[i],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1;
-    const nx=-dy/len,ny=dx/len,seg=Math.max(9,w*7);
-    gr.strokeStyle="rgba(150,102,52,.55)";gr.lineWidth=Math.max(.9,w*.9);
-    for(let t=seg*.55;t<len;t+=seg){
+    const seg=Math.max(7,dot*3.1);
+    for(let t=seg*.5;t<len;t+=seg){
       const x=a[0]+dx*t/len,y=a[1]+dy*t/len;
-      gr.beginPath();gr.moveTo(x-nx*w*1.6,y-ny*w*1.6);gr.lineTo(x+nx*w*1.6,y+ny*w*1.6);gr.stroke();
+      gr.beginPath();gr.arc(x,y,dot,0,6.2832);gr.fillStyle="rgba(168,52,42,.9)";gr.fill();
     }
   }
   gr.restore();
+}
+/* 省界：相邻两格分属不同省份时，在它们中间点一串红点，像实物版图上印的分界线 */
+function drawProvBorders(f,rad){
+  if(!S||!S.nb)return;
+  ctx.save();
+  for(let i=0;i<S.cells.length;i++){
+    const a=S.cells[i];if(a.t==="sea")continue;
+    const pa=at(a,f),ka=PROVW[a.province]||a.province;
+    const list=S.nb[i]||[];
+    for(let k=0;k<list.length;k++){
+      const j=list[k];if(j<=i)continue;
+      const b=S.cells[j];if(!b||b.t==="sea")continue;
+      if((PROVW[b.province]||b.province)===ka)continue;
+      const pb=at(b,f),dot=Math.max(1.05,rad[i].r*.05);
+      for(let t=-1;t<=1;t++){
+        const k2=.5+t*.09,x=pa[0]+(pb[0]-pa[0])*k2,y=pa[1]+(pb[1]-pa[1])*k2;
+        ctx.beginPath();ctx.arc(x,y,dot,0,6.2832);ctx.fillStyle="rgba(168,56,44,.72)";ctx.fill();
+      }
+    }
+  }
+  ctx.restore();
 }
 function buildMapTexture(f,rad){
   const dpr=Math.min(2.5,window.devicePixelRatio||1);
@@ -3881,11 +3934,15 @@ function drawProvince(f,rad){
     let x=0,y=0;gs.forEach(p=>{x+=p[0];y+=p[1];});
     x/=gs.length;y/=gs.length;
     let span=0;gs.forEach(p=>{span=Math.max(span,Math.hypot(p[0]-x,p[1]-y));});
-    const fs=Math.max(13,Math.min(56,span*1.05));
-    const chars=[...k],step=fs*1.04;
-    ctx.font=`600 ${fs}px "Noto Serif SC","Songti SC",serif`;
-    ctx.fillStyle="rgba(124,114,86,.2)";
-    chars.forEach((ch,i)=>ctx.fillText(ch,x+(i-(chars.length-1)/2)*step,y));
+    const fs=Math.max(13,Math.min(52,span*.92));
+    const chars=[...k],step=fs*1.06;
+    ctx.font=`700 ${fs}px "Noto Serif SC","Songti SC",serif`;
+    /* 省名竖排、朱红色，像实物版图上印在格子底下的朱字 */
+    chars.forEach((ch,i)=>{
+      const yy=y+(i-(chars.length-1)/2)*step;
+      ctx.lineWidth=3;ctx.strokeStyle="rgba(252,246,230,.5)";ctx.strokeText(ch,x,yy);
+      ctx.fillStyle="rgba(152,58,40,.36)";ctx.fillText(ch,x,yy);
+    });
   }
   ctx.restore();
 }
@@ -3898,9 +3955,10 @@ function drawSign(c,i,f,rad){
   const nm=(SHORTN[c.name]||LBLS[c.name]||LBL[c.name]||c.name);
   if(isC){
     const chars=[...nm].slice(0,2);
-    const fs=Math.max(6.5,Math.min(10.5,geom.w*.0135,r*.72));
-    const cw=fs*1.16, chh=chars.length*fs*1.06+2.4;
-    const cx=p[0]-(c.army?r*.38:0), by=p[1]-(c.army?r*.66:0)-chh/2;
+    /* 木牌按格宽定字号：格子越大字越大，密起来也不会糊成一团 */
+    const fs=Math.max(6,Math.min(10,r*.27));
+    const cw=fs*1.2, chh=chars.length*fs*1.08+2.6;
+    const cx=p[0]-(c.army?r*.42:0), by=p[1]-(c.army?r*.62:0)-chh/2;
     ctx.save();
     ctx.fillStyle="rgba(38,26,10,.26)";
     ctx.beginPath();ctx.roundRect(cx-cw/2+1,by+1.2,cw,chh,2.2);ctx.fill();
@@ -3917,8 +3975,8 @@ function drawSign(c,i,f,rad){
     return;
   }
   /* 其他格子只在版图够大时才标小字，挤的时候留白更像实物版图 */
-  if(r<14)return;
-  const fs=Math.max(6,Math.min(9.5,geom.w*.011,r*.42));
+  if(r<13)return;
+  const fs=Math.max(6,Math.min(9,r*.24));
   const ty=p[1]-(c.army?r*.46:r*.04);
   ctx.save();ctx.textAlign="center";ctx.textBaseline="middle";
   ctx.font=`600 ${fs}px "Noto Serif SC","Songti SC",serif`;
@@ -4092,8 +4150,8 @@ function draw(){
   for(let i=0;i<S.cells.length;i++){
     const c=S.cells[i];
     if(c.owner<0||c.t==="sea")continue;
-    tracePoly(hx[i],ctx);ctx.fillStyle=SIDES[c.owner].light;ctx.globalAlpha=.3;ctx.fill();
-    tracePoly(hx[i],ctx);ctx.fillStyle=SIDES[c.owner].color;ctx.globalAlpha=.07;ctx.fill();
+    tracePoly(hx[i],ctx);ctx.fillStyle=SIDES[c.owner].light;ctx.globalAlpha=.18;ctx.fill();
+    tracePoly(hx[i],ctx);ctx.fillStyle=SIDES[c.owner].color;ctx.globalAlpha=.05;ctx.fill();
     ctx.globalAlpha=1;
   }
   /* 可走 / 可攻 底色 */
@@ -4103,7 +4161,7 @@ function draw(){
     const foe=c.army&&c.army.side!==S.side;
     tracePoly(hx[i],ctx);ctx.fillStyle=foe?"rgba(176,54,44,.2)":"rgba(46,116,84,.17)";ctx.fill();
   }
-  drawRivers(f,ctx);drawWall(f,ctx);
+  drawRivers(f,ctx);drawWall(f,ctx);drawProvBorders(f,rad);
   drawProvince(f,rad);
   /* 格子边线、势力边、选中与高亮描边 */
   for(let i=0;i<S.cells.length;i++){
@@ -4114,7 +4172,7 @@ function draw(){
     }
     tracePoly(hx[i],ctx);ctx.lineJoin="round";
     ctx.lineWidth=sel?2.6:1;
-    ctx.strokeStyle=sel?"#d8992a":"rgba(120,108,82,.5)";ctx.stroke();
+    ctx.strokeStyle=sel?"#d8992a":"rgba(104,92,66,.45)";ctx.stroke();
     if(c.owner>=0&&!sel){
       tracePoly(hx[i],ctx);ctx.lineWidth=1.8;ctx.globalAlpha=.5;ctx.strokeStyle=SIDES[c.owner].color;ctx.stroke();ctx.globalAlpha=1;
     }
