@@ -99,8 +99,8 @@ input{font-family:inherit;font-size:16px;padding:8px 10px;border-radius:8px;min-
 /* SECTION: hub 首页 */
 /* v7.39-hubscroll 手机能滑了：顶部对齐 + 子元素 margin:auto，内容超高时从最上面开始滚 */
 /* v7.39b 首页改用普通块级滚动：内容永远从顶部开始往下排，不可能再被居中裁掉 */
-.hub-mask{position:fixed;inset:0;z-index:72;display:none;overflow-y:auto;overflow-x:hidden;
-  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;
+/* v7.39d 首页改成随文档滚动的绝对定位层：夸克/UC 等内置浏览器对「固定层内滚动」支持很差，这样走浏览器自己的滚动 */
+.hub-mask{position:absolute;top:0;left:0;right:0;z-index:72;display:none;box-sizing:border-box;min-height:100%;
   padding:22px 18px 44px;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(44px + env(safe-area-inset-bottom));
   background:radial-gradient(900px 520px at 50% -6%, #fdf6e6 0%, transparent 65%),
     radial-gradient(760px 460px at 50% 120%, #efdfbc 0%, transparent 60%), #f3e9d2}
@@ -137,7 +137,7 @@ input{font-family:inherit;font-size:16px;padding:8px 10px;border-radius:8px;min-
   .hub-info b{font-size:17px;letter-spacing:2px}
 }
 /* SECTION: menu */
-.menu-mask{position:fixed;inset:0;z-index:70;display:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;  padding:18px 18px 42px;padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(42px + env(safe-area-inset-bottom));
+.menu-mask{position:absolute;top:0;left:0;right:0;z-index:70;display:none;box-sizing:border-box;min-height:100%;  padding:18px 18px 42px;padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(42px + env(safe-area-inset-bottom));
   background:radial-gradient(900px 520px at 50% -6%, #fdf6e6 0%, transparent 65%),
     radial-gradient(760px 460px at 50% 120%, #efdfbc 0%, transparent 60%), #f3e9d2}
 .menu-mask.show{display:block}
@@ -2851,8 +2851,9 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 /* v7.39c-hubtop 进首页/菜单一律从顶部开始，不再继承上次或恢复的滚动位置 */
 (function(){
   function nameOf(){ return (typeof myName==="string"&&myName)||""; }
-  function resetTop(el){ if(el){ try{ el.scrollTop = 0; el.scrollLeft = 0; }catch(e){} } }
+  function resetTop(el){ if(el){ try{ el.scrollTop = 0; el.scrollLeft = 0; }catch(e){} } try{ window.scrollTo(0,0); }catch(e){} }
   function fixTop(){
+    var nm=document.getElementById("nameMask"); if(nm&&nm.classList.contains("show")) return;
     var hub=document.getElementById("hubMask");
     if(hub&&hub.classList.contains("show")) resetTop(hub);
     var mm=document.getElementById("menuMask");
