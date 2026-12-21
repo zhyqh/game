@@ -98,13 +98,14 @@ input{font-family:inherit;font-size:16px;padding:8px 10px;border-radius:8px;min-
 /* SECTION: menu */
 /* SECTION: hub 首页 */
 /* v7.39-hubscroll 手机能滑了：顶部对齐 + 子元素 margin:auto，内容超高时从最上面开始滚 */
-.hub-mask{position:fixed;inset:0;z-index:72;display:none;align-items:flex-start;justify-content:center;
-  padding:calc(22px + env(safe-area-inset-top)) 18px 44px;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  overscroll-behavior:contain;touch-action:pan-y;
+/* v7.39b 首页改用普通块级滚动：内容永远从顶部开始往下排，不可能再被居中裁掉 */
+.hub-mask{position:fixed;inset:0;z-index:72;display:none;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;
+  padding:22px 18px 44px;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(44px + env(safe-area-inset-bottom));
   background:radial-gradient(900px 520px at 50% -6%, #fdf6e6 0%, transparent 65%),
     radial-gradient(760px 460px at 50% 120%, #efdfbc 0%, transparent 60%), #f3e9d2}
-.hub-mask.show{display:flex}
-.hub{width:100%;max-width:720px;margin:auto 0;text-align:center}
+.hub-mask.show{display:block}
+.hub{width:100%;max-width:720px;margin:0 auto;text-align:center}
 .hub-brand{font-size:clamp(28px,6vw,44px);letter-spacing:9px;color:#5a3d1e}
 .hub-slogan{margin-top:8px;font-size:13px;color:#8a7354;letter-spacing:3px}
 .hub-hang{width:120px;height:2px;margin:18px auto 22px;background:linear-gradient(90deg,transparent,#c9a25a,transparent)}
@@ -136,11 +137,11 @@ input{font-family:inherit;font-size:16px;padding:8px 10px;border-radius:8px;min-
   .hub-info b{font-size:17px;letter-spacing:2px}
 }
 /* SECTION: menu */
-.menu-mask{position:fixed;inset:0;z-index:70;display:none;align-items:flex-start;justify-content:center;  padding:calc(18px + env(safe-area-inset-top)) 18px 42px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
+.menu-mask{position:fixed;inset:0;z-index:70;display:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;  padding:18px 18px 42px;padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(42px + env(safe-area-inset-bottom));
   background:radial-gradient(900px 520px at 50% -6%, #fdf6e6 0%, transparent 65%),
     radial-gradient(760px 460px at 50% 120%, #efdfbc 0%, transparent 60%), #f3e9d2}
-.menu-mask.show{display:flex}
-.menu{width:100%;max-width:820px;margin:auto 0;text-align:center}
+.menu-mask.show{display:block}
+.menu{width:100%;max-width:820px;margin:0 auto;text-align:center}
 .menu .brand{font-size:clamp(34px,7vw,56px);letter-spacing:14px;color:#5a3d1e;margin-bottom:8px}
 .menu .slogan{font-size:clamp(13px,2.4vw,15px);color:#8a7354;letter-spacing:3px;margin-bottom:6px}
 .menu .hang{width:120px;height:2px;margin:16px auto 26px;background:linear-gradient(90deg,transparent,#c9a25a,transparent)}
@@ -2554,7 +2555,7 @@ function saveName(){
   if(pendingMode){const m=pendingMode;pendingMode=null;chooseMode(m);}
 }
 /* SECTION: 更新日志 */
-const CHANGELOG=[{v:"v7.39",date:"12-21 · 当前版本",cur:true,items:["修好手机端首页滑不动：合集列表改成可滚动、超高内容不再被裁掉顶部，一路能滑到最下面","开局菜单同样处理，小屏也不会卡在半截","作者署名从固定水印改成列表最后一行，不再压住卡片"]},
+const CHANGELOG=[{v:"v7.39",date:"12-21 · 当前版本",cur:true,items:["修好手机端首页滑不动：首页改成普通块级滚动（不再垂直居中），内容永远从最上面开始排，滑到顶能看到全部","开局菜单同样处理，小屏也不会卡在半截","作者署名从固定水印改成列表最后一行，不再压住卡片"]},
   {v:"v7.38",date:"12-21",cur:false,items:[ "联机对局多了一个「互动」键：右下角金漆小圆钮，点开就是互动面板——上面一排现成话（快点吧我等到花儿都谢了 / 这一手漂亮 / 再想想 / 手下留情啊 / 我不服再来一局 等），下面一行是输入框，可以自己打字发出去", "发出去的话会变成米黄纸面的小气泡，飘在屏幕下方（贴自己这一侧），房里的所有人都能看到，几秒后自动淡出；同一句话 0.7 秒内重复发送会提示「慢一点，别刷屏」，最多 40 字", "这次只做打字和现成话，没有扔番茄、扔鸡蛋这类道具：别的游戏一律不加投掷特效，斗地主里原有的番茄鸡蛋保持原样不删", "三国象棋主体（联机房里）、大富翁、飞行棋、双陆棋、五路夹挑棋、六博棋、斗地主七处全部可用；「互动」键只在联机房里出现，单机人机和本地对局不显示，不会挡住棋盘按钮", "三国象棋走自己的房间通道，房主收到消息会代为转发给房里其他人，所以房主、客人、观战席之间都能互相看见；子游戏沿用原有房间通道，靠发送者编号去重，自己发的不会重复显示两遍"]},
   {v:"v7.37",date:"12-21",cur:false,items:[ "联机房间可以踢人了：房主在房间座位表里，每个已经进房的客人名字旁边多了一颗小圆角红字「踢出」按钮，点一下就把那人请出房间，座位立刻空出来、状态条和「开始对局」同步更新（如 已就绪 1 / 2 → 已就绪 0 / 1）", "被踢的客人会立刻断线回开场页：弹提示「你已被房主踢出房间」，联机输入框重新出现，可以自己再输别的房码或新建房；之后房主这边的房间码广播他再也收不到", "「踢出」只在大厅（开局前）显示；已经开局的对局里不显示，避免下到一半把人踢走。被踢空出来的位置重新算作空位（电脑接管 / 空位 · 等朋友 / 电脑代打），新朋友可以再进房坐下", "大富翁、飞行棋、双陆棋、五路夹挑棋、六博棋、斗地主六款子游戏一起生效；房主自己那一行没有踢出按钮"]},
   {v:"v7.36",date:"12-21",cur:false,items:[ "六款子游戏的联机房间统一成三国象棋同款：房顶一串超大的房间码（奶黄底 + 金虚线框，字距拉开），下面一条状态条（「尚未准备，点下面的『准备』」/ 房主看到「已就绪 X / Y 位对手」），再下面一行一座位、虚线分隔（「红家 —— 你 · 千鹤（房主）」「青家 —— 小明 · 已准备」），底部是「准备 / 复制房间码」和「开始对局」", "房间码现在能复制了：点大号房间码或「复制房间码」按钮就把房码写进剪贴板并提示已复制，同时自动选中，手机长按 / 电脑右键也能直接复制（合集内嵌页里剪贴板不可用时退回到旧式复制）", "准备规则对齐象棋：房主不用准备，只有进房的客人点「准备 / 取消准备」；客人全都准备好后房主的「开始对局」才亮（未齐时按钮写明「等待 N 人准备」），且至少要有 1 位客人进房才能开局，空位由电脑接管；大富翁 / 飞行棋 / 斗地主 / 双陆棋 / 六博棋 / 五路夹挑棋一致", "进房后「加入房间」输入框与建房提示自动收起，只留房间码、状态条、座位表和按钮；点「返回」或重开设置窗后再点联机仍然回到房间视图", "大富翁、飞行棋、双陆棋、五路夹挑棋、六博棋、斗地主里座位名单与对局中的名字继续沿用合集里设置的真名（人机显示「你 · 名字 / 电脑·某家」，本地「玩家一…」，联机显示各自名字）"]},
@@ -2846,5 +2847,32 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   <button class="chip" data-chip="1">我不服，再来一局！</button>
   <button class="chip x" data-close="1">收起</button>
   <div class="row"><input id="sgChatIn" maxlength="40" placeholder="自己打字，输完点发送…" autocomplete="off"><button class="send" data-send="1">发送</button></div>
-</div></body>
+</div><script>
+/* v7.39c-hubtop 进首页/菜单一律从顶部开始，不再继承上次或恢复的滚动位置 */
+(function(){
+  function nameOf(){ return (typeof myName==="string"&&myName)||""; }
+  function resetTop(el){ if(el){ try{ el.scrollTop = 0; el.scrollLeft = 0; }catch(e){} } }
+  function fixTop(){
+    var hub=document.getElementById("hubMask");
+    if(hub&&hub.classList.contains("show")) resetTop(hub);
+    var mm=document.getElementById("menuMask");
+    if(mm&&mm.classList.contains("show")) resetTop(mm);
+  }
+  try{ if("scrollRestoration" in history) history.scrollRestoration="manual"; }catch(e){}
+  window.addEventListener("pageshow",function(){ setTimeout(fixTop,0); setTimeout(fixTop,120); });
+  window.addEventListener("load",function(){ setTimeout(fixTop,0); setTimeout(fixTop,120); });
+  if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",fixTop); } else { setTimeout(fixTop,0); }
+  function watch(id){
+    var el=document.getElementById(id);
+    if(el&&window.MutationObserver){
+      new MutationObserver(function(){ if(el.classList.contains("show")) resetTop(el); })
+        .observe(el,{attributes:true,attributeFilter:["class"]});
+    }
+  }
+  watch("hubMask"); watch("menuMask");
+  /* 只在进入/回到首页时复位，不打扰用户自己滚动 */
+  if(window.visualViewport){ try{ window.visualViewport.addEventListener("resize",function(){ setTimeout(fixTop,0); }); }catch(e){} }
+})();
+</script>
+</body>
 </html>
