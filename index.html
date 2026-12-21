@@ -202,6 +202,16 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
 .idea-entry{margin-top:10px}
 .hub-idea{margin-top:12px}
 .hub-credit{margin:18px 0 6px;font-size:11.5px;line-height:1.7;color:#9b8563;letter-spacing:.4px}
+/* v7.45 更新日志常驻底部：固定在屏幕底边，页面怎么滑都不会动它 */
+.hub-log{position:fixed;left:0;right:0;bottom:0;margin:0;box-sizing:border-box;padding:8px 14px calc(9px + env(safe-area-inset-bottom));
+  z-index:50;display:flex;justify-content:center;
+  background:linear-gradient(rgba(253,246,230,.88),rgba(243,227,196,.97));
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-top:1px solid #d9c49a;box-shadow:0 -4px 16px rgba(90,61,30,.1)}
+.hub-log button{display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:560px;min-height:0;padding:9px 16px;font-size:13.5px;letter-spacing:3px}
+.hub-log .logver{font-size:11.5px;letter-spacing:1px;color:#8a7354}
+.hub{padding-bottom:64px}
 .idea-entry button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:0;width:100%;
   padding:9px 18px;border-radius:12px;border:1px dashed #c9a25a;background:linear-gradient(#fffdf5,#f8edd6);
   color:#5a3d1e;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
@@ -436,7 +446,7 @@ button,.hub-game,.mode-card,.side-btn,.lv,.opt,[data-tap]{touch-action:manipulat
       </button>
     </div>
     <div class="idea-entry hub-idea"><button id="ideasBtn"><b>千鹤的奇思妙想</b><span>点子、半成品、还没成形的玩法都收在这儿</span></button></div>
-    <div class="log-entry hub-log"><button class="ghost" id="logBtn">更新日志</button></div>
+    <div class="log-entry hub-log"><button class="ghost" id="logBtn"><b>更新日志</b><span class="logver" id="logVer"></span></button></div>
     <div class="hub-credit">作者：zhy · 作者邮箱：zhonghaoyang0000@163.com</div>
   </div>
 </div>
@@ -510,7 +520,7 @@ button,.hub-game,.mode-card,.side-btn,.lv,.opt,[data-tap]{touch-action:manipulat
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v7.44 · 12-21</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v7.45 · 12-21</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -2484,6 +2494,9 @@ const nameViewCloseBtn=document.getElementById("nameViewClose");
 if(nameViewCloseBtn)bindTap(nameViewCloseBtn,()=>{document.getElementById("nameViewMask").classList.remove("show");});
 const nameViewMaskEl=document.getElementById("nameViewMask");
 if(nameViewMaskEl)maskBackdrop(nameViewMaskEl,()=>nameViewMaskEl.classList.remove("show"));
+/* v7.45 底部更新日志条：显示当前版本号 */
+(function(){try{const b=document.querySelector(".build");const v=document.getElementById("logVer");
+  if(b&&v){const m=(b.textContent||"").match(/v[\d.]+/);if(m)v.textContent=m[0]+" · 当前版本";}}catch(e){}})();
 const logBtn=document.getElementById("logBtn");
 if(logBtn)bindTap(logBtn,openLog);
 const logCloseBtn=document.getElementById("logClose");
@@ -2555,7 +2568,8 @@ function saveName(){
   if(pendingMode){const m=pendingMode;pendingMode=null;chooseMode(m);}
 }
 /* SECTION: 更新日志 */
-const CHANGELOG=[{v:"v7.44",date:"12-21 · 当前版本",cur:true,items:["照实体盘把跑道改成 6 格同色：原来只有 5 格，现在跑道口那一格也染成同色，四条跑道（红/黄/蓝/绿）都是从边上一路 6 格同色通到中心","规则说明同步改写为「跑道 6 格同色」；走法、同色跳、航道飞、撞子规则一点没变","跑道格凑齐 6 格后，看盘面就能直接数出自己的跑道还剩几格"]},
+const CHANGELOG=[{v:"v7.45",date:"12-21 · 当前版本",cur:true,items:["更新日志钉在屏幕最底下了：首页怎么上下滑，这条都不会跟着动，也不会被卡片挤掉或盖住","底栏右边顺带显示当前版本号（v7.45 · 当前版本），点一下照旧打开完整的更新日志","内容区底部多留了一块空，最后一张卡片和作者署名不会再被底栏压住"]},
+  {v:"v7.44",date:"12-21",cur:false,items:["照实体盘把跑道改成 6 格同色：原来只有 5 格，现在跑道口那一格也染成同色，四条跑道（红/黄/蓝/绿）都是从边上一路 6 格同色通到中心","规则说明同步改写为「跑道 6 格同色」；走法、同色跳、航道飞、撞子规则一点没变","跑道格凑齐 6 格后，看盘面就能直接数出自己的跑道还剩几格"]},
   {v:"v7.43",date:"12-21",cur:false,items:["白缝一步到位加宽到 3.4%（原来 2.6%）：跑道上每一格都是独立的小方块，横着那三排之间隔着一条比格子还宽的白道，再也不会并排连成一片","格子小了，格子里的白圆点放大到 52%（终点跑道 48%），颜色和白点都还看得清；飞机棋子 3.5%，摆在格子上仍然醒目","棋盘最大宽度放到 620px，桌面和横屏更舒展"]},
   {v:"v7.42",date:"12-21",cur:false,items:["再把跑道格子之间的白线加宽：1.25% → 2.6%，原来三排挤在一起的格子现在每排之间都有一条明显的白缝，手机上也一眼数得清","白圆点和飞机棋子跟着缩小一点（圆点 42%/38%、棋子 3.8%），配合更宽的白缝，整盘透气很多","棋盘最大宽度从 560 放宽到 600px，横屏和平板上能铺得更开"]},
   {v:"v7.41",date:"12-21",cur:false,items:["飞行棋盘面不再挤：格子之间的白缝从 0.55% 放宽到 1.25%，一格一格分得开，跑道看着透气多了","四个机场从 5×5 缩小成 4×4 并往里收，四周留出白边，不再顶着跑道；机场里的 4 架飞机改按机场实际方块定位（2×2 摆好，家名放在机场底部中间），不会再有飞机压到机场边框外"]},
