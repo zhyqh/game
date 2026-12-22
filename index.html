@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{if(/Quark|UCBrowser|UCWEB/i.test(navigator.userAgent))document.documentElement.className+=" qk";}catch(e){}</script>
 <title>三国象棋 · 魏蜀吴三方对弈</title>
 <script src="https://fastly.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
 <script src="https://fastly.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" crossorigin="anonymous"></script>
@@ -28,6 +29,11 @@
 <style>
 /* SECTION: base */
 *{box-sizing:border-box;margin:0;padding:0}
+/* v7.47 夸克/UC 把网页画到状态栏下面（Android 上 env(safe-area-inset-top) 又是 0），
+   给这两家单独补一条顶边安全区，别的浏览器一律 0 */
+:root{--qh-top:0px}
+html.qk{--qh-top:34px}
+.qk .wrap{padding-top:calc(var(--qh-top) + 12px)}
 html,body{width:100%}
 body{
   font-family:"Kaiti SC","STKaiti","KaiTi","Noto Serif SC","Songti SC",serif;
@@ -35,7 +41,7 @@ body{
     radial-gradient(1200px 600px at 20% -10%, #f9f1dd 0%, transparent 60%),
     radial-gradient(900px 500px at 110% 110%, #efe2c4 0%, transparent 55%),
     #f3e9d2;
-  color:#4a3b28;min-height:100vh;-webkit-text-size-adjust:100%;overscroll-behavior-y:contain;
+  color:#4a3b28;-webkit-text-size-adjust:100%;overscroll-behavior-y:contain;
 }
 .wrap{max-width:1180px;margin:0 auto;padding:14px 14px 30px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 /* SECTION: header */
@@ -101,7 +107,7 @@ input{font-family:inherit;font-size:16px;padding:8px 10px;border-radius:8px;min-
 /* v7.39b 首页改用普通块级滚动：内容永远从顶部开始往下排，不可能再被居中裁掉 */
 /* v7.39d 首页改成随文档滚动的绝对定位层：夸克/UC 等内置浏览器对「固定层内滚动」支持很差，这样走浏览器自己的滚动 */
 .hub-mask{position:absolute;top:0;left:0;right:0;z-index:72;display:none;box-sizing:border-box;min-height:100%;
-  padding:22px 18px 44px;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(44px + env(safe-area-inset-bottom));
+  padding:22px 18px 44px;padding-top:calc(22px + var(--qh-top) + env(safe-area-inset-top));padding-bottom:calc(44px + env(safe-area-inset-bottom));
   background:radial-gradient(900px 520px at 50% -6%, #fdf6e6 0%, transparent 65%),
     radial-gradient(760px 460px at 50% 120%, #efdfbc 0%, transparent 60%), #f3e9d2}
 .hub-mask.show{display:block}
@@ -113,6 +119,7 @@ input{font-family:inherit;font-size:16px;padding:8px 10px;border-radius:8px;min-
 .hub-game{display:flex;align-items:center;gap:16px;width:100%;padding:16px 18px;border-radius:16px;
   border:1px solid #d9c49a;background:#fffaf0;box-shadow:0 4px 16px rgba(90,61,30,.1);
   cursor:pointer;text-align:left;transition:transform .12s ease,box-shadow .12s ease}
+.hub-game,.hub-foot button,.hub-log button,#ideasBtn{touch-action:manipulation}
 .hub-game:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(90,61,30,.18);border-color:#c9a25a}
 .hub-cover{flex:0 0 62px;height:62px;border-radius:14px;display:grid;place-items:center;
   background:linear-gradient(160deg,#f6e2b4,#e3c282);border:1px solid #c9a25a;
@@ -137,7 +144,7 @@ input{font-family:inherit;font-size:16px;padding:8px 10px;border-radius:8px;min-
   .hub-info b{font-size:17px;letter-spacing:2px}
 }
 /* SECTION: menu */
-.menu-mask{position:absolute;top:0;left:0;right:0;z-index:70;display:none;box-sizing:border-box;min-height:100%;  padding:18px 18px 42px;padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:calc(42px + env(safe-area-inset-bottom));
+.menu-mask{position:absolute;top:0;left:0;right:0;z-index:70;display:none;box-sizing:border-box;min-height:100%;  padding:18px 18px 42px;padding-top:calc(18px + var(--qh-top) + env(safe-area-inset-top));padding-bottom:calc(42px + env(safe-area-inset-bottom));
   background:radial-gradient(900px 520px at 50% -6%, #fdf6e6 0%, transparent 65%),
     radial-gradient(760px 460px at 50% 120%, #efdfbc 0%, transparent 60%), #f3e9d2}
 .menu-mask.show{display:block}
@@ -275,7 +282,7 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
 .ver-back{position:fixed;right:12px;bottom:14px;z-index:96;min-height:0;padding:10px 16px;border-radius:999px;
   border:1px solid #b8862f;background:#fff3d6;color:#5a3d1e;font-size:13px;letter-spacing:1px;box-shadow:0 6px 18px rgba(60,40,10,.25)}
 /* SECTION: 内嵌游戏宿主（大富翁） */
-.erhan-page{position:fixed;inset:0;z-index:70;background:#1c1a16;display:none;flex-direction:column}
+.erhan-page{position:fixed;inset:0;z-index:70;background:#1c1a16;display:none;flex-direction:column;padding-top:var(--qh-top)}
 .erhan-page.show{display:flex}
 .erhan-bar{flex:0 0 44px;height:44px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#141210;border-bottom:1px solid #4a4236;color:#e8e2d2}
 .erhan-bar button{height:30px;padding:0 14px;border-radius:15px;border:1px solid #4a4236;background:#221f1a;color:#e8e2d2;font:inherit;font-size:13px;cursor:pointer}
@@ -520,7 +527,7 @@ button,.hub-game,.mode-card,.side-btn,.lv,.opt,[data-tap]{touch-action:manipulat
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v7.46 · 12-21</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v7.48 · 12-22</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -710,29 +717,32 @@ window.addEventListener("unhandledrejection",e=>{
    「一进菜单就自动弹窗」是浏览器在界面切换后补发的那一下 click 落到刚露出的按钮上——
    补发的 click 有个特征：这个元素从来没有被按下过。所以只认「按下过才接 click」，
    不看时间窗口，慢机型 click 迟到一秒也不会误伤真实点击。 */
+/* v7.48 点击重写：不再用「pointerdown 有没有触发过」来判真假点击——
+   夸克/UC 里那套判断会把真的点击当成补发的 click 丢掉，表现就是「点了没反应」。
+   现在：手指抬起时按位移判断是不是一次点击（超过 18px 就算滑动，不触发），
+   click 继续兜底（鼠标、以及不认 touch 事件的浏览器），600ms 内重复的只算一次。 */
 function bindTap(el,fn){
   if(!el)return;
-  const hasPtr=!!window.PointerEvent;   /* 极老的浏览器没有指针事件，只能靠 click，这时不做「按下过」判断 */
-  const go=ev=>{
+  let sx=0,sy=0,st=0,lastFire=0;
+  const fire=ev=>{
     const t=Date.now();
-    if(t-(el.__tapAt||0)<450)return;
-    el.__tapAt=t;
+    if(t-lastFire<600)return;
+    lastFire=t;
     try{fn(ev);}catch(err){showErr("点击出错："+err.message);}
   };
-  el.addEventListener("pointerdown",()=>{el.__pdAt=Date.now();el.__doneAt=0;});
-  el.addEventListener("pointerup",ev=>{
-    if(ev&&ev.pointerType==="mouse")return;   /* 鼠标交给 click，避免一次点击跑两遍 */
-    el.__pdAt=Date.now();el.__doneAt=Date.now();
-    go(ev);
-  });
-  el.addEventListener("click",ev=>{
-    const t=Date.now();
-    const done=el.__doneAt||0, armed=!!el.__pdAt;
-    el.__doneAt=0;el.__pdAt=0;
-    if(done&&t-done<2000)return;              /* 这一次手势 pointerup 已经处理过了 */
-    if(!armed&&ev.detail>0&&hasPtr)return;    /* 没按下过＝切换界面时补发的 click，丢掉 */
-    go(ev);
-  });
+  el.addEventListener("touchstart",ev=>{
+    const t=ev.touches&&ev.touches[0]; if(!t)return;
+    sx=t.clientX; sy=t.clientY; st=Date.now();
+  },{passive:true});
+  el.addEventListener("touchend",ev=>{
+    if(!st)return;
+    const dur=Date.now()-st; st=0;
+    const t=ev.changedTouches&&ev.changedTouches[0];
+    const moved=t?Math.max(Math.abs(t.clientX-sx),Math.abs(t.clientY-sy)):0;
+    if(dur>1200||moved>18)return;             /* 长按或滑动：不算点击 */
+    fire(ev);
+  },{passive:true});
+  el.addEventListener("click",ev=>{ fire(ev); });
 }
 /* 点遮罩空白处关闭：同样只认「真的在遮罩上按下过」的那一下，
    否则切换瞬间补发的 click 会直接把刚弹出来的窗关掉（联机点不进去就是这么来的） */
@@ -2568,7 +2578,9 @@ function saveName(){
   if(pendingMode){const m=pendingMode;pendingMode=null;chooseMode(m);}
 }
 /* SECTION: 更新日志 */
-const CHANGELOG=[{v:"v7.46",date:"12-21 · 当前版本",cur:true,items:["飞行棋棋盘的白缝回退一档：从 3.4% 收紧到 2.6%，格子重新变大、同一排的格子又能连成整块看清","跑道 6 格同色、四角机场、棋子样式都没动，只是间距回调"]},
+const CHANGELOG=[{v:"v7.48",date:"12-22 · 当前版本",cur:true,items:["修夸克/UC「点卡片没反应」：原来靠 pointerdown 有没有触发来判断「真点击还是补发的 click」，夸克里会把真点击当成补发的丢掉，现在改成按手指抬起时的位移判断（超过 18px 算滑动），click 只做兜底","卡片和按钮加了 touch-action:manipulation，去掉手机上双击缩放的 300ms 等待","打开游戏时顺手把宿主页强制显示一次，避免个别浏览器 display 切换没跟上","点卡片会先冒一句「正在打开…」，方便看出是点击没生效还是页面没打开"]},
+  {v:"v7.47",date:"12-22",cur:false,items:["修夸克浏览器「上面一截被状态栏吃掉、明明到顶了却滚不动」：夸克/UC 会把网页画到状态栏下面，给它单独补 34px 顶部安全区，其它浏览器不受影响","顺手去掉了首页在地址栏收放时自动 `scrollTo(0,0)` 的逻辑，这一下正是把顶栏顶飞的元凶","body 的 `min-height:100vh` 也去掉了，页面高度重新由内容决定"]},
+  {v:"v7.46",date:"12-21",cur:false,items:["飞行棋棋盘的白缝回退一档：从 3.4% 收紧到 2.6%，格子重新变大、同一排的格子又能连成整块看清","跑道 6 格同色、四角机场、棋子样式都没动，只是间距回调"]},
   {v:"v7.45",date:"12-21",cur:false,items:["更新日志钉在屏幕最底下了：首页怎么上下滑，这条都不会跟着动，也不会被卡片挤掉或盖住","底栏右边顺带显示当前版本号（v7.45 · 当前版本），点一下照旧打开完整的更新日志","内容区底部多留了一块空，最后一张卡片和作者署名不会再被底栏压住"]},
   {v:"v7.44",date:"12-21",cur:false,items:["照实体盘把跑道改成 6 格同色：原来只有 5 格，现在跑道口那一格也染成同色，四条跑道（红/黄/蓝/绿）都是从边上一路 6 格同色通到中心","规则说明同步改写为「跑道 6 格同色」；走法、同色跳、航道飞、撞子规则一点没变","跑道格凑齐 6 格后，看盘面就能直接数出自己的跑道还剩几格"]},
   {v:"v7.43",date:"12-21",cur:false,items:["白缝一步到位加宽到 3.4%（原来 2.6%）：跑道上每一格都是独立的小方块，横着那三排之间隔着一条比格子还宽的白道，再也不会并排连成一片","格子小了，格子里的白圆点放大到 52%（终点跑道 48%），颜色和白点都还看得清；飞机棋子 3.5%，摆在格子上仍然醒目","棋盘最大宽度放到 620px，桌面和横屏更舒展"]},
@@ -2745,6 +2757,8 @@ const DDZ_DOC = "\u003C!DOCTYPE html>\r\n\u003Chtml lang=\"zh-CN\">\r\n\u003Chea
       if(!page)return;
       if(frame&&!frame.hasAttribute("srcdoc"))frame.setAttribute("srcdoc",doc);
       page.classList.add("show");
+      try{ showTip("正在打开…"); }catch(e){}
+      setTimeout(function(){ try{ if(getComputedStyle(page).display==="none")page.style.display="flex"; }catch(e){} },30);
             ["menuMask","nameMask","nameViewMask","setupMask","lobbyMask","overMask","rulesMask"].forEach(function(id){var el=document.getElementById(id); if(el)el.classList.remove("show");});
       if(hub)hub.classList.remove("show");
       if(frame){
@@ -2892,7 +2906,6 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   }
   watch("hubMask"); watch("menuMask");
   /* 只在进入/回到首页时复位，不打扰用户自己滚动 */
-  if(window.visualViewport){ try{ window.visualViewport.addEventListener("resize",function(){ setTimeout(fixTop,0); }); }catch(e){} }
 })();
 </script>
 </body>
