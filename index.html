@@ -5,25 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(/Quark|UCBrowser|UCWEB/i.test(navigator.userAgent))document.documentElement.className+=" qk";}catch(e){}</script>
 <title>三国象棋 · 魏蜀吴三方对弈</title>
-<script src="https://fastly.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
-<script src="https://fastly.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" crossorigin="anonymous"></script>
 <script>
-/* SECTION: 库兜底（联机库没拉到就换镜像，别让联机按钮点不动） */
+/* v7.49 联机库（PeerJS / MQTT）原来是 <head> 里的同步外链，国内拉 jsdelivr 常常卡住几十秒，
+   卡住期间后面所有内联脚本都不执行 —— 页面看着正常，但点卡片没反应、版本号也不显示。
+   现在改成异步 + 多镜像重试，一个都不影响页面启动。 */
 (function(){
-  var OPEN="<scr"+"ipt src='", CLOSE="' crossorigin='anonymous'><\/scr"+"ipt>";
-  var srcs=[
-    ["Peer","https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js","https://cdn.staticfile.org/peerjs/1.5.4/peerjs.min.js"],
-    ["mqtt","https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js","https://cdn.staticfile.org/mqtt/5.10.1/mqtt.min.js"]
-  ];
-  for(var i=0;i<srcs.length;i++){
-    if(window[srcs[i][0]])continue;
-    for(var j=1;j<srcs[i].length;j++){
-      try{
-        document.write(OPEN+srcs[i][j]+CLOSE);
-        if(window[srcs[i][0]])break;
-      }catch(e){}
-    }
+  var CH={
+    Peer:["https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js",
+          "https://fastly.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js",
+          "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"],
+    mqtt:["https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js",
+          "https://fastly.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js",
+          "https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"]
+  };
+  var W={Peer:[],mqtt:[]};
+  function flush(n){ var a=W[n]||[]; W[n]=[]; for(var i=0;i<a.length;i++){ try{a[i]();}catch(e){} } }
+  function tryLoad(n,i){
+    if(window[n]){ flush(n); return; }
+    var list=CH[n]||[];
+    if(i>=list.length){ setTimeout(function(){ tryLoad(n,0); },15000); return; }
+    var sc=document.createElement("script");
+    sc.async=true; sc.crossOrigin="anonymous"; sc.src=list[i];
+    sc.onload=function(){ if(window[n])flush(n); else tryLoad(n,i+1); };
+    sc.onerror=function(){ try{sc.parentNode.removeChild(sc);}catch(e){} tryLoad(n,i+1); };
+    (document.head||document.documentElement).appendChild(sc);
   }
+  window.QH_LIB={
+    ready:function(n){ return typeof window[n]!=="undefined"; },
+    ensure:function(n,cb){ if(window[n]){ if(cb)cb(true); return; } (W[n]=W[n]||[]).push(function(){ if(cb)cb(!!window[n]); }); },
+    start:function(){ tryLoad("Peer",0); tryLoad("mqtt",0); }
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",window.QH_LIB.start);
+  else window.QH_LIB.start();
 })();
 </script>
 <style>
@@ -35,6 +48,7 @@
 html.qk{--qh-top:34px}
 .qk .wrap{padding-top:calc(var(--qh-top) + 12px)}
 html,body{width:100%}
+html{overflow-x:hidden}
 body{
   font-family:"Kaiti SC","STKaiti","KaiTi","Noto Serif SC","Songti SC",serif;
   background:
@@ -527,7 +541,7 @@ button,.hub-game,.mode-card,.side-btn,.lv,.opt,[data-tap]{touch-action:manipulat
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v7.48 · 12-22</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v7.49 · 12-22</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -1658,7 +1672,12 @@ function peerOk(){
   return chan==="bus" ? typeof mqtt!=="undefined" : typeof Peer!=="undefined";
 }
 function hostCreate(){
-  if(!peerOk()){document.getElementById("lobbyErr").textContent="联机库未加载，请检查网络后刷新重试。";return;}
+  if(!peerOk()){
+    var e0=document.getElementById("lobbyErr");
+    e0.textContent="联机组件还在下载，稍等两秒再点一次…";
+    if(window.QH_LIB)QH_LIB.ensure(chan==="bus"?"mqtt":"Peer",function(){ var e1=document.getElementById("lobbyErr"); if(e1&&peerOk())e1.textContent="联机组件已就绪，可以点「创建房间」了"; });
+    return;
+  }
   const code=randCode();
   const err=document.getElementById("lobbyErr");
   err.textContent="正在创建房间…";
@@ -2578,7 +2597,8 @@ function saveName(){
   if(pendingMode){const m=pendingMode;pendingMode=null;chooseMode(m);}
 }
 /* SECTION: 更新日志 */
-const CHANGELOG=[{v:"v7.48",date:"12-22 · 当前版本",cur:true,items:["修夸克/UC「点卡片没反应」：原来靠 pointerdown 有没有触发来判断「真点击还是补发的 click」，夸克里会把真点击当成补发的丢掉，现在改成按手指抬起时的位移判断（超过 18px 算滑动），click 只做兜底","卡片和按钮加了 touch-action:manipulation，去掉手机上双击缩放的 300ms 等待","打开游戏时顺手把宿主页强制显示一次，避免个别浏览器 display 切换没跟上","点卡片会先冒一句「正在打开…」，方便看出是点击没生效还是页面没打开"]},
+const CHANGELOG=[{v:"v7.49",date:"12-22 · 当前版本",cur:true,items:["真正的病根找到了：页面 head 里有两段同步外链（PeerJS / MQTT，jsdelivr），国内手机网络经常卡在下载上，卡多久页面脚本就多久不执行——卡片点了没反应、底栏版本号是空的、夸克顶部也没让出状态栏，全是这一条引起的","改成异步加载 + 三个镜像依次重试，页面先跑起来，联机库在后台慢慢下；缺库时点建房会提示「还在下载，稍等两秒再点」","加了 html{overflow-x:hidden}，防止个别浏览器把页面横向撑开导致右边被裁"]},
+  {v:"v7.48",date:"12-22",cur:false,items:["修夸克/UC「点卡片没反应」：原来靠 pointerdown 有没有触发来判断「真点击还是补发的 click」，夸克里会把真点击当成补发的丢掉，现在改成按手指抬起时的位移判断（超过 18px 算滑动），click 只做兜底","卡片和按钮加了 touch-action:manipulation，去掉手机上双击缩放的 300ms 等待","打开游戏时顺手把宿主页强制显示一次，避免个别浏览器 display 切换没跟上","点卡片会先冒一句「正在打开…」，方便看出是点击没生效还是页面没打开"]},
   {v:"v7.47",date:"12-22",cur:false,items:["修夸克浏览器「上面一截被状态栏吃掉、明明到顶了却滚不动」：夸克/UC 会把网页画到状态栏下面，给它单独补 34px 顶部安全区，其它浏览器不受影响","顺手去掉了首页在地址栏收放时自动 `scrollTo(0,0)` 的逻辑，这一下正是把顶栏顶飞的元凶","body 的 `min-height:100vh` 也去掉了，页面高度重新由内容决定"]},
   {v:"v7.46",date:"12-21",cur:false,items:["飞行棋棋盘的白缝回退一档：从 3.4% 收紧到 2.6%，格子重新变大、同一排的格子又能连成整块看清","跑道 6 格同色、四角机场、棋子样式都没动，只是间距回调"]},
   {v:"v7.45",date:"12-21",cur:false,items:["更新日志钉在屏幕最底下了：首页怎么上下滑，这条都不会跟着动，也不会被卡片挤掉或盖住","底栏右边顺带显示当前版本号（v7.45 · 当前版本），点一下照旧打开完整的更新日志","内容区底部多留了一块空，最后一张卡片和作者署名不会再被底栏压住"]},
