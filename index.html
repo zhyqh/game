@@ -244,11 +244,14 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
 /* v7.45 更新日志常驻底部：固定在屏幕底边，页面怎么滑都不会动它 */
 .hub-log{position:fixed;left:0;right:0;bottom:0;margin:0;box-sizing:border-box;padding:8px 14px calc(9px + env(safe-area-inset-bottom));
   z-index:50;display:flex;justify-content:center;
-  background:linear-gradient(rgba(253,246,230,.88),rgba(243,227,196,.97));
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  border-top:1px solid #d9c49a;box-shadow:0 -4px 16px rgba(90,61,30,.1)}
-.hub-log button{display:flex;align-items:center;justify-content:center;gap:10px;
-  width:100%;max-width:560px;min-height:0;padding:9px 16px;font-size:13.5px;letter-spacing:3px}
+  background:transparent;border-top:0;box-shadow:none;pointer-events:none}
+/* v7.52 底栏背景透明：只留一颗浮着的「更新日志」小药丸 */
+.hub-log button{display:flex;align-items:center;justify-content:center;gap:10px;pointer-events:auto;
+  width:100%;max-width:560px;min-height:0;padding:9px 16px;font-size:13.5px;letter-spacing:3px;
+  border:1px solid #d9c49a;border-radius:12px;
+  background:linear-gradient(rgba(255,251,241,.95),rgba(247,236,211,.95));
+  box-shadow:0 4px 14px rgba(90,61,30,.14);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .hub-log .logver{font-size:11.5px;letter-spacing:1px;color:#8a7354}
 .hub{padding-bottom:64px}
 .idea-entry button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:0;width:100%;
@@ -582,7 +585,7 @@ button,.hub-game,.mode-card,.side-btn,.lv,.opt,[data-tap]{touch-action:manipulat
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v7.51 · 12-22</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v7.52 · 12-22</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -2638,7 +2641,9 @@ function saveName(){
   if(pendingMode){const m=pendingMode;pendingMode=null;chooseMode(m);}
 }
 /* SECTION: 更新日志 */
-const CHANGELOG=[{v:"v7.51",date:"12-22 · 当前版本",cur:true,items:[
+const CHANGELOG=[{v:"v7.52",date:"12-22 · 当前版本",cur:true,items:[
+  "底部「更新日志」那条米黄底色去掉：底栏整条改成透明，只留一颗浮着的纸色小药丸，滚动到哪儿都不会再压住一条色块"
+]},{v:"v7.51",date:"12-22",cur:false,items:[
   "手机端整体收紧：字号、留白、按钮统一收一档，一屏能多看到一两个游戏",
   "顶部黑条改细：44px 黑条换成 30px 米黄纸色细条，只留「← 合集」和游戏名",
   "首页卡片变小：封面 40px、标题 15px、间距收紧",
