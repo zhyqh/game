@@ -260,7 +260,7 @@ footer{margin-top:18px;font-size:12.5px;color:#9b8563;text-align:center;letter-s
 .idea-entry button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(90,61,30,.14)}
 .idea-entry b{font-size:14px;letter-spacing:3px;font-weight:700}
 .idea-entry span{font-size:11.5px;color:#8a7354;letter-spacing:.5px}
-.credit{position:fixed;left:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:74;display:none;
+.credit{position:fixed;left:10px;bottom:calc(60px + env(safe-area-inset-bottom));z-index:74;display:none;
   flex-direction:column;gap:1px;font-size:11px;line-height:1.55;color:#8a7354;letter-spacing:.4px;
   pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.75)}
 .menu-mask.show ~ .credit{display:flex}
@@ -652,6 +652,9 @@ input:focus,input:focus-visible{outline:none !important;border-color:#c9a25a !im
 </style>
 </head>
 <body>
+
+
+
 <div class="wrap">
   <!-- SECTION: header -->
   <header>
@@ -697,7 +700,7 @@ input:focus,input:focus-visible{outline:none !important;border-color:#c9a25a !im
     <div class="hub-hero">
       <span class="hub-seal">鹤</span>
       <span class="ht"><span class="hub-brand">千鹤游戏合集</span><span class="hub-slogan">一个人慢慢做的小游戏 · 七款 · 全是手写单文件</span></span>
-      <span class="hub-ver">v8.3</span>
+      <span class="hub-ver">v8.4</span>
     </div>
     <div class="hub-filters" id="hubFilters">
       <button class="chip on" data-cat="all">全部 · 7</button>
@@ -811,7 +814,7 @@ input:focus,input:focus-visible{outline:none !important;border-color:#c9a25a !im
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.3 · 12-22</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.4 · 12-22</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -959,6 +962,7 @@ input:focus,input:focus-visible{outline:none !important;border-color:#c9a25a !im
 
 
 <script>
+;(function(){
 "use strict";
 /* 出错不静默：任何脚本错误都弹提示，方便定位 */
 function showErr(msg){
@@ -2867,7 +2871,7 @@ function saveName(){
   if(pendingMode){const m=pendingMode;pendingMode=null;chooseMode(m);}
 }
 /* SECTION: 更新日志 */
-const CHANGELOG=[{v:"v8.3",date:"12-22 · 当前版本",cur:true,items:["顶栏终于有颜色了：换成墨底金字的细牌面（30px），顶端一道朱红细线、下沿一道金线，和封面卡片同一套玄金调，手机状态栏那块也一起铺满","顶栏里的「← 游戏合集」改成金边透明胶囊、米黄字，标题也用米黄，不再是一行看不出层次的灰字","开场页不再头重脚轻：标题、说明、模式列表整块在屏幕里居中，下面不再是一大片空纸","模式行右侧的说明文字提亮（之前深棕压在墨底上几乎看不清）"]},{v:"v8.2",date:"12-22",cur:false,items:["顶栏不再是「一块没颜色的空纸」：整条改成米黄牌面（顶端压 2px 朱红细线、下沿金线 + 极浅投影），并且把颜色铺满状态栏那 34px，手机顶部不再露白","顶栏按钮改成实心纸白胶囊 + 金边，标题字色加深一档，跟下面的纸面拉开层次","斗地主手牌收到 31×44、叠距 17px：二十张牌也在一屏内居中排开，不再左右被屏幕切掉半张"]},{v:"v8.1",date:"12-22",cur:false,items:["内页二级菜单（开场选模式）统一到新皮肤：标题带朱红短竖、说明改小字、模式从纸色大卡换成墨底金线的行卡","六款子游戏顶部改成「返回 / 标题 / 互动」一行网格排布，说明文字另起一行——之前手机上会竖向堆成三大块","面板、按钮、玩家列表、战报、牌桌、扑克牌全部换成细描边 + 小圆角 + 极浅投影，主按钮改墨色底米黄字","象棋页与宿主顶栏同步：顶栏降到 28px 半透明，军情 / 帐令 / 战报与「回合」条一并收细","背景统一成合集首页那套：纸色 + 26px 极淡格线 + 双层暖光，内外页不再一个亮一个白"]},{v:"v8.0",date:"12-22",cur:false,items:["首页整页重做：参考 Poki / CrazyGames / 4399 / 17yy 等二十多个小游戏站，改成「封面网格」——每款一张手绘 SVG 墨金封面，名字压在封面底部","加了分类筛选条：全部 7 / 棋类 4 / 骰子 2 / 牌类 1，点一下只留这一类","版式重排：左侧朱红「鹤」印章 + 标题 + 版本胶囊，两列方格（宽屏三列），卡片高度一致、留白更匀","纸张背景加了极淡的格线与双层暖光，标题字距收紧，底部「更新日志」药丸再缩一档"]},{v:"v7.52",date:"12-22",cur:false,items:[
+const CHANGELOG=[{v:"v8.4",date:"12-22 · 当前版本",cur:true,items:["夸克里点封面没反应的根因找到了：主脚本顶层声明的 mode 和夸克往页面里注入的脚本撞了名字，整块脚本在解析阶段就被丢掉，所有点击绑定等于没注册——页面看着完全正常，但哪儿都点不动", "修法：把整个主脚本包进一个立即执行函数，顶层变量全部变成函数内私有，注入脚本再抢名字也撞不到；玩法、界面、布局一行没改", "顺手把「顶栏有颜色」这版确认下来：墨底金字细牌面、开场页整块居中、斗地主二十张手牌不切边"]},{v:"v8.3",date:"12-22",cur:false,items:["顶栏终于有颜色了：换成墨底金字的细牌面（30px），顶端一道朱红细线、下沿一道金线，和封面卡片同一套玄金调，手机状态栏那块也一起铺满","顶栏里的「← 游戏合集」改成金边透明胶囊、米黄字，标题也用米黄，不再是一行看不出层次的灰字","开场页不再头重脚轻：标题、说明、模式列表整块在屏幕里居中，下面不再是一大片空纸","模式行右侧的说明文字提亮（之前深棕压在墨底上几乎看不清）"]},{v:"v8.2",date:"12-22",cur:false,items:["顶栏不再是「一块没颜色的空纸」：整条改成米黄牌面（顶端压 2px 朱红细线、下沿金线 + 极浅投影），并且把颜色铺满状态栏那 34px，手机顶部不再露白","顶栏按钮改成实心纸白胶囊 + 金边，标题字色加深一档，跟下面的纸面拉开层次","斗地主手牌收到 31×44、叠距 17px：二十张牌也在一屏内居中排开，不再左右被屏幕切掉半张"]},{v:"v8.1",date:"12-22",cur:false,items:["内页二级菜单（开场选模式）统一到新皮肤：标题带朱红短竖、说明改小字、模式从纸色大卡换成墨底金线的行卡","六款子游戏顶部改成「返回 / 标题 / 互动」一行网格排布，说明文字另起一行——之前手机上会竖向堆成三大块","面板、按钮、玩家列表、战报、牌桌、扑克牌全部换成细描边 + 小圆角 + 极浅投影，主按钮改墨色底米黄字","象棋页与宿主顶栏同步：顶栏降到 28px 半透明，军情 / 帐令 / 战报与「回合」条一并收细","背景统一成合集首页那套：纸色 + 26px 极淡格线 + 双层暖光，内外页不再一个亮一个白"]},{v:"v8.0",date:"12-22",cur:false,items:["首页整页重做：参考 Poki / CrazyGames / 4399 / 17yy 等二十多个小游戏站，改成「封面网格」——每款一张手绘 SVG 墨金封面，名字压在封面底部","加了分类筛选条：全部 7 / 棋类 4 / 骰子 2 / 牌类 1，点一下只留这一类","版式重排：左侧朱红「鹤」印章 + 标题 + 版本胶囊，两列方格（宽屏三列），卡片高度一致、留白更匀","纸张背景加了极淡的格线与双层暖光，标题字距收紧，底部「更新日志」药丸再缩一档"]},{v:"v7.52",date:"12-22",cur:false,items:[
   "底部「更新日志」那条米黄底色去掉：底栏整条改成透明，只留一颗浮着的纸色小药丸，滚动到哪儿都不会再压住一条色块"
 ]},{v:"v7.51",date:"12-22",cur:false,items:[
   "手机端整体收紧：字号、留白、按钮统一收一档，一屏能多看到一两个游戏",
@@ -3166,7 +3170,9 @@ function qhChatBind(){
 }
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",qhChatBind);}else{qhChatBind();}
 
-/* ============ v7.38 联机互动 end ============ */</script>
+/* ============ v7.38 联机互动 end ============ */
+})();
+</script>
 <button class="sg-emo-btn" id="sgEmoBtn">互动</button>
 <div class="sg-chat" id="sgChat"></div>
 <div class="sg-emo-panel" id="sgEmoPanel">
