@@ -425,7 +425,85 @@ button,.hub-game,.mode-card,.side-btn,.lv,.opt,[data-tap]{touch-action:manipulat
 .sg-emo-panel .chip.x{background:#f3e3d6}
 .sg-emo-panel .row{width:100%;display:flex;gap:8px}
 .sg-emo-panel .row input{flex:1 1 auto;min-width:0;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid #c9ab77;background:#fffdf6;color:#4a3b28;font:inherit;font-size:14px}
-.sg-emo-panel .row .send{flex:0 0 auto;white-space:nowrap;min-height:40px;padding:6px 18px;border-radius:10px;border:1px solid #b98d4f;background:linear-gradient(#e8c98a,#d9b26a);color:#4a3212;font:inherit;font-size:14px;font-weight:700;letter-spacing:2px;cursor:pointer}</style>
+.sg-emo-panel .row .send{flex:0 0 auto;white-space:nowrap;min-height:40px;padding:6px 18px;border-radius:10px;border:1px solid #b98d4f;background:linear-gradient(#e8c98a,#d9b26a);color:#4a3212;font:inherit;font-size:14px;font-weight:700;letter-spacing:2px;cursor:pointer}
+/* ================= v8.0 首页皮肤（最后加载，覆盖旧规则） ================= */
+.hub-mask{background:
+    radial-gradient(680px 420px at 84% -10%, #fffaf0 0%, rgba(255,250,240,0) 62%),
+    radial-gradient(560px 420px at -10% 104%, #ecdcb8 0%, rgba(236,220,184,0) 64%),
+    #f6efdd;
+  padding:calc(12px + var(--qh-top) + env(safe-area-inset-top)) 13px calc(74px + env(safe-area-inset-bottom))}
+.hub-mask:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(120,92,50,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(120,92,50,.055) 1px,transparent 1px);
+  background-size:26px 26px;mask-image:radial-gradient(120% 80% at 50% 0%,#000 0%,transparent 78%)}
+.hub{position:relative;max-width:760px;margin:0 auto;text-align:left}
+.hub-hero{display:flex;align-items:center;gap:10px;padding:0 1px}
+.hub-seal{flex:0 0 auto;width:31px;height:31px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#b8453a,#8f2b22);color:#fdf0d8;font-size:15px;font-weight:700;
+  box-shadow:0 3px 10px rgba(130,45,35,.30),inset 0 0 0 1px rgba(255,240,215,.28)}
+.hub-hero .ht{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hub-brand{font-size:19.5px;line-height:1.2;letter-spacing:2.4px;color:#31250f;font-weight:400}
+.hub-slogan{font-size:10px;line-height:1.3;letter-spacing:.6px;color:#9b8460;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hub-ver{flex:0 0 auto;font-size:9px;letter-spacing:.8px;color:#9b8460;border:1px solid #ded0b1;
+  border-radius:999px;padding:3px 7px;background:rgba(255,252,242,.6)}
+.hub-hang{display:none}
+
+/* 分类 */
+.hub-filters{display:flex;gap:6px;overflow-x:auto;margin:11px -1px 11px;padding:1px 1px 3px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hub-filters::-webkit-scrollbar{display:none}
+.hub-filters .chip{flex:0 0 auto;min-height:0;height:26px;padding:0 11px;border-radius:999px;
+  border:1px solid #ddcaa4;background:rgba(255,252,244,.72);color:#6f5735;font:inherit;font-size:11px;
+  letter-spacing:1px;cursor:pointer;transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
+.hub-filters .chip.on{background:#31250f;border-color:#31250f;color:#f8efdb;box-shadow:0 3px 10px rgba(49,37,15,.22)}
+
+/* 网格 */
+.hub-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.hub-game{position:relative;display:block;width:100%;padding:0;border:0;background:none;text-align:left;
+  border-radius:13px;cursor:pointer;overflow:hidden;transition:transform .12s ease,box-shadow .16s ease;
+  box-shadow:0 5px 16px rgba(72,50,22,.16),inset 0 0 0 1px rgba(201,162,90,.30),inset 0 1px 0 rgba(255,238,205,.10)}
+.hub-game:active{transform:translateY(1px) scale(.995)}
+.hub-cover{position:relative;display:block;height:auto;aspect-ratio:4/3;border:0;place-items:stretch;border-radius:13px;overflow:hidden;
+  background:linear-gradient(163deg,#2d2519 0%,#211a11 52%,#191309 100%)}
+.hub-cover svg{position:absolute;inset:0;width:100%;height:100%}
+.hub-game .cv-shade{position:absolute;left:0;right:0;bottom:0;height:56%;
+  background:linear-gradient(rgba(10,7,3,0),rgba(10,7,3,.62) 46%,rgba(10,7,3,.88))}
+.hub-game .cv-name{position:absolute;left:9px;right:9px;bottom:7px;font-size:11.5px;line-height:1.2;
+  letter-spacing:1.4px;color:#fbeecf;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.hub-game .cv-tag{position:absolute;left:7px;top:7px;font-size:8px;line-height:1;letter-spacing:1px;
+  color:#ecd4a4;border:1px solid rgba(201,162,90,.42);border-radius:4px;padding:3px 5px;background:rgba(18,13,7,.42)}
+.cv-desc{display:none}
+
+/* 奇思妙想：通栏虚线卡 */
+.hub-idea{margin-top:10px}
+.idea-entry.hub-idea button{flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;
+  padding:10px 12px;border-radius:12px;border:1px dashed #cdb489;background:rgba(255,250,240,.55);
+  box-shadow:none}
+.idea-entry.hub-idea button b{font-size:12.5px;letter-spacing:2px;color:#7a5c33;font-weight:700}
+.idea-entry.hub-idea button span{font-size:10px;letter-spacing:.4px;color:#9b8460}
+.idea-entry.hub-idea button:before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;
+  background:#a63a2e;box-shadow:0 0 0 3px rgba(166,58,46,.14)}
+
+.hub-foot{margin:9px 0 0;gap:5px;flex-direction:row;justify-content:center;align-items:center}
+.hub-foot .hub-id{font-size:11px;letter-spacing:1px;color:#a08a66;max-width:56vw}
+.hub-foot button{padding:2px 10px;font-size:10px;letter-spacing:1px;border-radius:999px;
+  border-color:#e0d0b0;color:#9b8460;background:rgba(255,252,244,.6);min-height:0}
+.hub-credit{margin-top:7px;text-align:center;font-size:9.5px;letter-spacing:.4px;color:#ad9773}
+
+/* 底栏药丸：再小一档 */
+.hub-log{padding:6px 12px calc(7px + env(safe-area-inset-bottom))}
+.hub-log button{gap:7px;padding:6px 13px;font-size:11px;letter-spacing:2px;border-radius:999px;
+  border-color:#dcc8a0;box-shadow:0 3px 12px rgba(90,61,30,.13)}
+.hub-log .logver{font-size:9px;letter-spacing:.6px}
+
+@media (min-width:660px){
+  .hub-games{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .hub-brand{font-size:24px}
+  .hub-game .cv-name{font-size:14px}
+  .cv-desc{display:block;margin:7px 2px 0;font-size:11px;line-height:1.55;color:#8b7554}
+  .hub-game{box-shadow:0 6px 20px rgba(72,50,22,.14),inset 0 0 0 1px rgba(201,162,90,.28)}
+}
+
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -470,50 +548,52 @@ button,.hub-game,.mode-card,.side-btn,.lv,.opt,[data-tap]{touch-action:manipulat
 <!-- SECTION: 首页 · 千鹤游戏合集 -->
 <div class="hub-mask show" id="hubMask">
   <div class="hub">
-    <div class="hub-brand">千鹤游戏合集</div>
-    <div class="hub-slogan">一个人慢慢做的小游戏</div>
-    <div class="hub-hang"></div>
-    <div class="hub-foot"><span class="hub-id" id="hubIdText">—</span><button class="ghost" id="hubNameBtn">名字</button></div>
-    <div class="hub-games">
-      <button class="hub-game" id="enterChess">
-        <span class="hub-cover">象棋</span>
-        <span class="hub-info"><b>三国象棋</b><span>魏 · 蜀 · 吴 三分天下，三盘半棋拼成一个环</span></span>
-        <span class="hub-go">进去下棋 →</span>
+    <div class="hub-hero">
+      <span class="hub-seal">鹤</span>
+      <span class="ht"><span class="hub-brand">千鹤游戏合集</span><span class="hub-slogan">一个人慢慢做的小游戏 · 七款 · 全是手写单文件</span></span>
+      <span class="hub-ver">v8.0</span>
+    </div>
+    <div class="hub-filters" id="hubFilters">
+      <button class="chip on" data-cat="all">全部 · 7</button>
+      <button class="chip" data-cat="qi">棋类 · 4</button>
+      <button class="chip" data-cat="shai">骰子 · 2</button>
+      <button class="chip" data-cat="pai">牌类 · 1</button>
+    </div>
+    <div class="hub-games" id="hubGames">
+      <button class="hub-game" id="enterChess" data-cat="qi">
+        <span class="hub-cover"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none"><g stroke="#c9a86d" stroke-width=".8" opacity=".5"><path d="M22 26h56M22 36h56M22 46h56M22 64h56M22 74h56"/><path d="M22 26v48M78 26v48M36 26v20M36 64v10M50 26v10M50 64v10M64 26v10M64 64v10"/></g><circle cx="37" cy="42" r="10.5" fill="#a63a2e" stroke="#e9c893" stroke-width="1"/><path d="M32.5 42h9M37 37.5v9" stroke="#f6e0b8" stroke-width="1.5" stroke-linecap="round" opacity=".45"/><circle cx="63" cy="62" r="10.5" fill="#1d160e" stroke="#d9b46c" stroke-width="1"/><path d="M58.5 62h9M63 57.5v9" stroke="#d9b46c" stroke-width="1.3" stroke-linecap="round" opacity=".8"/></svg><span class="cv-tag">棋</span><span class="cv-shade"></span><span class="cv-name">三国象棋</span></span>
+        <span class="cv-desc">魏蜀吴三分天下，三盘半棋拼成一个环</span>
       </button>
-      <button class="hub-game" id="enterMono">
-        <span class="hub-cover">大富</span>
-        <span class="hub-info"><b>大富翁</b><span>买地收租盖房 · 28 格环城，人机 / 同屏 / 联机开房都能开局</span></span>
-        <span class="hub-go">进去开局 →</span>
-      </button>      <button class="hub-game" id="enterFei">
-        <span class="hub-cover">飞行</span>
-        <span class="hub-info"><b>飞行棋</b><span>掷六起飞、同色跳格、航道直飞 · 四家竞速，人机 / 本地 / 联机都能玩</span></span>
-        <span class="hub-go">进去开局 →</span>
+      <button class="hub-game" id="enterShl" data-cat="qi">
+        <span class="hub-cover"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none"><g stroke="#c9a86d" stroke-width=".9" opacity=".5"><path d="M22 22h56M22 22v16h56V22"/><path d="M27 22l5 16 5-16M45 22l5 16 5-16M63 22l5 16 5-16"/><path d="M22 78h56M22 78V62h56v16"/><path d="M27 78l5-16 5 16M45 78l5-16 5 16M63 78l5-16 5 16"/></g><g fill="#f5e3c2" opacity=".95"><rect x="33" y="40" width="14" height="14" rx="3.6" transform="rotate(-9 40 47)"/><rect x="53" y="36" width="14" height="14" rx="3.6" transform="rotate(11 60 43)"/></g><g fill="#1d160e"><circle cx="40" cy="47" r="1.7"/><circle cx="60" cy="43" r="1.5"/><circle cx="60" cy="49" r="1.5"/><circle cx="57" cy="46" r="1.5"/></g></svg><span class="cv-tag">棋</span><span class="cv-shade"></span><span class="cv-name">双陆棋</span></span>
+        <span class="cv-desc">掷两骰行子、垫子上棋，先收完十五子者胜</span>
       </button>
-      <button class="hub-game" id="enterShl">
-        <span class="hub-cover">双陆</span>
-        <span class="hub-info"><b>双陆棋</b><span>掷两骰行子、垫子上棋、先收完十五子者胜 · 人机 / 本地 / 联机对战</span></span>
-        <span class="hub-go">进去开局 →</span>
+      <button class="hub-game" id="enterTiao" data-cat="qi">
+        <span class="hub-cover"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none"><g stroke="#c9a86d" stroke-width=".8" opacity=".35"><path d="M30 30h40M30 40h40M30 50h40M30 60h40M30 70h40M30 30v40M40 30v40M50 30v40M60 30v40M70 30v40"/></g><g fill="#d9b46c"><circle cx="30" cy="30" r="3.4"/><circle cx="40" cy="40" r="3.4"/><circle cx="50" cy="30" r="3.4"/><circle cx="60" cy="40" r="3.4"/><circle cx="70" cy="70" r="3.4"/></g><g fill="#1d160e" stroke="#c9a86d" stroke-width="1.1"><circle cx="70" cy="30" r="3.4"/><circle cx="30" cy="60" r="3.4"/><circle cx="40" cy="70" r="3.4"/><circle cx="60" cy="60" r="3.4"/></g><circle cx="50" cy="50" r="4" fill="#a63a2e"/></svg><span class="cv-tag">棋</span><span class="cv-shade"></span><span class="cv-name">五路夹挑棋</span></span>
+        <span class="cv-desc">五路五花棋盘，夹吃挑吃，吃到只剩一颗就赢</span>
       </button>
-      <button class="hub-game" id="enterTiao">
-        <span class="hub-cover">夹挑</span>
-        <span class="hub-info"><b>五路夹挑棋</b><span>五路五花棋盘，两家各五子，夹吃挑吃、吃到只剩一颗就赢 · 人机 / 本地 / 联机都能玩</span></span>
-        <span class="hub-go">进去开局 →</span>
+      <button class="hub-game" id="enterLiubo" data-cat="qi">
+        <span class="hub-cover"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none"><rect x="26" y="24" width="48" height="48" rx="4" stroke="#c9a86d" stroke-width=".9" opacity=".6"/><path d="M26 40h48M26 56h48M42 24v48M58 24v48" stroke="#c9a86d" stroke-width=".7" opacity=".32"/><path d="M50 31v14M44 38h12" stroke="#d9b46c" stroke-width="1.3" stroke-linecap="round" opacity=".9"/><path d="M33 45v10M67 45v10M33 65h34" stroke="#d9b46c" stroke-width="1.1" stroke-linecap="round" opacity=".55"/><circle cx="50" cy="72" r="3.4" fill="#a63a2e"/><g stroke="#d9b46c" stroke-width="1.4" stroke-linecap="round" opacity=".8"><path d="M30 80v9M38 80v9M46 80v9M54 80v9M62 80v9M70 80v9"/></g></svg><span class="cv-tag">棋</span><span class="cv-shade"></span><span class="cv-name">六博棋</span></span>
+        <span class="cv-desc">汉代博局，掷六箸定步，绕圈成枭、入水牵鱼</span>
       </button>
-      <button class="hub-game" id="enterLiubo">
-        <span class="hub-cover">六博</span>
-        <span class="hub-info"><b>六博棋</b><span>汉代博局 · 掷六箸定步、绕圈成枭、入水牵鱼，先得六筹者大胜 · 人机 / 本地 / 联机都能玩</span></span>
-        <span class="hub-go">进去开局 →</span>
+      <button class="hub-game" id="enterMono" data-cat="shai">
+        <span class="hub-cover"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none"><g stroke="#c9a86d" stroke-width=".9" opacity=".55"><path d="M28 24v52M43 24v52M58 24v52M73 24v52M24 28h52M24 43h52M24 58h52M24 73h52"/></g><path d="M24 24h19v19H24z" fill="#a63a2e" opacity=".9"/><path d="M43 43h15v15H43z" fill="#d9b46c" opacity=".85"/><path d="M58 58h15v15H58z" fill="#a63a2e" opacity=".55"/><circle cx="50" cy="50" r="6.5" stroke="#f0d8ac" stroke-width="1.6" opacity=".9"/><path d="M50 45.5v9M45.5 50h9" stroke="#f0d8ac" stroke-width="1.3" stroke-linecap="round" opacity=".7"/></svg><span class="cv-tag">骰</span><span class="cv-shade"></span><span class="cv-name">大富翁</span></span>
+        <span class="cv-desc">28 格环城，买地收租盖房，28 格一圈</span>
       </button>
-      <button class="hub-game" id="enterDdz">
-        <span class="hub-cover">斗地</span>
-        <span class="hub-info"><b>斗地主</b><span>三人斗地主 · 叫地主抢底牌，顺子连对飞机炸弹王炸都能出，先出完者胜 · 人机 / 本地 / 联机都能玩</span></span>
-        <span class="hub-go">进去开局 →</span>
+      <button class="hub-game" id="enterFei" data-cat="shai">
+        <span class="hub-cover"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none"><rect x="20" y="20" width="60" height="60" rx="13" stroke="#c9a86d" stroke-width=".9" opacity=".45"/><path d="M20 50h60M50 20v60" stroke="#c9a86d" stroke-width=".7" opacity=".28"/><path d="M26 74c9-4 14-11 20-16s15-12 22-19" stroke="#d9b46c" stroke-width="1" stroke-dasharray="3 3.5" opacity=".75"/><circle cx="32" cy="70" r="4.2" fill="#a63a2e"/><circle cx="50" cy="52" r="4.2" fill="#1d160e" stroke="#d9b46c" stroke-width="1"/><circle cx="68" cy="34" r="4.2" fill="#d9b46c"/></svg><span class="cv-tag">骰</span><span class="cv-shade"></span><span class="cv-name">飞行棋</span></span>
+        <span class="cv-desc">掷六起飞、同色跳格、航道直飞，四家竞速</span>
+      </button>
+      <button class="hub-game" id="enterDdz" data-cat="pai">
+        <span class="hub-cover"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none"><g transform="rotate(-16 42 55)"><rect x="26" y="34" width="28" height="42" rx="4" fill="#f7ecd6" stroke="#c9a86d" stroke-width=".9"/><path d="M40 46c3 4 7 6 7 10s-3 6-7 6-7-2-7-6 4-6 7-10z" fill="#1d160e" opacity=".82"/></g><g transform="rotate(2 52 52)"><rect x="40" y="30" width="28" height="42" rx="4" fill="#fbf4e4" stroke="#c9a86d" stroke-width=".9"/><path d="M54 42l4 7h-8z" fill="#a63a2e"/><path d="M54 58c-4-2-6-4-6-6 0-2 2-3 3-2 1-2 5-2 6 1 1 2-1 4-3 7z" fill="#a63a2e" opacity=".9"/></g><g transform="rotate(18 62 55)"><rect x="54" y="34" width="28" height="42" rx="4" fill="#f7ecd6" stroke="#c9a86d" stroke-width=".9"/><path d="M68 46h8M68 52h8M68 58h8" stroke="#9a7a45" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></g></svg><span class="cv-tag">牌</span><span class="cv-shade"></span><span class="cv-name">斗地主</span></span>
+        <span class="cv-desc">叫地主抢底牌，顺子连对飞机炸弹王炸</span>
       </button>
     </div>
     <div class="idea-entry hub-idea"><button id="ideasBtn"><b>千鹤的奇思妙想</b><span>点子、半成品、还没成形的玩法都收在这儿</span></button></div>
-    <div class="log-entry hub-log"><button class="ghost" id="logBtn"><b>更新日志</b><span class="logver" id="logVer"></span></button></div>
-    <div class="hub-credit">作者：zhy · 作者邮箱：zhonghaoyang0000@163.com</div>
+    <div class="hub-foot"><span class="hub-id" id="hubIdText">—</span><button class="ghost" id="hubNameBtn">名字</button></div>
+    <div class="hub-credit">作者 zhy · zhonghaoyang0000@163.com</div>
   </div>
+  <div class="log-entry hub-log"><button class="ghost" id="logBtn"><b>更新日志</b><span class="logver" id="logVer"></span></button></div>
 </div>
 
 <!-- SECTION: 大富翁 · 内嵌单文件游戏 -->
@@ -585,7 +665,7 @@ button,.hub-game,.mode-card,.side-btn,.lv,.opt,[data-tap]{touch-action:manipulat
         <span>房间码开局，三人对局，空位电脑接管</span>
       </button>
     </div>
-    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v7.52 · 12-22</div></div>
+    <div class="tip">棋子走法依中国象棋：車直行、馬走日、相飞田、仕斜行、帥不出宫、兵卒向前<div class="build">v8.0 · 12-22</div></div>
   </div>
 </div>
 <!-- SECTION: 二级菜单 · 对局设置 -->
@@ -2641,7 +2721,7 @@ function saveName(){
   if(pendingMode){const m=pendingMode;pendingMode=null;chooseMode(m);}
 }
 /* SECTION: 更新日志 */
-const CHANGELOG=[{v:"v7.52",date:"12-22 · 当前版本",cur:true,items:[
+const CHANGELOG=[{v:"v8.0",date:"12-22 · 当前版本",cur:true,items:["首页整页重做：参考 Poki / CrazyGames / 4399 / 17yy 等二十多个小游戏站，改成「封面网格」——每款一张手绘 SVG 墨金封面，名字压在封面底部","加了分类筛选条：全部 7 / 棋类 4 / 骰子 2 / 牌类 1，点一下只留这一类","版式重排：左侧朱红「鹤」印章 + 标题 + 版本胶囊，两列方格（宽屏三列），卡片高度一致、留白更匀","纸张背景加了极淡的格线与双层暖光，标题字距收紧，底部「更新日志」药丸再缩一档"]},{v:"v7.52",date:"12-22",cur:false,items:[
   "底部「更新日志」那条米黄底色去掉：底栏整条改成透明，只留一颗浮着的纸色小药丸，滚动到哪儿都不会再压住一条色块"
 ]},{v:"v7.51",date:"12-22",cur:false,items:[
   "手机端整体收紧：字号、留白、按钮统一收一档，一屏能多看到一两个游戏",
@@ -2978,6 +3058,20 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   }
   watch("hubMask"); watch("menuMask");
   /* 只在进入/回到首页时复位，不打扰用户自己滚动 */
+})();
+</script>
+
+<script>
+/* v8.0 首页分类筛选 */
+(function(){var f=document.getElementById('hubFilters'),g=document.getElementById('hubGames');
+ if(!f||!g)return;
+ f.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.chip'):null;if(!b)return;
+  [].forEach.call(f.querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b)});
+  var cat=b.getAttribute('data-cat');
+  [].forEach.call(g.querySelectorAll('.hub-game'),function(t){
+   t.style.display=(cat==='all'||t.getAttribute('data-cat')===cat)?'':'none';});
+  try{window.scrollTo(0,0)}catch(err){}
+ },false);
 })();
 </script>
 </body>
