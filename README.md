@@ -970,6 +970,6 @@ v7.12 曾把 [dylkyc/hexweb](https://github.com/dylkyc/hexweb) 的「六边形�
 
 ## 在线试玩
 
-https://zhyqh.github.io/qhchess/
+https://zhyqh.github.io/game/
 
 
